@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선생님의 웹앱 서랍</title>
+<meta name="description" content="수업에서 쓰는 웹앱과 게임 모음">
+<meta property="og:title" content="선생님의 웹앱 서랍">
+<meta property="og:description" content="수업에서 쓰는 웹앱과 게임을 한곳에 모았어요.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='14' width='52' height='40' rx='6' fill='%23d9643a'/><rect x='6' y='10' width='52' height='14' rx='5' fill='%23f2a65a'/><rect x='24' y='32' width='16' height='6' rx='3' fill='%23fff3e0'/></svg>">
+<style>
+:root{
+  --paper:#faf6ee; --ink:#2b2622; --muted:#6f655c; --line:#e6dccb; --card:#fffdf8;
+  --accent:#d9643a; --accent-soft:#fbe3d6;
+  --live:#2f8a57; --live-soft:#dff2e6; --dev:#b7791f; --dev-soft:#fbefd5; --plan:#6b6f7a; --plan-soft:#e9eaee;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+header{padding:36px 0 18px}
+.top{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(28px,4.2vw,42px);letter-spacing:-.02em;font-weight:850;display:flex;align-items:center;gap:12px}
+h1 .drawer{width:44px;height:44px;flex:none}
+.sub{margin:6px 0 0;color:var(--muted);font-size:16px}
+.share-row{display:flex;gap:8px}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:650;font-size:15px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:hover{border-color:#cdbfa8}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.05)}
+
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--ink);font-size:18px;margin-right:4px}
+
+.filters{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0}
+.frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.flabel{font-size:13px;color:var(--muted);font-weight:700;width:38px;flex:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer;font-size:14px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.search{flex:1;min-width:180px;max-width:320px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:40px;font:inherit;font-size:15px}
+.search:focus,.chip:focus-visible,.btn:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+main{padding:10px 0 60px}
+section.group{margin-top:30px}
+.ghead{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.ghead h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.ghead .dot{width:12px;height:12px;border-radius:4px}
+.ghead .count{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(60,40,20,.35)}
+.card.flash{animation:flash 1.6s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 5px var(--accent)}}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee5d6;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card.plan .thumb img{filter:saturate(.75)}
+.ribbon{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(transparent,rgba(30,25,20,.72));color:#fff;font-weight:800;font-size:15px;letter-spacing:.02em}
+.badge{position:absolute;top:10px;left:10px;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:800;backdrop-filter:blur(4px)}
+.badge.live{background:var(--live-soft);color:var(--live)}
+.badge.dev{background:var(--dev-soft);color:var(--dev)}
+.badge.plan{background:var(--plan-soft);color:var(--plan)}
+.upd{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.88);border-radius:999px;padding:3px 9px;font-size:12px;color:var(--muted);font-weight:650}
+.body{padding:14px 16px 6px;flex:1}
+.body h3{margin:0 0 4px;font-size:18px;letter-spacing:-.01em}
+.body p{margin:0;color:var(--muted);font-size:14.5px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;background:#f1ebe0;color:#5b5047}
+.actions{display:flex;gap:6px;padding:10px 12px 14px;flex-wrap:wrap}
+.actions .btn{min-height:40px;padding:7px 13px;font-size:14px}
+.actions .btn[disabled]{opacity:.55;cursor:default}
+.extra{font-size:13.5px;padding:0 16px 4px}
+.extra a{color:var(--accent);font-weight:700;text-decoration:none;margin-right:10px}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+
+dialog{border:none;border-radius:20px;padding:26px;max-width:360px;width:calc(100% - 32px);text-align:center;background:var(--card)}
+dialog::backdrop{background:rgba(30,25,20,.5)}
+dialog h3{margin:0 0 4px}
+dialog .qr{margin:16px auto;width:240px;height:240px}
+dialog .qr img,dialog .qr svg{width:100%;height:100%}
+dialog .link{font-size:13px;color:var(--muted);word-break:break-all;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:650;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px;border-top:1px solid var(--line)}
+@media (max-width:560px){.flabel{width:100%}.share-row{width:100%}.share-row .btn{flex:1;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <div>
+      <h1><svg class="drawer" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="40" rx="6" fill="#d9643a"/><rect x="6" y="10" width="52" height="14" rx="5" fill="#f2a65a"/><rect x="24" y="32" width="16" height="6" rx="3" fill="#fff3e0"/></svg><span id="title">선생님의 웹앱 서랍</span></h1>
+      <p class="sub" id="subtitle"></p>
+    </div>
+    <div class="share-row">
+      <button class="btn" id="shareHub">🔗 이 페이지 공유</button>
+      <button class="btn primary" id="qrHub">QR 띄우기</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="filters">
+  <div class="wrap">
+    <div class="frow"><span class="flabel">과목</span><div class="chips" id="fSubject"></div></div>
+    <div class="frow"><span class="flabel">학년</span><div class="chips" id="fGrade"></div></div>
+    <div class="frow"><span class="flabel">상태</span><div class="chips" id="fStatus"></div>
+      <input class="search" id="q" type="search" placeholder="앱 이름·설명 찾기" aria-label="앱 찾기"></div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+<footer class="wrap">GitHub에 앱을 올리면 이 서랍에 자동으로 나타나요 · <span id="syncInfo">앱 정보 확인 중…</span></footer>
+
+<dialog id="qrDlg">
+  <h3 id="qrTitle"></h3>
+  <div class="qr" id="qrBox"></div>
+  <div class="link" id="qrLink"></div>
+  <div style="display:flex;gap:8px;justify-content:center">
+    <button class="btn" id="qrCopy">링크 복사</button>
+    <button class="btn primary" id="qrClose">닫기</button>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script src="qrcode.js"></script>
+<script>
+const STATUS = {
+  live: { label: '바로 쓰기', cls: 'live' },
+  dev:  { label: '개발중 · 체험 가능', cls: 'dev' },
+  plan: { label: '개발중', cls: 'plan' }
+};
+const SUBJECT_COLORS = { '사회':'#d9643a','도덕':'#8a5cc2','과학':'#2f8a57','수학':'#2f6fbf','음악':'#d24d8a','체육':'#1f9aa0','실과·정보':'#6b6f7a','수업 도구':'#b7791f','국어':'#c0392b','영어':'#3a7bd5','미술':'#e08a1e' };
+const ORDER = { live: 0, dev: 1, plan: 2 };
+const state = { subject: '전체', grade: '전체', status: '전체', q: '' };
+let DATA = { site: {}, subjects: [], apps: [] };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hubUrl = () => location.href.split('#')[0].split('?')[0];
+const appShareUrl = a => a.url || (hubUrl() + '?app=' + encodeURIComponent(a.id));
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1800); }
+async function copy(text){
+  try{ await navigator.clipboard.writeText(text); }
+  catch{ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('링크를 복사했어요');
+}
+function showQR(title, url){
+  const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+  $('#qrBox').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  $('#qrTitle').textContent = title; $('#qrLink').textContent = url;
+  $('#qrCopy').onclick = () => copy(url);
+  $('#qrDlg').showModal();
+}
+$('#qrClose').onclick = () => $('#qrDlg').close();
+$('#qrDlg').addEventListener('click', e => { if (e.target.id === 'qrDlg') $('#qrDlg').close(); });
+$('#shareHub').onclick = async () => {
+  const url = hubUrl();
+  if (navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch {} }
+  copy(url);
+};
+$('#qrHub').onclick = () => showQR(DATA.site.title || document.title, hubUrl());
+
+function gradeLabel(g){ return typeof g === 'number' ? g + '학년' : g; }
+function gradeText(gs){
+  const nums = gs.filter(g => typeof g === 'number').sort((a,b)=>a-b);
+  const rest = gs.filter(g => typeof g !== 'number');
+  let out = [];
+  if (nums.length){
+    const contiguous = nums.every((n,i)=> i===0 || n===nums[i-1]+1);
+    out.push(nums.length>1 && contiguous ? `${nums[0]}~${nums[nums.length-1]}학년` : nums.map(n=>n+'학년').join('·'));
+  }
+  return out.concat(rest);
+}
+function ago(iso){
+  if (!iso) return '';
+  const d = (Date.now() - new Date(iso)) / 864e5;
+  if (d < 1) return '오늘 업데이트';
+  if (d < 2) return '어제 업데이트';
+  if (d < 31) return Math.floor(d) + '일 전 업데이트';
+  return '';
+}
+
+function chips(el, items, key){
+  el.innerHTML = items.map(([v,l]) => `<button class="chip" data-v="${esc(v)}" aria-pressed="${state[key]===v}">${esc(l)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('.chip'); if (!b) return; state[key] = b.dataset.v; render(); };
+}
+function matches(a){
+  if (a.hide) return false;
+  if (state.subject !== '전체' && !(a.subjects||[]).includes(state.subject)) return false;
+  if (state.grade !== '전체' && !(a.grades||[]).map(String).includes(state.grade)) return false;
+  if (state.status !== '전체' && a.status !== state.status) return false;
+  if (state.q){ const hay = (a.title+' '+a.desc+' '+(a.subjects||[]).join(' ')).toLowerCase(); if (!hay.includes(state.q.toLowerCase())) return false; }
+  return true;
+}
+function card(a){
+  const st = STATUS[a.status] || STATUS.plan;
+  const hasUrl = !!a.url;
+  const tags = [...(a.subjects||[]), ...gradeText(a.grades||[])].map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+  const links = (a.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.label)} ↗</a>`).join('');
+  const thumb = a.thumb ? `<img src="${esc(a.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  const openBtn = hasUrl
+    ? `<a class="btn primary" href="${esc(a.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">바로 열기 ↗</a>`
+    : `<button class="btn" disabled>${a.status==='plan' ? '준비 중' : '주소 등록 전'}</button>`;
+  return `<article class="card ${st.cls}" id="app-${esc(a.id)}" data-id="${esc(a.id)}" tabindex="0">
+    <div class="thumb">${thumb}<span class="badge ${st.cls}">${st.label}</span>${a._pushed && ago(a._pushed) ? `<span class="upd">${ago(a._pushed)}</span>` : ''}${a.status==='plan' ? '<div class="ribbon">[개발중]</div>' : ''}</div>
+    <div class="body"><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p><div class="tags">${tags}</div></div>
+    ${links ? `<div class="extra">${links}</div>` : ''}
+    <div class="actions">${openBtn}
+      ${hasUrl ? `<button class="btn" data-act="copy">링크 복사</button><button class="btn" data-act="qr">QR</button>` : ''}
+    </div></article>`;
+}
+function render(){
+  const apps = DATA.apps.filter(a => !a.hide);
+  const subjects = [...DATA.subjects];
+  apps.forEach(a => (a.subjects||[]).forEach(s => { if (!subjects.includes(s)) subjects.push(s); }));
+  const grades = [1,2,3,4,5,6,'어른'].filter(g => apps.some(a => (a.grades||[]).includes(g)));
+  chips($('#fSubject'), [['전체','전체'], ...subjects.filter(s=>apps.some(a=>(a.subjects||[]).includes(s))).map(s=>[s,s])], 'subject');
+  chips($('#fGrade'), [['전체','전체'], ...grades.map(g=>[String(g), gradeLabel(g)])], 'grade');
+  chips($('#fStatus'), [['전체','전체'],['live','바로 쓰기'],['dev','개발중 · 체험 가능'],['plan','기획 중']], 'status');
+  const n = s => apps.filter(a=>a.status===s).length;
+  $('#stats').innerHTML = `<span class="stat"><b>${apps.length}</b>개 앱</span><span class="stat"><b>${n('live')}</b>바로 쓰기</span><span class="stat"><b>${n('dev')}</b>체험 가능</span><span class="stat"><b>${n('plan')}</b>기획 중</span>`;
+
+  const shown = apps.filter(matches).sort((a,b)=> (ORDER[a.status]-ORDER[b.status]) || (new Date(b._pushed||0)-new Date(a._pushed||0)));
+  if (!shown.length){ $('#main').innerHTML = '<p class="empty">조건에 맞는 앱이 없어요.</p>'; return; }
+  const groups = state.subject !== '전체' ? [state.subject] : subjects;
+  const used = new Set(); let html = '';
+  for (const s of groups){
+    const list = shown.filter(a => !used.has(a.id) && (state.subject!=='전체' ? true : (a.subjects||[])[0] === s));
+    if (!list.length) continue; list.forEach(a=>used.add(a.id));
+    html += `<section class="group"><div class="ghead"><span class="dot" style="background:${SUBJECT_COLORS[s]||'#999'}"></span><h2>${esc(s)}</h2><span class="count">${list.length}개</span></div><div class="grid">${list.map(card).join('')}</div></section>`;
+  }
+  const rest = shown.filter(a=>!used.has(a.id));
+  if (rest.length) html += `<section class="group"><div class="ghead"><h2>기타</h2></div><div class="grid">${rest.map(card).join('')}</div></section>`;
+  $('#main').innerHTML = html;
+}
+$('#q').addEventListener('input', e => { state.q = e.target.value.trim(); render(); });
+$('#main').addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  const a = DATA.apps.find(x => x.id === c.dataset.id); if (!a) return;
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  if (act === 'copy') return copy(appShareUrl(a));
+  if (act === 'qr') return showQR(a.title, appShareUrl(a));
+  if (e.target.closest('a,button')) return;
+  if (a.url) window.open(a.url, '_blank', 'noopener');
+});
+$('#main').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('card')) e.target.click(); });
+
+/* ---------- 실시간 반영: 각 앱 저장소의 hub.json + GitHub 저장소 목록 ---------- */
+const pagesBase = repo => `https://${DATA.site.githubUser}.github.io/${repo}/`;
+function absolutize(base, u){ try { return u ? new URL(u, base).href : u; } catch { return u; } }
+async function fetchHubJson(repo){
+  const base = pagesBase(repo);
+  try {
+    const ctl = new AbortController(); const t = setTimeout(()=>ctl.abort(), 5000);
+    const r = await fetch(base + 'hub.json', { cache: 'no-cache', signal: ctl.signal }); clearTimeout(t);
+    if (!r.ok) return null;
+    const j = await r.json();
+    j.thumb = absolutize(base, j.thumb);
+    if (j.url) j.url = absolutize(base, j.url);
+    if (j.links) j.links = j.links.map(l => ({ ...l, url: absolutize(base, l.url) }));
+    if (!('url' in j) && j.status !== 'plan') j.url = base;
+    return j;
+  } catch { return null; }
+}
+async function repoList(){
+  const key = 'hub-repos-v1';
+  try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 10*60*1000) return c.d; } catch {}
+  try {
+    const r = await fetch(`https://api.github.com/users/${DATA.site.githubUser}/repos?per_page=100&sort=pushed`);
+    if (!r.ok) return null;
+    const d = (await r.json()).map(x => ({ name: x.name, pushed: x.pushed_at, pages: x.has_pages, desc: x.description }));
+    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch {}
+    return d;
+  } catch { return null; }
+}
+async function sync(){
+  const repos = await repoList();
+  const known = new Map(DATA.apps.filter(a=>a.repo).map(a => [a.repo.toLowerCase(), a]));
+  if (repos) for (const r of repos){ const a = known.get(r.name.toLowerCase()); if (a) a._pushed = r.pushed; }
+  render();
+  const targets = new Set(DATA.apps.filter(a=>a.repo).map(a=>a.repo));
+  if (repos) repos.filter(r => r.pages).forEach(r => targets.add(r.name));
+  let live = 0, added = 0;
+  await Promise.all([...targets].map(async repo => {
+    const j = await fetchHubJson(repo); if (!j) return;
+    live++;
+    const a = known.get(repo.toLowerCase());
+    const pushed = repos?.find(r => r.name.toLowerCase() === repo.toLowerCase())?.pushed;
+    if (a){ Object.assign(a, j); }
+    else { DATA.apps.push({ id: j.id || repo, repo, subjects: [], grades: [], status: 'dev', desc: '', title: repo, ...j, _pushed: pushed }); added++; }
+  }));
+  render(); focusDeepLink();
+  $('#syncInfo').textContent = repos ? `저장소 ${repos.length}개 확인 · 앱 소개 파일 ${live}개 반영${added?` · 새 앱 ${added}개 발견`:''}` : `앱 소개 파일 ${live}개 반영`;
+}
+function focusDeepLink(){
+  const id = new URLSearchParams(location.search).get('app'); if (!id) return;
+  const el = document.getElementById('app-' + id); if (!el || el.dataset.f) return;
+  el.dataset.f = 1; el.scrollIntoView({ block: 'center' }); el.classList.add('flash');
+}
+
+(async () => {
+  try { DATA = await (await fetch('apps.json', { cache: 'no-cache' })).json(); }
+  catch { $('#main').innerHTML = '<p class="empty">앱 목록(apps.json)을 불러오지 못했어요.</p>'; return; }
+  if (DATA.site.title){ $('#title').textContent = DATA.site.title; document.title = DATA.site.title; }
+  $('#subtitle').textContent = DATA.site.subtitle || '';
+  render(); focusDeepLink();
+  sync();
+})();
+</script>
+</body>
+</html>
