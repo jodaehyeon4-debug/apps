@@ -146,14 +146,16 @@ setInterval(clock, 1000); clock();
 
 // ---------- 날씨 ----------
 const WX={0:["☀️","맑음"],1:["🌤️","대체로 맑음"],2:["⛅","구름 조금"],3:["☁️","흐림"],45:["🌫️","안개"],48:["🌫️","안개"],51:["🌦️","이슬비"],53:["🌦️","이슬비"],55:["🌧️","이슬비"],61:["🌧️","비"],63:["🌧️","비"],65:["🌧️","강한 비"],66:["🌧️","언 비"],67:["🌧️","언 비"],71:["🌨️","눈"],73:["🌨️","눈"],75:["❄️","많은 눈"],77:["🌨️","싸락눈"],80:["🌦️","소나기"],81:["🌧️","소나기"],82:["⛈️","강한 소나기"],85:["🌨️","눈 소나기"],86:["❄️","눈 소나기"],95:["⛈️","뇌우"],96:["⛈️","뇌우"],99:["⛈️","뇌우"]};
+const NIGHT={0:"🌙",1:"🌙",2:"☁️"};
+function wxIcon(code,h){ const night = h>=18 || h<6; return (night && NIGHT[code]) || (WX[code]||["🌡️"])[0]; }
 function renderWx(w){
   const c=head($("wx"),"날씨","남원 덕과");
   if(!w || w.temp==null){ c.append(el("div","empty","날씨 정보를 아직 못 받았어요")); return; }
-  const [ic,txt]=WX[w.code]||["🌡️",""];
+  const txt=(WX[w.code]||["",""])[1]; const ic=wxIcon(w.code,new Date().getHours());
   const row=el("div","wx"); row.append(el("div","ic",ic), el("div","t",Math.round(w.temp)+"°"));
   const s=el("div","s"); s.append(el("div",null,txt), el("div",null,`최고 ${Math.round(w.max)}° · 최저 ${Math.round(w.min)}°`), el("div",null,`비 올 확률 ${w.pop??0}%`));
   row.append(s); c.append(row);
-  if(w.hours?.length){ const hs=el("div","hours"); for(const h of w.hours.slice(0,5)){ const d=el("div"); d.append(document.createTextNode(h.h+"시")); d.append(el("span",null,(WX[h.code]||["·"])[0])); d.append(document.createTextNode(Math.round(h.t)+"°")); hs.append(d);} c.append(hs); }
+  if(w.hours?.length){ const hs=el("div","hours"); for(const h of w.hours.slice(0,5)){ const d=el("div"); d.append(document.createTextNode(h.h+"시")); d.append(el("span",null,wxIcon(h.code,h.h))); d.append(document.createTextNode(Math.round(h.t)+"°")); hs.append(d);} c.append(hs); }
 }
 
 // ---------- 급식 ----------
