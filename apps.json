@@ -2,7 +2,11 @@
   "site": {
     "title": "선생님의 웹앱 서랍",
     "subtitle": "수업에서 쓰는 웹앱과 게임을 한곳에 모았어요. 카드를 누르면 바로 열립니다.",
-    "githubUser": "jodaehyeon4-debug"
+    "githubUser": "jodaehyeon4-debug",
+    "ignoreRepos": [
+      "apps",
+      "namketmon-book"
+    ]
   },
   "subjects": [
     "사회",
@@ -226,7 +230,7 @@
     {
       "id": "composer",
       "title": "우리반 작곡실",
-      "desc": "악기를 무대로 끌어와 반 전체가 한 곡을 함께 작곡하고, 동물 캐릭터들이 공연해요.",
+      "desc": "악기를 무대로 끌어와 반 전체가 한 곡을 함께 작곡하고, 동물 캐릭터들이 공연해요. 선생님 6자리 코드로 입장.",
       "subjects": [
         "음악"
       ],
@@ -234,9 +238,9 @@
         5,
         6
       ],
-      "status": "plan",
-      "url": "",
-      "thumb": "thumbs/composer.svg"
+      "status": "live",
+      "url": "https://woori-jakgoksil.web.app/",
+      "thumb": "thumbs/composer.jpg"
     },
     {
       "id": "futsal",
@@ -273,7 +277,7 @@
     {
       "id": "vibestage",
       "title": "바이브코딩 스테이지",
-      "desc": "모둠이 쓴 프롬프트로 공동 화면에서 게임·홈페이지를 만들고 투표하는 수업 앱.",
+      "desc": "모둠이 쓴 프롬프트로 공동 화면에서 게임·홈페이지를 만들고 투표하는 수업 앱. 관제실은 선생님 계정에서 열려요.",
       "subjects": [
         "실과·정보"
       ],
@@ -281,9 +285,15 @@
         5,
         6
       ],
-      "status": "plan",
-      "url": "",
-      "thumb": "thumbs/vibestage.svg"
+      "status": "live",
+      "url": "https://claude.ai/artifact/TM1dAvpVL25Dj4UZLLRD1f",
+      "thumb": "thumbs/vibestage.jpg",
+      "links": [
+        {
+          "label": "학생 화면(웨일북)",
+          "url": "https://script.google.com/macros/s/AKfycbyVWAhjZa8LiVHGzNkzw-pIKyJuRGXjjPlcQmi40P5H-I9jQ35gq8noSQ_gfr7s5qv-Cw/exec"
+        }
+      ]
     }
   ]
 }

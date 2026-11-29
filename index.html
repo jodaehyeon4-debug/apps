@@ -64,6 +64,7 @@ section.group{margin-top:30px}
 @keyframes flash{50%{box-shadow:0 0 0 5px var(--accent)}}
 .thumb{position:relative;aspect-ratio:16/9;background:#eee5d6;overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:850;color:#fff;background:linear-gradient(135deg,var(--sc,#b9a98f),#e8dcc8)}
 .card.plan .thumb img{filter:saturate(.75)}
 .ribbon{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(transparent,rgba(30,25,20,.72));color:#fff;font-weight:800;font-size:15px;letter-spacing:.02em}
 .badge{position:absolute;top:10px;left:10px;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:800;backdrop-filter:blur(4px)}
@@ -163,7 +164,7 @@ const STATUS = {
   dev:  { label: '개발중 · 체험 가능', cls: 'dev' },
   plan: { label: '개발중', cls: 'plan' }
 };
-const SUBJECT_COLORS = { '사회':'#d9643a','도덕':'#8a5cc2','과학':'#2f8a57','수학':'#2f6fbf','음악':'#d24d8a','체육':'#1f9aa0','실과·정보':'#6b6f7a','수업 도구':'#b7791f','국어':'#c0392b','영어':'#3a7bd5','미술':'#e08a1e' };
+const SUBJECT_COLORS = { '사회':'#d9643a','도덕':'#8a5cc2','과학':'#2f8a57','수학':'#2f6fbf','음악':'#d24d8a','체육':'#1f9aa0','실과·정보':'#6b6f7a','수업 도구':'#b7791f','새로 올라온 앱':'#888','국어':'#c0392b','영어':'#3a7bd5','미술':'#e08a1e' };
 const ORDER = { live: 0, dev: 1, plan: 2 };
 const state = { subject: '전체', grade: '전체', status: '전체', q: '' };
 let DATA = { site: {}, subjects: [], apps: [] };
@@ -231,7 +232,7 @@ function card(a){
   const hasUrl = !!a.url;
   const tags = [...(a.subjects||[]), ...gradeText(a.grades||[])].map(t=>`<span class="tag">${esc(t)}</span>`).join('');
   const links = (a.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.label)} ↗</a>`).join('');
-  const thumb = a.thumb ? `<img src="${esc(a.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  const thumb = a.thumb ? `<img src="${esc(a.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : `<div class="ph">${esc((a.title||'?').slice(0,2))}</div>`;
   const openBtn = hasUrl
     ? `<a class="btn primary" href="${esc(a.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">바로 열기 ↗</a>`
     : `<button class="btn" disabled>${a.status==='plan' ? '준비 중' : '주소 등록 전'}</button>`;
@@ -247,7 +248,7 @@ function miniCard(a){
   const st = STATUS[a.status] || STATUS.plan;
   const sc = SUBJECT_COLORS[(a.subjects||[])[0]] || '#999';
   const who = [...(a.subjects||[]), ...gradeText(a.grades||[])].join(' · ');
-  const thumb = a.thumb ? `<img src="${esc(a.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  const thumb = a.thumb ? `<img src="${esc(a.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : `<div class="ph">${esc((a.title||'?').slice(0,2))}</div>`;
   const btns = a.url ? `<button class="ib" data-act="copy" title="링크 복사" aria-label="링크 복사">🔗</button><button class="ib" data-act="qr" title="QR" aria-label="QR">QR</button>` : '';
   const extra = (a.links||[]).map(l=>`<a class="ib" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.label)}" aria-label="${esc(l.label)}" onclick="event.stopPropagation()">📘</a>`).join('');
   return `<article class="card mini ${st.cls}" style="--sc:${sc}" id="app-${esc(a.id)}" data-id="${esc(a.id)}" tabindex="0" title="${esc(a.title)} — ${esc(a.desc)}">
@@ -361,20 +362,41 @@ async function sync(){
   const known = new Map(DATA.apps.filter(a=>a.repo).map(a => [a.repo.toLowerCase(), a]));
   if (repos) for (const r of repos){ const a = known.get(r.name.toLowerCase()); if (a) a._pushed = r.pushed; }
   render();
+  const ignore = new Set((DATA.site.ignoreRepos || []).map(x => x.toLowerCase()));
   const targets = new Set(DATA.apps.filter(a=>a.repo).map(a=>a.repo));
   if (repos) repos.filter(r => r.pages).forEach(r => targets.add(r.name));
   let live = 0, added = 0;
   await Promise.all([...targets].map(async repo => {
-    const j = await fetchHubJson(repo); if (!j) return;
-    live++;
     const a = known.get(repo.toLowerCase());
-    const pushed = repos?.find(r => r.name.toLowerCase() === repo.toLowerCase())?.pushed;
+    const info = repos?.find(r => r.name.toLowerCase() === repo.toLowerCase());
+    const pushed = info?.pushed;
+    if (!a && ignore.has(repo.toLowerCase())) return;
+    let j = await fetchHubJson(repo);
+    if (!j){
+      if (a) return;
+      // hub.json이 없는 새 저장소: 페이지 제목만으로 카드를 만든다
+      j = await pageGuess(repo, info); if (!j) return;
+    } else live++;
     if (a){ Object.assign(a, j); }
     else { DATA.apps.push({ id: j.id || repo, repo, subjects: [], grades: [], status: 'dev', desc: '', title: repo, ...j, _pushed: pushed }); added++; }
   }));
   render(); focusDeepLink();
   $('#syncInfo2').textContent = added ? `새 앱 ${added}개 발견` : '';
   $('#syncInfo').textContent = repos ? `저장소 ${repos.length}개 확인 · 앱 소개 파일 ${live}개 반영${added?` · 새 앱 ${added}개 발견`:''}` : `앱 소개 파일 ${live}개 반영`;
+}
+async function pageGuess(repo, info){
+  const base = pagesBase(repo);
+  try {
+    const ctl = new AbortController(); const t = setTimeout(()=>ctl.abort(), 5000);
+    const r = await fetch(base, { cache: 'no-cache', signal: ctl.signal }); clearTimeout(t);
+    if (!r.ok) return null;
+    const html = await r.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const title = (doc.querySelector('title')?.textContent || '').trim() || repo;
+    const og = doc.querySelector('meta[property="og:image"]')?.content;
+    const desc = info?.desc || doc.querySelector('meta[name="description"]')?.content || '새로 올라온 앱이에요. 소개 파일(hub.json)을 넣으면 과목·학년이 정리돼요.';
+    return { title, desc, url: base, thumb: og ? absolutize(base, og) : '', subjects: ['새로 올라온 앱'], grades: [], status: 'dev' };
+  } catch { return null; }
 }
 function focusDeepLink(){
   const id = new URLSearchParams(location.search).get('app'); if (!id) return;

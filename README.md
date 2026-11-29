@@ -12,7 +12,10 @@
 페이지를 열 때마다 두 가지를 확인합니다. 토큰이 필요 없고, 앱 저장소가 GitHub Pages에 배포되자마자 반영됩니다.
 
 1. **각 앱 저장소의 `hub.json`** — `https://jodaehyeon4-debug.github.io/<저장소>/hub.json`을 읽어 `apps.json`의 같은 저장소 항목을 덮어씁니다.
-2. **GitHub 저장소 목록** — Pages가 켜진 새 저장소에 `hub.json`이 있으면 `apps.json`에 없어도 카드를 새로 만듭니다. 마지막 푸시 날짜로 "n일 전 업데이트"를 표시합니다.
+2. **GitHub 저장소 목록** — Pages가 켜진 새 저장소는 `apps.json`에 없어도 카드가 생깁니다. `hub.json`이 있으면 그 내용으로, 없으면 페이지 제목으로 '새로 올라온 앱' 칸에 놓입니다. 마지막 푸시 날짜로 "n일 전 업데이트"를 표시합니다.
+3. **GitHub 밖에 있는 앱**(Firebase `web.app`, 구글 Apps Script, Claude 아티팩트)은 자동으로 찾을 수 없어서 `apps.json`에 직접 적습니다.
+
+카드로 만들지 않을 저장소는 `apps.json`의 `site.ignoreRepos`에 적습니다.
 
 ## hub.json (각 앱 저장소의 맨 위 폴더에 둠)
 ```json
