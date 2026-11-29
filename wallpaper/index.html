@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도현의 방 — 배경화면</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fbefdc; --cream2:rgba(255,246,232,.92); --cream3:rgba(255,246,232,.72);
+    --terra:#b8613f; --mustard:#d9a441; --olive:#7f8a4e; --cocoa:#5a3b2c; --plum:#7a4e5a; --sky:#5e7f8f;
+    --ok:#9cc46b; --warn:#f0b54a; --bad:#e2674f;
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#140e0b;color:var(--cream);
+    font-family:"Gowun Dodum","Malgun Gothic","맑은 고딕",sans-serif;-webkit-font-smoothing:antialiased}
+  .bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s linear}
+  #still{z-index:0} #v1,#v2{z-index:1;opacity:0}
+  .shade{position:fixed;inset:0;z-index:2;background:linear-gradient(90deg,rgba(20,12,8,.55) 0%,rgba(20,12,8,.40) 45%,rgba(20,12,8,0) 66%)}
+  .board{position:fixed;z-index:3;left:max(10.5vw,190px);top:3.2vh;bottom:7vh;width:min(52vw,1000px);
+    display:grid;grid-template-columns:1.05fr 1fr 1fr;grid-auto-rows:min-content;gap:.85vw;align-content:start}
+  /* 찰흙 판: 두툼한 테두리 + 위쪽 하이라이트 + 아래쪽 그림자 + 손자국 질감 */
+  .card{position:relative;border-radius:28px;padding:.95vw 1.15vw 1.05vw;
+    background:var(--grain), linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.10)), var(--c, #4a3226);
+    box-shadow: inset 0 3px 0 rgba(255,240,220,.22), inset 0 -7px 0 rgba(0,0,0,.28), inset 0 0 0 2px rgba(0,0,0,.18),
+                0 12px 0 -4px rgba(0,0,0,.28), 0 18px 32px rgba(0,0,0,.35);
+    opacity:1;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+  .card:nth-of-type(2){transform:rotate(-.6deg)} .card:nth-of-type(3){transform:rotate(.5deg)}
+  .card:nth-of-type(5){transform:rotate(.4deg)}  .card:nth-of-type(6){transform:rotate(-.5deg)}
+  #wx{--c:#5e6f78} #meal{--c:#a5603f} #plan{--c:#5b3e2f} #cal{--c:#7a5a2c} #lim{--c:#4f4436}
+  .span2{grid-column:1/3}
+  .clock{grid-column:1/4!important}
+  .h{display:flex;align-items:center;gap:.45em;font-family:"Jua",sans-serif;font-size:clamp(15px,1.1vw,21px);color:var(--cream);margin-bottom:.55vw}
+  .h b{font-weight:400}
+  .h .ic{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;font-size:.9em;
+    background:var(--grain),rgba(255,240,220,.16);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.25)}
+  .h .r{margin-left:auto;color:var(--cream3);font-family:"Gowun Dodum",sans-serif;font-size:.78em}
+  /* 시계: 말랑한 찰흙 글자 */
+  .clock{grid-column:1/3;padding:0 .3vw .1vw;background:none!important;box-shadow:none!important;transform:none!important;opacity:1}
+  .time{font-family:"Jua",sans-serif;font-size:clamp(44px,4.4vw,86px);line-height:1;color:#ffe9c7;letter-spacing:.01em;
+    text-shadow:0 2px 0 #e9b87a,0 4px 0 #c98c4f,0 6px 0 #9c6436,0 10px 18px rgba(0,0,0,.45)}
+  .date{font-family:"Jua",sans-serif;font-size:clamp(17px,1.35vw,26px);color:#fff3e0;margin-top:.55vw;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+  .date b{color:#ffcf7d;font-weight:400}
+  /* 날씨 */
+  .wx{display:flex;align-items:center;gap:1vw}
+  .wx .ic{font-size:clamp(34px,3vw,58px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+  .wx .t{font-family:"Jua",sans-serif;font-size:clamp(30px,2.5vw,48px);text-shadow:0 3px 0 rgba(0,0,0,.25)}
+  .wx .s{font-size:clamp(13px,.92vw,17px);color:var(--cream2);line-height:1.55}
+  .hours{display:flex;gap:.35vw;margin-top:.6vw}
+  .hours div{flex:1;text-align:center;font-size:clamp(12px,.8vw,15px);color:var(--cream2);border-radius:14px;padding:.3vw 0;
+    background:rgba(0,0,0,.14);box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+  .hours div span{display:block;font-size:1.45em;margin:.1em 0}
+  /* 수업 */
+  .tt{display:grid;grid-template-columns:auto auto 1fr;column-gap:.7vw;row-gap:.22vw;align-items:center;font-size:clamp(13px,.98vw,18px)}
+  .tt .p{font-family:"Jua",sans-serif;font-size:.8em;color:#2e1a10;text-shadow:none;background:#f0c27a;border-radius:999px;padding:.05em .6em;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.2)}
+  .tt .sj{font-family:"Jua",sans-serif;white-space:nowrap;color:var(--cream)}
+  .tt .ct{color:var(--cream2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tt .now{color:#fff}
+  .tt .now.sj::before{content:"☕ "}
+  .notice{margin-top:.6vw;padding:.45vw .7vw;border-radius:14px;background:rgba(0,0,0,.16);box-shadow:inset 0 2px 4px rgba(0,0,0,.25);
+    font-size:clamp(12px,.86vw,16px);color:var(--cream2);line-height:1.45}
+  /* 학사일정 */
+  .ev{display:grid;grid-template-columns:auto 1fr;column-gap:.6vw;row-gap:.3vw;align-items:start;font-size:clamp(13px,.92vw,17px)}
+  .ev .d{font-family:"Jua",sans-serif;color:#ffd391;white-space:nowrap}
+  .ev .d.today{color:#2e1a10;text-shadow:none;background:#ffd391;border-radius:999px;padding:0 .45em}
+  .ev .x{line-height:1.4}
+  /* 급식: 찰흙 구슬 */
+  .menu{display:flex;flex-wrap:wrap;gap:.4vw .45vw;font-size:clamp(13px,.98vw,18px)}
+  .menu span{border-radius:999px;padding:.2em .8em;color:#2e1a10;font-weight:700;text-shadow:none;background:var(--grain),#f6dcb4;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.18)}
+  .menu span:nth-child(3n+2){background:var(--grain),#f2c9a0} .menu span:nth-child(3n){background:var(--grain),#e8d7a3}
+  .kcal{color:var(--cream3);font-size:clamp(12px,.8vw,15px);margin-top:.55vw}
+  /* 한도표: 찰흙 막대 */
+  .lim{display:grid;grid-template-columns:auto 1fr;gap:.32vw .8vw;align-items:center;font-size:clamp(12px,.9vw,17px)}
+  .lim .nm{font-family:"Jua",sans-serif;white-space:nowrap}
+  .lim .nm small{display:none}
+  .bars{display:grid;grid-template-columns:auto 1fr auto;gap:.2vw .45vw;align-items:center}
+  .bars .k{color:var(--cream3);font-size:.85em}
+  .bar{height:11px;border-radius:99px;background:rgba(0,0,0,.28);box-shadow:inset 0 2px 3px rgba(0,0,0,.35);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:var(--ok);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.2)}
+  .bar i.w{background:var(--warn)} .bar i.b{background:var(--bad)}
+  .bars .v{font-family:"Jua",sans-serif;text-align:right;min-width:3em}
+  .rec{margin-top:.5vw;font-size:clamp(12px,.9vw,17px);color:var(--cream2)}
+  .rec b{font-family:"Jua",sans-serif;font-weight:400;color:#ffb39a}
+  .empty{color:var(--cream3);font-size:clamp(12px,.9vw,17px)}
+  .stamp{position:fixed;z-index:3;right:1.2vw;top:1vh;font-size:11px;color:var(--cream3)}
+</style>
+</head>
+<body>
+<img id="still" class="bg" src="bg.png" alt="" onerror="this.onerror=null;this.src='https://d8j0ntlcm91z4.cloudfront.net/user_3MlNwCOz1ZnAWmZRczjmse5F8by/hf_20261129_084103_d7c6f5f2-7cab-4e78-bec5-d9e18714a17a.png'">
+<video id="v1" class="bg" muted playsinline preload="auto"></video>
+<video id="v2" class="bg" muted playsinline preload="auto"></video>
+<div class="shade"></div>
+
+<main class="board">
+  <section class="card clock"><div class="time" id="time">--:--</div><div class="date" id="date"></div></section>
+  <section class="card" id="wx"><div class="h"><b>날씨</b><span class="r">남원 덕과</span></div><div class="empty">불러오는 중…</div></section>
+  <section class="card" id="meal"><div class="h"><b>오늘 급식</b><span class="r">사매초</span></div><div class="empty">불러오는 중…</div></section>
+  <section class="card" id="cal"><div class="h"><b>학사일정</b><span class="r">2주</span></div><div class="empty">불러오는 중…</div></section>
+  <section class="card span2" id="plan"><div class="h"><b>오늘 수업</b></div><div class="empty">불러오는 중…</div></section>
+  <section class="card" id="lim"><div class="h"><b>한도표</b></div><div class="empty">불러오는 중…</div></section>
+</main>
+<div class="stamp" id="stamp"></div>
+
+<script>
+// ---------- 배경 영상: 두 개를 엇갈려 재생해 끊김 없이 반복 ----------
+(function(){
+  const a=document.getElementById("v1"), b=document.getElementById("v2"), FADE=1.2;
+  const REMOTE="https://d8j0ntlcm91z4.cloudfront.net/user_3MlNwCOz1ZnAWmZRczjmse5F8by/hf_20261129_084245_65acdc44-24ef-4f51-875c-22614df2d250.mp4";
+  // 같은 폴더의 bg.mp4가 있으면 그걸, 없으면 인터넷의 원본 영상을 씀
+  let triedRemote=false;
+  function setSrc(u){ a.src=u; b.src=u; a.load(); b.load(); }
+  a.addEventListener("error", ()=>{ if(!triedRemote){ triedRemote=true; setSrc(REMOTE); } });
+  setSrc("bg.mp4");
+  let cur=a, nxt=b, ready=false;
+  function start(){ if(ready) return; ready=true; cur.style.opacity=1; cur.play().catch(()=>{}); }
+  a.addEventListener("canplay", start, {once:true});
+  function tick(){
+    if(ready && cur.duration && cur.currentTime > cur.duration - FADE - 0.05 && nxt.paused){
+      nxt.currentTime=0; nxt.play().catch(()=>{}); nxt.style.opacity=1; cur.style.opacity=0;
+      const old=cur; setTimeout(()=>{ old.pause(); }, FADE*1000+100);
+      cur=nxt; nxt=old;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+// ---------- 공통 ----------
+const $=id=>document.getElementById(id);
+function el(t,c,x){const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=String(x); return e;}
+const ICON={"날씨":"🌧️","한도표":"⚽","학사일정":"📅"};
+function head(card, title, right){ const h=el("div","h"); const key=Object.keys(ICON).find(k=>title.includes(k)) || (title.includes("급식")?"급식":title.includes("수업")?"수업":""); const icon={"급식":"🍚","수업":"📚"}[key]||ICON[key]; if(icon) h.append(el("span","ic",icon)); h.append(el("b",null,title)); if(right) h.append(el("span","r",right)); card.replaceChildren(h); return card; }
+const DAYS=["일","월","화","수","목","금","토"];
+
+// ---------- 시계 ----------
+function clock(){
+  const n=new Date();
+  $("time").textContent = String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+  const d=$("date"); d.replaceChildren(document.createTextNode(`${n.getMonth()+1}월 ${n.getDate()}일 `), el("b",null,DAYS[n.getDay()]+"요일"));
+  const D=window.WP_DATA; if(D && D.dday) d.append(document.createTextNode("  ·  "+D.dday));
+}
+setInterval(clock, 1000); clock();
+
+// ---------- 날씨 ----------
+const WX={0:["☀️","맑음"],1:["🌤️","대체로 맑음"],2:["⛅","구름 조금"],3:["☁️","흐림"],45:["🌫️","안개"],48:["🌫️","안개"],51:["🌦️","이슬비"],53:["🌦️","이슬비"],55:["🌧️","이슬비"],61:["🌧️","비"],63:["🌧️","비"],65:["🌧️","강한 비"],66:["🌧️","언 비"],67:["🌧️","언 비"],71:["🌨️","눈"],73:["🌨️","눈"],75:["❄️","많은 눈"],77:["🌨️","싸락눈"],80:["🌦️","소나기"],81:["🌧️","소나기"],82:["⛈️","강한 소나기"],85:["🌨️","눈 소나기"],86:["❄️","눈 소나기"],95:["⛈️","뇌우"],96:["⛈️","뇌우"],99:["⛈️","뇌우"]};
+function renderWx(w){
+  const c=head($("wx"),"날씨","남원 덕과");
+  if(!w || w.temp==null){ c.append(el("div","empty","날씨 정보를 아직 못 받았어요")); return; }
+  const [ic,txt]=WX[w.code]||["🌡️",""];
+  const row=el("div","wx"); row.append(el("div","ic",ic), el("div","t",Math.round(w.temp)+"°"));
+  const s=el("div","s"); s.append(el("div",null,txt), el("div",null,`최고 ${Math.round(w.max)}° · 최저 ${Math.round(w.min)}°`), el("div",null,`비 올 확률 ${w.pop??0}%`));
+  row.append(s); c.append(row);
+  if(w.hours?.length){ const hs=el("div","hours"); for(const h of w.hours.slice(0,5)){ const d=el("div"); d.append(document.createTextNode(h.h+"시")); d.append(el("span",null,(WX[h.code]||["·"])[0])); d.append(document.createTextNode(Math.round(h.t)+"°")); hs.append(d);} c.append(hs); }
+}
+
+// ---------- 급식 ----------
+function renderMeal(m){
+  const c=head($("meal"), m?.label || "오늘 급식", "사매초");
+  if(!m || !m.dishes?.length){ c.append(el("div","empty", m?.none || "급식 정보가 없어요")); return; }
+  const box=el("div","menu"); for(const d of m.dishes) box.append(el("span",null,d)); c.append(box);
+  if(m.kcal) c.append(el("div","kcal",m.kcal));
+}
+
+// ---------- 수업 ----------
+const BELL=[["09:10","09:50"],["09:50","10:30"],["10:50","11:30"],["11:30","12:10"],["13:00","13:40"],["13:40","14:20"]];
+function renderPlan(p){
+  const c=head($("plan"), p?.label || "오늘 수업", p?.week || "");
+  if(!p || !p.periods?.length){ c.append(el("div","empty", p?.none || "수업 계획이 없어요")); return; }
+  const n=new Date(), hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+  const g=el("div","tt");
+  p.periods.forEach((x,i)=>{
+    const now = p.isToday && BELL[i] && hm>=BELL[i][0] && hm<BELL[i][1];
+    g.append(el("span","p",(i+1)+"교시"), el("span","sj"+(now?" now":""),x.subject||"—"), el("span","ct"+(now?" now":""),x.content||""));
+  });
+  c.append(g);
+  if(p.notice) c.append(el("div","notice","📢 "+p.notice));
+}
+
+// ---------- 학사일정 ----------
+function renderCal(list){
+  const c=head($("cal"),"학사일정","2주");
+  if(!list?.length){ c.append(el("div","empty","2주 안에 일정이 없어요")); return; }
+  const g=el("div","ev");
+  for(const e of list.slice(0,6)){ g.append(el("span","d"+(e.today?" today":""),e.d), el("span","x",e.text)); }
+  c.append(g);
+}
+
+// ---------- 한도표 ----------
+function cls(p){ return p>=90?"b":p>=70?"w":""; }
+function renderLim(L){
+  const c=head($("lim"),"한도표", L?.updated ? L.updated : "");
+  if(!L || !L.players?.length){ c.append(el("div","empty","한도판 앱이 켜지면 채워져요")); return; }
+  const g=el("div","lim");
+  for(const p of L.players){
+    const nm=el("div","nm",p.name); nm.append(el("small",null,p.role)); g.append(nm);
+    const b=el("div","bars");
+    if(p.rows?.length){ for(const r of p.rows.slice(0,2)){ const bar=el("div","bar"); const i=el("i",cls(r.pct)); i.style.width=Math.max(0,Math.min(100,r.pct))+"%"; bar.append(i); b.append(el("span","k",r.k), bar, el("span","v",Math.round(r.pct)+"%")); } }
+    else b.append(el("span","k",""), el("span",null,""), el("span","v",p.big||"—"));
+    g.append(b);
+  }
+  c.append(g);
+  if(L.rec){ const r=el("div","rec"); r.append(document.createTextNode("지금 쓸 선수 ▶ "), el("b",null,L.rec)); c.append(r); }
+}
+
+// ---------- 데이터 ----------
+// 1) 수업·학사일정·한도표: 한도판 앱이 구글 시트 J1 칸에 JSON으로 써 둠 → 공개 링크로 읽음(JSONP)
+// 2) 날씨(Open-Meteo)·급식(나이스): 이 페이지가 직접 받아옴
+// 3) 같은 폴더의 data.js가 있으면 그것도 합침(PC 권한이 있을 때)
+const SHEET_ID="1kq3e60M7ScaIGKelvZEDZFtz84PXuZhwVTXE0bb6Y6g";
+const LAT=35.48, LON=127.40, NEIS="ATPT_OFCDC_SC_CODE=P10&SD_SCHUL_CODE=8372049";
+window.WP_DATA = window.WP_DATA || {};
+function merge(o){ Object.assign(window.WP_DATA, o||{}); renderAll(); }
+function targetDay(){
+  const n=new Date(); let t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  const wk=x=>x.getDay()>=1&&x.getDay()<=5;
+  if(wk(t)&&n.getHours()<15) return {date:t,isToday:true};
+  do{ t=new Date(t.getTime()+864e5); }while(!wk(t));
+  return {date:t,isToday:false};
+}
+function ymd(d){ return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0"); }
+
+window.__wpSheet = function(res){
+  try{
+    const v = res?.table?.rows?.[0]?.c?.[0]?.v;
+    if(v){ const o=JSON.parse(v); const keep=window.WP_DATA.weather, keepM=window.WP_DATA.meal; merge(o); if(keep) window.WP_DATA.weather=keep; if(keepM) window.WP_DATA.meal=keepM; renderAll(); }
+  }catch(e){}
+};
+// 구글 시트는 응답을 google.visualization.Query.setResponse(...)로 보냄
+window.google = window.google || {}; google.visualization = google.visualization || {};
+google.visualization.Query = google.visualization.Query || {}; google.visualization.Query.setResponse = (res)=>window.__wpSheet(res);
+function loadSheet(){
+  const s=document.createElement("script");
+  s.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:__wpSheet&range=J1&headers=0&t=${Date.now()}`;
+  s.onload=s.onerror=()=>s.remove(); document.body.append(s);
+}
+function loadLocal(){
+  const s=document.createElement("script"); s.src="data.js?t="+Date.now();
+  s.onload=()=>{ renderAll(); s.remove(); }; s.onerror=()=>s.remove(); document.body.append(s);
+}
+async function loadWeather(){
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=2`;
+    const j=await (await fetch(u)).json(); const now=new Date(), hours=[];
+    (j.hourly?.time||[]).forEach((t,i)=>{ const d=new Date(t); if(d>now&&hours.length<5&&d.getHours()%3===0) hours.push({h:d.getHours(),t:j.hourly.temperature_2m[i],code:j.hourly.weather_code[i]}); });
+    window.WP_DATA.weather={temp:j.current?.temperature_2m,code:j.current?.weather_code,max:j.daily?.temperature_2m_max?.[0],min:j.daily?.temperature_2m_min?.[0],pop:j.daily?.precipitation_probability_max?.[0],hours};
+    renderAll();
+  }catch(e){}
+}
+async function loadMeal(){
+  const td=targetDay(), D=["일","월","화","수","목","금","토"];
+  const label = td.isToday ? "오늘 급식" : `${td.date.getMonth()+1}/${td.date.getDate()}(${D[td.date.getDay()]}) 급식`;
+  try{
+    const j=await (await fetch(`https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&${NEIS}&MLSV_YMD=${ymd(td.date)}`)).json();
+    const rows=j.mealServiceDietInfo?.[1]?.row||[]; const row=rows.find(r=>/중식/.test(r.MMEAL_SC_NM))||rows[0];
+    if(!row){ window.WP_DATA.meal={label,dishes:[],none:"급식이 없는 날이에요"}; }
+    else window.WP_DATA.meal={label,kcal:row.CAL_INFO||"",dishes:String(row.DDISH_NM).split(/<br\s*\/?>/i).map(s=>s.replace(/\([\d.\s]+\)/g,"").replace(/[\d.]+$/,"").replace(/\*/g,"").trim()).filter(Boolean)};
+  }catch(e){ window.WP_DATA.meal={label,dishes:[],none:"급식을 불러오지 못했어요"}; }
+  renderAll();
+}
+function renderAll(){
+  const D=window.WP_DATA||{};
+  renderWx(D.weather); renderMeal(D.meal); renderPlan(D.plan); renderCal(D.calendar); renderLim(D.limits);
+  $("stamp").textContent = D.updated ? "업데이트 "+D.updated : "";
+  clock();
+}
+renderAll(); loadLocal(); loadSheet(); loadWeather(); loadMeal();
+setInterval(()=>{ loadLocal(); loadSheet(); }, 5*60*1000);
+setInterval(loadWeather, 30*60*1000);
+setInterval(loadMeal, 60*60*1000);
+setInterval(()=>renderPlan((window.WP_DATA||{}).plan), 60*1000);
+// 디자인이 바뀌어도 반영되도록 3시간마다 페이지를 새로 엶
+setTimeout(()=>{ location.replace(location.pathname+"?t="+Date.now()); }, 3*60*60*1000);
+</script>
+</body>
+</html>
