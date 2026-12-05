@@ -130,7 +130,7 @@
     {
       "id": "baseball-rules",
       "title": "야구 규칙 3D · 심판이 되어 보자",
-      "desc": "KBO 규칙으로 판정하는 야구 규칙 시뮬레이션. 지금은 판정 테스트 표, 3D 판정 화면을 만드는 중.",
+      "desc": "KBO 규칙으로 판정하는 야구 규칙 3D 시뮬레이션. 기본 10장·심화 6장, 규칙 영상과 선수 되어 보기.",
       "subjects": [
         "체육"
       ],
@@ -200,7 +200,7 @@
     {
       "id": "srpg",
       "title": "이순신전 · 광개토전",
-      "desc": "조조전식 전략 RPG. 진 전투도 이야기로 이어지는 긴 역사 대장정.",
+      "desc": "조조전식 전략 RPG. 1592년 한산도·안골포 해전을 진 전투까지 이어서 치러요.",
       "subjects": [
         "사회"
       ],
@@ -208,9 +208,10 @@
         5,
         6
       ],
-      "status": "plan",
-      "url": "",
-      "thumb": "thumbs/srpg.svg"
+      "status": "dev",
+      "url": "https://jodaehyeon4-debug.github.io/korea-srpg/",
+      "thumb": "thumbs/korea-srpg.jpg",
+      "repo": "korea-srpg"
     },
     {
       "id": "tangpyeong",
