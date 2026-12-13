@@ -128,6 +128,37 @@
       "thumb": "thumbs/math-review-quest-.jpg"
     },
     {
+      "id": "science-math-56",
+      "title": "성취기준 시뮬레이션",
+      "desc": "5–6학년 과학·수학 성취기준 96개를 그림 해설로 보고, 그 그림 안에서 직접 실험해 봐요.",
+      "subjects": [
+        "과학",
+        "수학"
+      ],
+      "grades": [
+        5,
+        6
+      ],
+      "status": "live",
+      "repo": "Science_math_56",
+      "url": "https://jodaehyeon4-debug.github.io/Science_math_56/",
+      "thumb": "thumbs/Science_math_56.jpg"
+    },
+    {
+      "id": "gyogu",
+      "title": "깊이 보는 교구실",
+      "desc": "5학년 수학 교구를 화면에서 만져 봐요. 막대·바둑돌·타일로 약속이 왜 그렇게 정해졌는지 보여요.",
+      "subjects": [
+        "수학"
+      ],
+      "grades": [
+        5
+      ],
+      "status": "live",
+      "url": "https://jodaehyeon4-debug.github.io/Science_math_56/gyogu/",
+      "thumb": "thumbs/gyogu.svg"
+    },
+    {
       "id": "baseball-rules",
       "title": "야구 규칙 3D · 심판이 되어 보자",
       "desc": "KBO 규칙으로 판정하는 야구 규칙 3D 시뮬레이션. 기본 10장·심화 6장, 규칙 영상과 선수 되어 보기.",
