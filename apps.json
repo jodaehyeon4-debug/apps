@@ -309,7 +309,7 @@
     {
       "id": "vibestage",
       "title": "바이브코딩 스테이지",
-      "desc": "모둠이 쓴 프롬프트로 공동 화면에서 게임·홈페이지를 만들고 투표하는 수업 앱. 관제실은 선생님 계정에서 열려요.",
+      "desc": "모둠이 웨일북에서 프롬프트를 쓰고, 로그인 없이 AI 코치 점검·연습 시안까지 해 보는 바이브코딩 수업 앱. 공동 화면(관제실)은 선생님 계정에서 열려요.",
       "subjects": [
         "실과·정보"
       ],
@@ -318,12 +318,12 @@
         6
       ],
       "status": "live",
-      "url": "https://claude.ai/artifact/TM1dAvpVL25Dj4UZLLRD1f",
+      "url": "https://script.google.com/macros/s/AKfycbyVWAhjZa8LiVHGzNkzw-pIKyJuRGXjjPlcQmi40P5H-I9jQ35gq8noSQ_gfr7s5qv-Cw/exec",
       "thumb": "thumbs/vibestage.jpg",
       "links": [
         {
-          "label": "학생 화면(웨일북)",
-          "url": "https://script.google.com/macros/s/AKfycbyVWAhjZa8LiVHGzNkzw-pIKyJuRGXjjPlcQmi40P5H-I9jQ35gq8noSQ_gfr7s5qv-Cw/exec"
+          "label": "관제실(선생님 계정)",
+          "url": "https://claude.ai/artifact/TM1dAvpVL25Dj4UZLLRD1f"
         }
       ]
     }
