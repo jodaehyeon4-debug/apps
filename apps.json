@@ -69,6 +69,38 @@
       "thumb": "thumbs/Select_.jpg"
     },
     {
+      "id": "civilization-korean",
+      "title": "문명: 한국",
+      "desc": "전국 167개 시·군 지도에서 네 세력이 겨루는 전략 게임. 특산물 무역과 기술로 승리를 노려요.",
+      "subjects": [
+        "사회"
+      ],
+      "grades": [
+        5,
+        6
+      ],
+      "status": "live",
+      "repo": "Civilization_Korean",
+      "url": "https://jodaehyeon4-debug.github.io/Civilization_Korean/",
+      "thumb": "thumbs/Civilization_Korean.jpg"
+    },
+    {
+      "id": "gukto-dapsacheop",
+      "title": "국토 답사첩",
+      "desc": "3D 지도에서 고을을 답사하며 특산물·명소·지형을 익혀요. 퀴즈를 풀면 지도에 색이 칠해져요.",
+      "subjects": [
+        "사회"
+      ],
+      "grades": [
+        5,
+        6
+      ],
+      "status": "live",
+      "repo": "Gukto-dapsacheop",
+      "url": "https://jodaehyeon4-debug.github.io/Gukto-dapsacheop/",
+      "thumb": "thumbs/Gukto-dapsacheop.jpg"
+    },
+    {
       "id": "namwon3d",
       "title": "남원 3D 탐험지도",
       "desc": "남원시 전체를 실제 공공데이터로 보는 3D 입체 모형. 건물 쓰임새 주제도와 시설 배치 실험.",
@@ -85,7 +117,7 @@
       "status": "dev",
       "repo": "namwon3d",
       "url": "https://jodaehyeon4-debug.github.io/namwon3d/",
-      "thumb": "thumbs/namwon3d.svg"
+      "thumb": "thumbs/namwon3d.jpg"
     },
     {
       "id": "namketmon",
