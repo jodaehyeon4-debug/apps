@@ -26,5 +26,10 @@ three.js r180(MIT), PeerJS 1.5.5(MIT), 주아체(OFL). 라이선스는 `vendor/`
 악기 소리: FluidR3 GM SoundFont, © 2000-2002, 2008 Frank Wen, MIT License.
 
 ## 캐릭터 얼굴과 자판
-- 얼굴은 `js/chars.js`의 `paint()`가 그림으로 그려 머리 표면에 입힙니다. 머리 모양은 `hd()`, 주둥이 크기는 `MUZ`입니다. 확인은 `test/chars.html?from=0`과 `?from=8`.
 - 단추에 `data-pk`를 붙이면 자판으로 눌립니다(s 스페이스, x X, l r 화살표, 숫자).
+
+## 친구들
+- 24명은 같은 저장소 「작은 섬, 느린 하루」(`slow-island/`)의 점토 이웃들이다. 모형을 바꾸면 `python3 test/friends/bake.py <slow-island 폴더>`로 다시 묶는다(`assets/friends/*.bin`, `js/friends.js`).
+- `js/clay.js`: 묶음 풀기, 2등신 다듬기, 뼈마디 11개, 점토 살결과 얼굴 그림(셰이더). `js/chars.js`: 이름·즐기는 일·성격(`ANIMALS`, `TEMPER`), 모자, 동작.
+- 가벼운 모형(한 명 삼각형 1,800개)은 처음에 한꺼번에 받고, 자세한 모형(8,000개)은 내 캐릭터이거나 5명 이하일 때만 받는다.
+- 확인: `test/chars.html?from=0|8|16`, `&back=1`, `&pose`, `&hat=all`.

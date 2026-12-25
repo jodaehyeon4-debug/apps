@@ -19,7 +19,7 @@
 <div id="top"></div>
 <div id="load"><b>와글와글 파티섬</b><span>섬을 띄우고 있어요…</span></div>
 <script type="module">
-import {stage} from '../js/stage.js';import {View} from '../js/view.js';import {Mini} from '../js/core.js';import {byId} from '../js/games/index.js';import {COLORS,ANIMALS} from '../js/chars.js';
+import {stage} from '../js/stage.js';import {View} from '../js/view.js';import {Mini} from '../js/core.js';import {byId} from '../js/games/index.js';import {COLORS,ANIMALS,loadFriends} from '../js/chars.js';await loadFriends();
 document.querySelector('#load').remove();const G=stage({fix:1,keep:1,pr:1});const V=new View(G);let M;
 window.go=async(id,n,me,secs)=>{await document.fonts.load('20px Jua');const def=byId[id];M=new Mini(def,Array.from({length:n},(_,i)=>({id:'p'+i,name:ANIMALS[i].n,bot:1})));V.start({def,pl:M.P.map((p,i)=>({name:ANIMALS[i].n,ai:i,hat:(i*3)%11,color:COLORS[i]})),me,d:M.d,T:M.T,host:1,cfg:M.c,snap:M.snap()});M.flush();V.go=1;return adv(secs)};
 window.adv=secs=>{let k=Math.round(secs*60);for(let i=0;i<k&&!M.over;i++){M.step(1/60);const f=M.flush();f.q=[];V.snap(M.snap());V.diff(f);if(k-i<70||i%6==0)V.frame(k-i<70?1/60:.1)}V.frame(1/60);G.r.info.autoReset=false;G.r.info.reset();G.r.render(V.sc,G.cam);return [M.t,M.over,G.r.info.render.calls,G.r.info.render.triangles]};
