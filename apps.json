@@ -608,6 +608,34 @@
       "status": "dev",
       "url": "https://jodaehyeon4-debug.github.io/apps/law-robots/",
       "updated": "2026-12-25"
+    },
+    {
+      "id": "animal-body",
+      "title": "이 몸으로 갈 수 있을까?",
+      "desc": "동물의 몸으로 갈아입으며 숲, 땅속, 사막, 바다, 얼음 땅을 달리는 액션 게임. 동물의 생김새와 사는 곳을 배워요.",
+      "subjects": [
+        "과학"
+      ],
+      "grades": [
+        3
+      ],
+      "status": "live",
+      "url": "https://jodaehyeon4-debug.github.io/apps/animal-body/",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "malssi",
+      "title": "말이 씨가 되는 마을",
+      "desc": "발이 넓다고 말하면 발이 정말 넓어지는 마을에서 달리고 뛰며 헛소문을 잡는 액션 퍼즐. 속담과 관용 표현 25개를 상황에 맞게 골라 힘으로 씁니다.",
+      "subjects": [
+        "국어"
+      ],
+      "grades": [
+        6
+      ],
+      "status": "live",
+      "url": "https://jodaehyeon4-debug.github.io/apps/malssi/",
+      "updated": "2026-12-25"
     }
   ]
 }
