@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>그림자 도깨비</title>
+<meta name="description" content="햇빛에 닿으면 빗자루로 변하는 도깨비가 되어, 지구와 달을 돌려 그림자를 만들고 마을을 빠져나가는 잠입 게임. 6학년 과학 지구의 자전과 공전, 달의 모양 변화를 몸으로 익힌다.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#141a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23161c3f'/%3E%3Cpath d='M20 6a10 10 0 1 0 6 14A8 8 0 0 1 20 6' fill='%23ffd35c'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body><canvas id="gl"></canvas>
+<div id="hud" hidden>
+  <div id="comp"><i style="left:10.9%">동</i><i style="left:30.4%">남동</i><i style="left:50%">남</i><i style="left:69.6%">남서</i><i style="left:89.1%">서</i></div>
+  <div id="when" aria-live="off"></div>
+  <div id="lt"><button id="bmenu" type="button">멈춤</button><b id="lname"></b><span id="cnt"></span></div>
+  <div id="rt"><button id="bhint" type="button">힌트</button><button id="bre" type="button">쉼터로</button></div>
+  <div id="bar" hidden><b></b><i><u></u></i></div>
+  <div id="orr"><div id="orrf"></div><div id="ctl"></div></div>
+  <div id="stick"><i></i></div>
+  <div id="toast" role="status"></div>
+</div>
+<div id="talk" hidden><b></b><p></p><button type="button">다음</button></div>
+<section id="title" class="scr"><h1>그림자 도깨비</h1><p class="sub">햇빛에 닿으면 빗자루가 된다.<br>지구를 돌려 그림자를 만들고, 그늘로만 걸어라.</p><div class="row"><button id="bgo" class="big" type="button">시작하기</button><button id="bshop" type="button">모자 가게</button><button id="bteach" type="button">선생님 안내</button></div></section>
+<section id="map" class="scr" hidden><header><button class="back" type="button">처음으로</button><h2>마을 고르기</h2><span id="total"></span></header><ol id="lv"></ol></section>
+<section id="shop" class="scr" hidden><header><button class="back" type="button">처음으로</button><h2>모자 가게</h2><span id="total2"></span></header><p>마을에서 모은 메밀묵 수만큼 모자가 열려요. 메밀묵은 줄어들지 않아요.</p><ol id="hats"></ol></section>
+<section id="teach" class="scr" hidden><header><button class="back" type="button">처음으로</button><h2>선생님 안내</h2></header><div id="tb"></div></section>
+<section id="pop" hidden><div></div></section>
+<script type="module" src="js/main.js"></script></body></html>
