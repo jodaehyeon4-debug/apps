@@ -81,3 +81,4 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 .lob .code small,.lob .code span{display:block}.chips{max-height:128px;overflow:hidden}
 .opt>.big1{position:sticky;bottom:-6px}
 .card.hto{padding:0}
+@media(max-width:900px){.lob .code span{display:none}}
