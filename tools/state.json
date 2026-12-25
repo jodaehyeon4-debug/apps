@@ -11,7 +11,7 @@
   "namwon3d": {
    "autoThumb": true,
    "shotAt": 1798165745273,
-   "sha": "6f08c72c582fc58734fe3b1f859827c77f312f36",
+   "sha": "71c446b725dbefdce2534170050897cc2aabae4a",
    "title": "남원 3D 지도",
    "intro": "남원시 전체를 실제 자료로 옮긴 초등 탐구용 3차원 지도입니다. 묶기(빌드) 없이 그대로 열리는 정적 웹앱입니다(three.js r188, WebGL2)."
   },
@@ -50,7 +50,7 @@
   "last-one-out": {
    "autoThumb": true,
    "shotAt": 1798165745274,
-   "sha": "fe77f39ca3e3dbd433d02eb9ccd6757a33bc414e",
+   "sha": "e2a7e8ad0f59399125ae7c02ef5c0a935de3b73b",
    "title": "LAST ONE OUT",
    "intro": "불이 꺼진 마을 캔들웰을 다시 잇는 도트 액션 RPG입니다. 모두 여덟 장이고, 웹 브라우저에서 바로 합니다."
   },
@@ -261,7 +261,7 @@
    "shotAt": 1798178814130
   },
   "late-clock": {
-   "sha": "f1da5bf15ae972f8e72c95838dfb3fd44a258e85",
+   "sha": "8233d14d1a220c9d782add72a6687f697fea38ff",
    "title": "시계가 좀 늦어서",
    "intro": "시계로 가득한 빈집에서 물건에 남은 기억을 거꾸로 따라가는 도트 이야기 게임. 30~40분, 소리를 켜고 하세요.",
    "autoThumb": true,
