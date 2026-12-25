@@ -1,0 +1,6 @@
+<body style="margin:0"><script type=module>
+import {T,sky,island,scatter,liquid} from '../js/gfx.js';import {Char,ANIMALS,COLORS} from '../js/chars.js';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1366,768);document.body.append(r.domElement);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+const s=new T.Scene(),c=new T.PerspectiveCamera(32,1366/768,.1,400);sky(s,'day');s.add(island(8));const w=liquid('water');s.add(w);s.add(scatter(['tree','mush','flower','rock','pine','palm','cane','tent'],22,(q,i)=>[Math.cos(i*.29+3.1)*(6.8),0,Math.sin(i*.29+3.1)*6.8-1,.9]));
+ANIMALS.forEach((a,i)=>{const k=new Char(i,i%11,{color:COLORS[i%14],name:a.n,me:i==2});k.g.position.set((i%8-3.5)*1.45,0,i<8?-1:2);s.add(k.g);k.pose(.1,{an:[0,0,2,1,0,3,5,0][i%8],sp:i%8==4?6:0});k.shadow(0)});
+c.position.set(0,5.5,15);c.lookAt(0,.7,0);r.render(s,c);document.title='ok'</script>
