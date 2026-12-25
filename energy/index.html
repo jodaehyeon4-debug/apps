@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>에너지 실험실</title>
+<meta name="claude:search" content="초등 5학년이 에너지의 흐름, 날씨, 기후를 실험하는 3D 하늘 실험실이다. 해를 끌고 땅의 종류를 바꾸면 물리 계산으로 공기가 데워지고 바람, 구름, 비가 저절로 생긴다. 열 카메라와 온도계로 보이지 않는 열을 보며 질문을 예상하고 확인한다. 위치·운동·열·화학·전기 에너지와 화력·원자력·수력·풍력·태양광 발전의 원리도 속이 보이는 모형으로 다룬다. 대기 시뮬레이션, 과학 교육 게임.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" class="home">
+  <div id="sky"></div><canvas id="gl"></canvas>
+  <div id="marks"></div>
+  <header id="top">
+    <button id="bmap" type="button">처음으로</button>
+    <div id="say" aria-live="polite"><p id="txt"></p><button id="read" type="button">소리로 듣기</button></div>
+    <button id="snd" type="button">소리 켬</button>
+  </header>
+  <figure id="chart" hidden><canvas></canvas></figure>
+  <figure id="loupe" hidden><canvas width="280" height="190"></canvas><p></p><div class="seg"></div></figure>
+  <div id="legend"><b>차가움</b><i></i><b>뜨거움</b></div>
+  <aside id="views">
+    <button type="button" data-v="heat" aria-pressed="true"><i class="k heat"></i>열</button>
+    <button type="button" data-v="air" aria-pressed="true"><i class="k air"></i>바람</button>
+    <button type="button" data-v="ray" aria-pressed="true"><i class="k ray"></i>햇빛</button>
+    <button type="button" data-v="out" aria-pressed="false"><i class="k out"></i>나가는 열</button>
+    <button type="button" data-v="vap" aria-pressed="false"><i class="k vap"></i>수증기</button>
+  </aside>
+  <div id="dock"><div id="panel"></div>
+    <div id="flow"><div class="fr"><b>어디서 왔나요</b><div id="fin"></div></div><div class="fr"><b>어디로 갔나요</b><div id="fout"></div></div></div>
+  </div>
+  <section id="home">
+    <h1>에너지 실험실</h1>
+    <p>공을 떨어뜨리고, 나무를 태우고, 발전기를 돌려 보세요.</p>
+    <button id="go" type="button" class="big">시작하기</button>
+    <nav id="tabs" class="seg"><button type="button">에너지</button><button type="button">날씨</button><button type="button">발전소</button></nav>
+    <ol id="list"></ol>
+    <button id="teach" type="button" class="link">선생님 안내</button>
+  </section>
+  <dialog id="dlg"></dialog>
+</main>
+<noscript>이 실험실은 자바스크립트를 켜야 움직입니다.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
