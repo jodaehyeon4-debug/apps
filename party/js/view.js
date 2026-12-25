@@ -1,12 +1,12 @@
 // 미니게임 화면: 방장이 보낸 자리를 부드럽게 잇고 그린다
 import { T, sky, sunSize, liquid, island, scatter, mesh, joinRaw, mat, box, cyl, sph, Puffs, textSprite, dispose } from './gfx.js';
-import { Char } from './chars.js'; import { make, geoOf, ROLL } from './props.js'; import { moveBody, CFG } from './core.js';
+import { Char, crowd } from './chars.js'; import { make, geoOf, ROLL } from './props.js'; import { moveBody, CFG } from './core.js';
 const Cc = {}, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export class View {
   constructor(G) { this.G = G; this.hud = G.hud; this.ctx = G.c2.getContext('2d'); }
   // meta: {def, pl:[{name,ai,hat,color}], me, d, T, host, cfg}
   start(m) {
-    this.stop(); Object.assign(this, { def: m.def, pl: m.pl, me: m.me, d: m.d, T: m.T, host: m.host, cfg: { ...CFG, ...(m.cfg || {}) }, n: m.pl.length, sc: new T.Scene(), t: 0, st: 0, sn: [], off: null, scs: m.pl.map(() => 0), sh: 0, sm: {}, lbs: [], fl: [], acts: [], parts: [], end: 0, sdim: 0, go: 0, me0: null, mv: 0 });
+    this.stop(); crowd(m.pl.length); Object.assign(this, { def: m.def, pl: m.pl, me: m.me, d: m.d, T: m.T, host: m.host, cfg: { ...CFG, ...(m.cfg || {}) }, n: m.pl.length, sc: new T.Scene(), t: 0, st: 0, sn: [], off: null, scs: m.pl.map(() => 0), sh: 0, sm: {}, lbs: [], fl: [], acts: [], parts: [], end: 0, sdim: 0, go: 0, me0: null, mv: 0 });
     for (const k of ['camr', 'camk', 'camz', 'camfn', 'camo', 'pr', 'mine', 't0', 'ix', 'f', 'mvp', 'msgt', 'lt', 'f', 'sh2', 'oh', 'fj', 'inv', 'hearts', 'lock', 'w', 'fz', 'pd', 'lb', 'im', 'tl', 'dn', 'cur', 'rod', 'tx', 'cb', 'tn', 'oc', 'dead']) delete this[k];
     const v = this.v = m.def.v; this.S = { d: this.d, t: 0, n: this.n, def: m.def }; this.now = performance.now() / 1000;
     this.env = sky(this.sc, v.th); this.puffs = new Puffs(this.sc); this.om = new Map();
@@ -75,7 +75,7 @@ export class View {
   }
   // 답 고르기 판과 하트
   choose(i) { const q = this.d?.q; if (!q || this.me < 0 || this.cho || i < 0 || i >= q.o.length || !this.go || this.end) return; this.cho = i + 1; this.send({ c: i }); this.snd('ok'); }
-  panels() { const q = this.go && !this.end && this.d.q || null; if (q !== this.lq) { this.lq = q; this.cho = 0; } let h = ''; if (q) h = `<h3>${esc(q.t)}</h3><div>${q.o.map((o, i) => `<button data-a="choose" data-v="${i}" class="${this.cho == i + 1 ? 'on' : ''}" ${this.cho || this.me < 0 ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`; this.put(this.hud.pick, h); let l = ''; if (this.hearts && this.d.hp) { const n = this.me >= 0 ? Math.max(0, this.d.hp[this.me]) : 0; if (n) l = '<i></i>'.repeat(n) + '<i class="e"></i>'.repeat(3 - n); } this.put(this.hud.hp, l); }
+  panels() { const q = this.go && !this.end && (this.d.q?.o ? this.d.q : null); if (q !== this.lq) { this.lq = q; this.cho = 0; } let h = ''; if (q) h = `<h3>${esc(q.t)}</h3><div>${q.o.map((o, i) => `<button data-a="choose" data-v="${i}" class="${this.cho == i + 1 ? 'on' : ''}" ${this.cho || this.me < 0 ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`; this.put(this.hud.pick, h); let l = ''; if (this.hearts && this.d.hp) { const n = this.me >= 0 ? Math.max(0, this.d.hp[this.me]) : 0; if (n) l = '<i></i>'.repeat(n) + '<i class="e"></i>'.repeat(3 - n); } this.put(this.hud.hp, l); }
   frame(dt) {
     if (!this.sc || !this.sn.length) return; this.dt = dt; this.now = performance.now() / 1000; const v = this.v, sn = this.sn, last = sn.at(-1);
     this.st = this.go && !this.end ? Math.max(0, this.host ? last.t + Math.min(.05, this.now - last.at) : this.now + this.off) : last.t; const tt = this.host ? last.t : this.st - .1; let a = last, b = last, k = 0; if (!this.host) for (let i = sn.length - 1; i > 0; i--) if (sn[i - 1].t <= tt) { a = sn[i - 1]; b = sn[i]; k = Math.max(0, Math.min(1, (tt - a.t) / Math.max(.001, b.t - a.t))); break; } else if (i == 1) { a = b = sn[0]; }

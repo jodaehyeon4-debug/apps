@@ -1,5 +1,5 @@
 // 광장: 첫 화면, 대기실, 결과, 시상대에 쓰는 무대
-import { T, sky, sunSize, liquid, island, scatter, mesh, box, cyl, starGeo, Puffs, dispose } from './gfx.js'; import { Char, COLORS } from './chars.js';
+import { T, sky, sunSize, liquid, island, scatter, mesh, box, cyl, starGeo, Puffs, dispose } from './gfx.js'; import { Char, COLORS, crowd } from './chars.js';
 export class Plaza {
   constructor(G) { this.G = G; this.ch = new Map(); this.t = 0; this.a = 0; }
   open(th = 'day') { if (this.sc && this.th == th) return; this.close(); this.th = th; const s = this.sc = new T.Scene(); this.env = sky(s, th); this.puffs = new Puffs(s); s.add(liquid(th == 'night' ? 'dark' : 'water', -3.6)); s.add(island(8.6, { h: 3.4 }));
@@ -8,7 +8,7 @@ export class Plaza {
     const l = [], n = 34; for (let i = 0; i < n; i++) { const x = -9 + 18 * i / (n - 1), y = 5.6 + (x * x) * .028; l.push([starGeo(.17, .09, .05, 4), COLORS[i % 8], { p: [x, y, -4.4], r: [0, 0, i] }]); } l.push([cyl(.1, .13, 8), '#fff4d8', { p: [-9, 3.8, -4.4] }], [cyl(.1, .13, 8), '#fff4d8', { p: [9, 3.8, -4.4] }]); s.add(mesh(l)); this.cv = null; }
   close() { if (!this.sc) return; dispose(this.sc); this.sc = null; this.ch.clear(); this.pod = null; this.mode = null; }
   // list: [{id,name,ai,hat,ci,an,me}]
-  set(mode, list) { this.open(mode == 'final' ? 'sunset' : 'day'); if (mode != this.mode) { this.mode = mode; this.a = 0; if (this.pod) { this.sc.remove(this.pod); this.pod = null; } if (mode == 'final') this.podium(); }
+  set(mode, list) { crowd(list.length); this.open(mode == 'final' ? 'sunset' : 'day'); if (mode != this.mode) { this.mode = mode; this.a = 0; if (this.pod) { this.sc.remove(this.pod); this.pod = null; } if (mode == 'final') this.podium(); }
     const seen = new Set(); list.forEach((p, i) => { const sig = [p.ai, p.hat, p.ci, p.name, p.me ? 1 : 0].join(); let o = this.ch.get(p.id); seen.add(p.id); if (!o || o.sig != sig) { const nw = !o; if (o) this.sc.remove(o.c.g); const c = new Char(p.ai, p.hat, { color: COLORS[p.ci || 0], name: mode == 'home' ? '' : p.name, me: p.me }); this.sc.add(c.g); o = { c, sig, vy: 0, y: nw && mode != 'home' ? 7 : o?.y ?? .8, x: o?.x, z: o?.z, pop: 1 }; this.ch.set(p.id, o); } const [x, y, z, s = 1] = this.spot(mode, i, list.length, p); o.tx = x; o.ty = y; o.tz = z; o.ts = s; if (o.x == null) { o.x = x; o.z = z; } o.an = p.an || 0; o.hid = p.hid; });
     for (const [k, o] of this.ch) if (!seen.has(k)) { this.sc.remove(o.c.g); this.ch.delete(k); } }
   podium() { const l = []; for (const [x, h, c] of [[0, 1.7, '#ffc21f'], [-1.9, 1.15, '#cfd6e6'], [1.9, .75, '#e39a5f']]) l.push([box(1.75, h, 1.7, .12), c, { p: [x, h / 2, -.6] }], [box(1.8, .14, 1.75, .06), '#fff8e0', { p: [x, h, -.6] }], [box(1.85, .14, 1.8, .06), '#2b1d2e', { p: [x, .07, -.6] }]); this.pod = mesh(l); this.sc.add(this.pod); }

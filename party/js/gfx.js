@@ -74,8 +74,15 @@ export const mat = rim(new T.MeshLambertMaterial({ vertexColors: true }));
 export const matGlow = new T.MeshBasicMaterial({ vertexColors: true });
 export const matFlat = rim(new T.MeshLambertMaterial({ vertexColors: true, flatShading: true }), .15);
 export const solid = (c, o = {}) => rim(new T.MeshLambertMaterial({ color: c, ...o }), .25);
-export const outline = new T.MeshBasicMaterial({ color: 0x2b1d2e, side: T.BackSide });
-outline.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=position+normal*.022;'); };
+// 친구들 재질: 보송한 가장자리 빛과 부드러운 윤기
+export const matChar = new T.MeshLambertMaterial({ vertexColors: true });
+matChar.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `
+    vec3 vn=normalize(vViewPosition);float rm=pow(1.-clamp(dot(vn,normal),0.,1.),2.2),sp=pow(clamp(dot(normal,normalize(vn+vec3(-.45,.75,.35))),0.,1.),26.);
+    outgoingLight+=diffuseColor.rgb*rm*.5+vec3(1.,.97,.9)*(rm*.1+sp*.07);
+    #include <opaque_fragment>`); };
+// 테두리는 새까만 선 대신 그 자리 색을 짙게 한 선
+export const outline = new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide });
+outline.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=position+normal*.017;'); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb=diffuseColor.rgb*.2+vec3(.018,.008,.02);'); };
 export function mesh(parts, m = mat, sh = 1) { const o = new T.Mesh(parts.isBufferGeometry ? parts : merge(parts), m); o.castShadow = !!sh; o.receiveShadow = true; return o; }
 
 // ── 하늘과 빛
@@ -136,7 +143,8 @@ export const DECO = {
   lamp: () => [[cyl(.06, .1, 2.2), '#4a4670', { p: [0, 1.1, 0] }], [sph(.32), '#fff2a8', { p: [0, 2.4, 0] }]],
   tent: r => { const c = ['#ff5a5f', '#2fa8ff', '#ffb300'][r() * 3 | 0]; return [[cyl(1.1, 1.2, 1.3, 12), '#fff4e0', { p: [0, .65, 0] }], [cone(1.6, 1.3, 12), c, { p: [0, 1.9, 0] }], [sph(.14), '#ffd23f', { p: [0, 2.6, 0] }], [box(.7, .9, .1), '#6b3f5b', { p: [0, .45, 1.13] }]]; },
 };
-export function scatter(kinds, n, place, seed = 7) { const r = rnd(seed), parts = []; for (let i = 0; i < n; i++) { const q = place(r, i); if (!q) continue; const [x, y, z, s = 1] = q, k = kinds[r() * kinds.length | 0], ry = r() * 6.28, m = new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(0, ry, 0)), new T.Vector3(s, s, s)); const g = merge(DECO[k](r)); g.applyMatrix4(m); parts.push(g); } return parts.length ? mesh(joinRaw(parts)) : new T.Group(); }
+// cell을 주면 땅을 네모로 나누어 묶는다. 화면 밖 묶음은 그리지 않게 된다
+export function scatter(kinds, n, place, seed = 7, cell = 0) { const r = rnd(seed), parts = []; for (let i = 0; i < n; i++) { const q = place(r, i); if (!q) continue; const [x, y, z, s = 1] = q, k = kinds[r() * kinds.length | 0], ry = r() * 6.28, m = new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(0, ry, 0)), new T.Vector3(s, s, s)); const g = merge(DECO[k](r)); g.applyMatrix4(m); g.userData.c = cell ? Math.floor(x / cell) + '_' + Math.floor(z / cell) : ''; parts.push(g); } const G = {}; parts.forEach(g => (G[g.userData.c] ||= []).push(g)); const l = Object.values(G).map(p => mesh(joinRaw(p))); if (l.length == 1) return l[0]; const out = new T.Group(); l.forEach(m => out.add(m)); return out; }
 export function joinRaw(gs) { let nv = 0, ni = 0; gs.forEach(g => { nv += g.attributes.position.count; ni += g.index.count; }); const G = new T.BufferGeometry(), I = new Uint32Array(ni); for (const k of ['position', 'normal', 'color']) { const a = new Float32Array(nv * 3); let o = 0; gs.forEach(g => { a.set(g.attributes[k].array, o); o += g.attributes[k].array.length; }); G.setAttribute(k, new T.BufferAttribute(a, 3)); } let o = 0, q = 0; gs.forEach(g => { const a = g.index.array; for (let i = 0; i < a.length; i++) I[q + i] = a[i] + o; q += a.length; o += g.attributes.position.count; }); G.setIndex(new T.BufferAttribute(I, 1)); G.computeBoundingSphere(); return G; }
 
 // 떠 있는 섬: 윗면 높이 0
@@ -147,7 +155,7 @@ export function island(r, { top = '#8ed35b', top2 = '#b7e86b', side = '#b97a4d',
 export class Puffs {
   constructor(scene, n = 260) { this.m = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), rim(new T.MeshLambertMaterial({}), .2), n); this.m.frustumCulled = false; this.m.instanceColor = new T.InstancedBufferAttribute(new Float32Array(n * 3), 3); this.p = []; for (let i = 0; i < n; i++) { this.p.push({ l: 0 }); this.m.setMatrixAt(i, M4.makeScale(0, 0, 0)); } this.i = 0; scene.add(this.m); }
   add(x, y, z, o = {}) { const { n = 10, c = ['#fff'], v = 3, up = 2.5, s = .16, l = .7, g = 9, sp = .2 } = o; for (let k = 0; k < n; k++) { const j = this.i = (this.i + 1) % this.p.length, a = Math.random() * 6.283, q = Math.random() * v; Object.assign(this.p[j], { x: x + (Math.random() - .5) * sp, y: y + (Math.random() - .5) * sp, z: z + (Math.random() - .5) * sp, vx: Math.cos(a) * q, vz: Math.sin(a) * q, vy: up * (.4 + Math.random() * .9), l: l * (.6 + Math.random() * .6), L: l, s: s * (.6 + Math.random() * .8), g }); this.m.setColorAt(j, C(c[Math.random() * c.length | 0])); } this.m.instanceColor.needsUpdate = true; }
-  tick(dt) { let any = 0; this.p.forEach((p, i) => { if (p.l <= 0) return; any = 1; p.l -= dt; p.vy -= p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; const s = p.l > 0 ? p.s * Math.min(1, p.l / p.L * 2) : 0; M4.makeScale(s, s, s); M4.setPosition(p.x, p.y, p.z); this.m.setMatrixAt(i, M4); }); if (any) this.m.instanceMatrix.needsUpdate = true; }
+  tick(dt) { let any = 0; this.p.forEach((p, i) => { if (p.l <= 0) return; any = 1; p.l -= dt; p.vy -= p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; const s = p.l > 0 ? p.s * Math.min(1, p.l / p.L * 2) : 0; M4.makeScale(s, s, s); M4.setPosition(p.x, p.y, p.z); this.m.setMatrixAt(i, M4); }); if (any) this.m.instanceMatrix.needsUpdate = true; this.m.visible = !!any; }
 }
 // 글씨 그림
 export function textSprite(t, { c = '#fff', bg = null, size = 44, h = .42, stroke = '#2b1d2e', depth = false } = {}) {
