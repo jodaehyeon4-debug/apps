@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>남원 밤배달</title>
+<meta name="claude:search" content="남원 시내를 스쿠터로 달리며 음식을 배달하는 3D 웹게임. 주문을 받고 가게에서 음식을 실어 식기 전에 손님 집 문 앞까지 간다. 비 오는 밤, 눈, 노을, 한낮의 거리와 네온 간판, 젖은 길에 비친 불빛이 나온다. 배달 게임, 드라이빙 게임, 딜리버리 시뮬레이터.">
+<meta name="description" content="스쿠터를 타고 진짜 남원 시내 길을 달리며 음식을 배달하는 3D 게임. 가게에서 음식을 받아 식기 전에 손님 집 문 앞까지 가져다줍니다.">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="cv"></canvas><div id="fade"></div>
+<div id="hud" hidden>
+  <div id="tl"><div id="goal"><b id="gname"></b><span id="gd"></span><i id="gsub"></i></div><div id="slips"></div></div>
+  <div id="tr"><canvas id="mini"></canvas><div id="clock"><b id="ct"></b><span id="cm"></span></div></div>
+  <div id="offers"></div><div id="tag"><b></b></div><div id="spd"><b>0</b><span>km/h</span><em id="lim"></em></div>
+  <div id="toast"></div><div id="tip"></div><button id="bp" aria-label="잠깐 멈춤"></button>
+  <div id="pad"><div id="stick"><i></i></div><button id="bh">빵</button><button id="bb">멈춤</button><button id="bg">달리기</button></div>
+</div>
+<div id="scene" hidden><div id="ask"></div><div id="say"></div></div>
+<div id="page"></div>
+<div id="load"><div class="sign"><span>남원</span><b>밤배달</b></div><p id="lt">불러오는 중</p><div class="bar"><i id="lb"></i></div></div>
+<script type="module" src="game.js"></script>
+</body></html>
