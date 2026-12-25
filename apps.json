@@ -379,6 +379,22 @@
           "url": "https://claude.ai/artifact/TM1dAvpVL25Dj4UZLLRD1f"
         }
       ]
+    },
+    {
+      "id": "slow-island",
+      "title": "작은 섬, 느린 하루",
+      "desc": "동물 이웃 49명과 사는 3D 섬 생활 게임. 낚시·곤충 채집·밭 가꾸기·집 꾸미기를 하고, 진짜 시계에 맞춰 계절과 밤낮이 바뀌어요.",
+      "subjects": [
+        "쉬는 시간"
+      ],
+      "grades": [
+        5,
+        6
+      ],
+      "status": "dev",
+      "repo": "slow-island",
+      "url": "https://jodaehyeon4-debug.github.io/apps/slow-island/",
+      "thumb": "thumbs/slow-island.jpg"
     }
   ]
 }

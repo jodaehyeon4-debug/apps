@@ -15,6 +15,8 @@
 2. **GitHub 저장소 목록** — Pages가 켜진 새 저장소는 `apps.json`에 없어도 카드가 생깁니다. `hub.json`이 있으면 그 내용으로, 없으면 페이지 제목으로 '새로 올라온 앱' 칸에 놓입니다. 마지막 푸시 날짜로 "n일 전 업데이트"를 표시합니다.
 3. **GitHub 밖에 있는 앱**(Firebase `web.app`, 구글 Apps Script, Claude 아티팩트)은 자동으로 찾을 수 없어서 `apps.json`에 직접 적습니다.
 
+4. **이 저장소 안에 실행본을 둔 앱**(`party/`, `ecocity/`, `slow-island/`)도 자동으로 찾지 못합니다. `apps.json`에 항목과 `url`(`https://jodaehyeon4-debug.github.io/apps/<폴더>/`)을 적고 `thumbs/`에 그림(640×360)을 둡니다.
+
 카드로 만들지 않을 저장소는 `apps.json`의 `site.ignoreRepos`에 적습니다.
 
 ## hub.json (각 앱 저장소의 맨 위 폴더에 둠)
