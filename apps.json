@@ -580,6 +580,34 @@
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/angle/",
       "updated": "2026-12-25"
+    },
+    {
+      "id": "hop",
+      "title": "폴짝 징검다리",
+      "desc": "밀려오는 파도를 피해 번호 돌을 뛰어넘는 5학년 수학 액션 게임. 지금 선 돌의 약수인 신발만 힘이 나고, 공배수 돌에서 신발을 갈아 신으며 도깨비 대장을 물리쳐요.",
+      "subjects": [
+        "수학"
+      ],
+      "grades": [
+        5
+      ],
+      "status": "dev",
+      "url": "https://jodaehyeon4-debug.github.io/apps/hop/",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "law-robots",
+      "title": "법을 바꿔라! 글자대로 로봇",
+      "desc": "로봇은 법을 글자 그대로 지킨다. 낱말을 몰래 가져와 법판의 문장을 고치고, 쫓겨난 이웃을 구하는 액션 퍼즐. 12스테이지와 대왕전, 헌법 조항 모으기.",
+      "subjects": [
+        "국어"
+      ],
+      "grades": [
+        5
+      ],
+      "status": "dev",
+      "url": "https://jodaehyeon4-debug.github.io/apps/law-robots/",
+      "updated": "2026-12-25"
     }
   ]
 }
