@@ -11,7 +11,7 @@
   "namwon3d": {
    "autoThumb": true,
    "shotAt": 1798165745273,
-   "sha": "afc025898ef4edf069ed10edacb40c2055558c5f",
+   "sha": "6f08c72c582fc58734fe3b1f859827c77f312f36",
    "title": "남원 3D 지도",
    "intro": "남원시 전체를 실제 자료로 옮긴 초등 탐구용 3차원 지도입니다. 묶기(빌드) 없이 그대로 열리는 정적 웹앱입니다(three.js r188, WebGL2)."
   },
@@ -261,7 +261,7 @@
    "shotAt": 1798178814130
   },
   "late-clock": {
-   "sha": "4cc55a5f81a611df6bf0b76ea507897eb2a5f351",
+   "sha": "f1da5bf15ae972f8e72c95838dfb3fd44a258e85",
    "title": "시계가 좀 늦어서",
    "intro": "시계로 가득한 빈집에서 물건에 남은 기억을 거꾸로 따라가는 도트 이야기 게임. 30~40분, 소리를 켜고 하세요.",
    "autoThumb": true,
