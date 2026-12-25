@@ -296,6 +296,14 @@
    "autoThumb": true,
    "shotSha": "7622d4e7b2fff8daad654b492f1af1db56e6b1de",
    "shotAt": 1798204437452
+  },
+  "bike": {
+   "sha": "3ef6ab3a5eb72dfe9b2e4346181ecfec5217b295",
+   "title": "남원 한 바퀴: 눈 온 저녁의 자전거 산책",
+   "intro": "눈 온 저녁, 공공자전거를 빌려 진짜 남원 거리를 달리는 3D 산책 게임. 실제 가게 간판이 켜진 골목을 지나 광한루원, 요천, 남원역까지 여덟 곳의 도장을 모읍니다. 컴퓨터용.",
+   "autoThumb": true,
+   "shot": "need",
+   "tries": 1
   }
  },
  "beat": "2026-12-25"
