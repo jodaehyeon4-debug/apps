@@ -15,7 +15,8 @@ const HOST = `https://${user}.github.io/`;
 const DAY = 864e5, now = Date.now();
 const token = process.env.GITHUB_TOKEN;
 const log = (...a) => console.log(...a);
-const notes = [];
+const notes = [], fresh = new Set(); // fresh: 이번에 새로 만든 카드 (주소가 열린 것을 이미 확인함)
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function get(url, opt = {}) {
   for (let i = 0; ; i++) {
@@ -93,10 +94,12 @@ async function lastCommit(repo, branch, path) {
   return c?.[0] ? { sha: c[0].sha, date: c[0].commit.committer.date } : null;
 }
 async function readApp(repo, sha, path) {
-  const at = f => (path ? path + '/' : '') + f;
-  let html = await raw(repo, sha, at('index.html')) || '';
+  let dir = path, html = await raw(repo, sha, (path ? path + '/' : '') + 'index.html');
+  if (html === null && !path && (html = await raw(repo, sha, 'docs/index.html')) !== null) dir = 'docs'; // Pages를 /docs로 켠 저장소
+  const at = f => (dir ? dir + '/' : '') + f;
+  html ||= '';
   const jump = html.length < 3000 && html.match(/http-equiv=["']refresh["'][^>]*url=([^"'>\s]+)/i);
-  const readme = await raw(repo, sha, at('README.md')) || '';
+  const readme = await raw(repo, sha, at('README.md')) || (dir !== path && await raw(repo, sha, 'README.md')) || '';
   let title = html.match(/<title[^>]*>([^<]*)/i)?.[1];
   if (jump && !/^https?:/.test(jump[1])) html = await raw(repo, sha, at(jump[1].replace(/^\.?\//, '').replace(/\/?$/, '/')) + 'index.html') || html;
   title = html.match(/<title[^>]*>([^<]*)/i)?.[1] || title || '';
@@ -169,6 +172,7 @@ for (const r of repos) {
   const root = await api(`/repos/${user}/${r.name}/contents/?ref=${encodeURIComponent(r.default_branch)}`) || [];
   let paths = [];
   if (r.name !== HUB && root.some(f => f.name === 'index.html')) paths = [''];
+  else if (r.name !== HUB && root.some(f => f.name === 'docs' && f.type === 'dir') && await opens(HOST + r.name + '/')) paths = ['']; // Pages를 /docs로 켠 저장소
   else for (const d of root.filter(f => f.type === 'dir' && !SKIP_DIR.test(f.name))) {
     if (have.has(`${r.name}/${d.name}`.toLowerCase())) continue;
     const inside = await api(`/repos/${user}/${r.name}/contents/${encodeURIComponent(d.name)}?ref=${encodeURIComponent(r.default_branch)}`) || [];
@@ -178,8 +182,10 @@ for (const r of repos) {
     const key = `${r.name}/${path}`.toLowerCase();
     if (have.has(key) || ignorePaths.has(key)) continue;
     const url = HOST + r.name + '/' + (path ? encodeURIComponent(path) + '/' : '');
-    if (!await opens(url)) continue;
     const commit = await lastCommit(r.name, r.default_branch, path); if (!commit) continue;
+    let up = await opens(url);
+    while (!up && now - new Date(commit.date) < 15 * 60e3 && Date.now() - now < 6 * 60e3) { await sleep(15000); up = await opens(url); } // 막 올린 폴더는 Pages가 내보낼 때까지 기다림
+    if (!up) continue;
     const app = await readApp(r.name, commit.sha, path);
     let id = (path || r.name).toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-|-$/g, '');
     while (data.apps.some(c => c.id === id)) id += '-2';
@@ -187,7 +193,7 @@ for (const r of repos) {
       subjects: guessSubjects(app.text), grades: guessGrades(app.text), status: 'dev', ...(path ? {} : { repo: r.name }), url };
     if (app.hub) for (const k of ['title', 'desc', 'subjects', 'grades', 'status', 'hide']) if (app.hub[k] !== undefined) card[k] = app.hub[k];
     data.apps.push(card); have.add(key);
-    state.cards[id] = { sha: commit.sha, title: app.title, intro: app.intro, autoThumb: true, shot: 'need' };
+    state.cards[id] = { sha: commit.sha, title: app.title, intro: app.intro, autoThumb: true, shot: 'need' }; fresh.add(id);
     notes.push(`새 카드: ${card.title}`);
   }
 }
@@ -223,7 +229,7 @@ for (const c of data.apps) {
   const stale = s.autoThumb && s.shotSha !== s.sha && now - (s.shotAt || 0) > 3 * DAY;
   if (c.thumb && s.shot !== 'need' && !stale) continue;
   const commit = await lastCommit(at.repo, byName.get(at.repo.toLowerCase())?.default_branch || 'main', at.path);
-  if (commit && now - new Date(commit.date) < 10 * 60e3) { s.shot = 'need'; continue; } // Pages가 새 판을 내보낼 시간을 줌
+  if (!fresh.has(c.id) && commit && now - new Date(commit.date) < 10 * 60e3) { s.shot = 'need'; continue; } // Pages가 새 판을 내보낼 시간을 줌
   if (DRY) { log('찍을 그림:', c.title); continue; }
   const file = `thumbs/${c.id}.jpg`;
   s.tries = (s.tries || 0) + 1;
