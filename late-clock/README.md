@@ -5,4 +5,4 @@
 - 키보드, 마우스, 손가락 어느 것으로도 할 수 있습니다. 소리를 켜고 하면 좋습니다.
 - 가족의 죽음을 다룹니다.
 - `index.html` 하나로 열립니다. 어디까지 봤는지만 그 기기에 저장합니다.
-- 글꼴은 Galmuri(SIL OFL 1.1), 악기 소리는 FluidR3 GM(MIT)입니다.
+- 글꼴은 Galmuri(SIL OFL 1.1), 악기 소리는 FluidR3 GM(MIT), 인물 도트를 만든 도구는 Pixelcore(MIT)입니다.
