@@ -828,6 +828,21 @@
       "url": "https://jodaehyeon4-debug.github.io/apps/truck/",
       "updated": "2026-12-25",
       "thumb": "thumbs/truck.jpg"
+    },
+    {
+      "id": "born",
+      "title": "태어나 보니",
+      "desc": "번호표를 뽑고 동물로 태어나 그 눈으로 한평생을 사는 1인칭 인생 게임. 한 판은 한 번의 탄생, 길어야 한 시간. 동물 393가지로 태어날 확률도 나옵니다.",
+      "subjects": [
+        "쉬는 시간"
+      ],
+      "grades": [
+        "어른"
+      ],
+      "status": "dev",
+      "url": "https://jodaehyeon4-debug.github.io/apps/born/",
+      "updated": "2026-12-25",
+      "thumb": "thumbs/born.jpg"
     }
   ]
 }

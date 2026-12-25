@@ -71,7 +71,7 @@
   "deokgwa-farm": {
    "autoThumb": true,
    "shotAt": 1798165745274,
-   "sha": "dce258e17bfa782c8869f2b62570691131152a4f",
+   "sha": "d7c5bde892941789cec4c624ac5d72c63c945f4e",
    "title": "덕과초 텃밭 일기",
    "intro": "학교 텃밭을 가꾸며 마을 사람들과 친해지는 도트 농장 게임입니다. 설치할 것 없이 index.html 하나만 열면 됩니다."
   },
@@ -288,6 +288,14 @@
    "autoThumb": true,
    "shotSha": "704150ce6afcbcd9637d3a20141f2ca2d90b0de6",
    "shotAt": 1798201756987
+  },
+  "born": {
+   "sha": "7622d4e7b2fff8daad654b492f1af1db56e6b1de",
+   "title": "태어나 보니",
+   "intro": "번호표를 뽑고 동물로 태어나 그 눈으로 한평생을 사는 1인칭 인생 게임. 한 판은 한 번의 탄생, 길어야 한 시간. 동물 393가지로 태어날 확률도 계산해 줍니다.",
+   "autoThumb": true,
+   "shotSha": "7622d4e7b2fff8daad654b492f1af1db56e6b1de",
+   "shotAt": 1798204437452
   }
  },
  "beat": "2026-12-25"
