@@ -734,11 +734,14 @@
     {
       "id": "last-train",
       "title": "막차",
-      "desc": "한밤의 기차역에서 막차를 떠나보내는 넓은 방탈출. 혼자서도, 여덟 명까지 함께도.",
+      "desc": "한밤의 기차역을 돌아다니며 퍼즐 12개를 풀어 막차를 떠나보내는 3D 방탈출. 혼자서도, 방을 만들어 여덟 명까지 함께도 해요.",
       "subjects": [
-        "새로 올라온 앱"
+        "쉬는 시간"
       ],
-      "grades": [],
+      "grades": [
+        5,
+        6
+      ],
       "status": "dev",
       "repo": "last-train",
       "url": "https://jodaehyeon4-debug.github.io/last-train/",
