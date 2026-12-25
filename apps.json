@@ -858,7 +858,8 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/bike/",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "thumb": "thumbs/bike.jpg"
     }
   ]
 }
