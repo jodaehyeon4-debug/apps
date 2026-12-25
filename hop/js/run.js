@@ -35,7 +35,7 @@ export class Run {
     if (this.over) return; this.t += dt; if (this.inv > 0) this.inv -= dt; if (this.ct > 0 && !this.air && (this.ct -= dt) <= 0) this.combo = 0; this.en = Math.min(this.bareMax, this.en + dt / 5);
     if (this.air) { this.air += dt; if (this.air >= this.dur) this.land(); } else if (this.stun > 0) this.stun -= dt;
     if (!this.air && this.stun <= 0 && this.buf != null && !this.over) { const b = this.buf; this.buf = null; this.hop(b); }
-    if (this.over || !this.go) return;
+    if (this.over || !this.go || this.p < (this.hold || 0)) return;
     if (this.v) { this.w = Math.max(this.w + this.v * dt, this.x - this.lead); if (this.w >= this.x - .4) { this.w = this.x - Math.max(6, this.lead * .6); this.hurt('wave'); if (this.over) return; } }
     if (this.s.boss) { this.zt -= dt; if (!this.zap && this.zt <= 0) { const z = this.s.boss.zap; this.zap = z[this.zi++ % z.length]; this.zt = this.lv ? [0, 4.2, 2.8, 2.1][this.lv] : 4.5; this.emit('warn', { m: this.zap }); } else if (this.zap && this.zt <= 0) { const m = this.zap; this.zap = 0; this.zt = [6.5, 6.5, 5, 3.5][this.lv]; const on = !this.air && this.p && this.p % m == 0; this.emit('zap', { m, on }); if (on) this.hurt('zap'); } }
   }
