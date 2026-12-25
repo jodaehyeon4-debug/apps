@@ -208,7 +208,7 @@
     {
       "id": "baseball-rules",
       "title": "내가 뛴다",
-      "desc": "유격수, 주자, 포수, 투수, 타자, 심판이 되어 1인칭으로 직접 뛰면서 야구 규칙을 배우는 3D 웹 게임입니다.",
+      "desc": "유격수, 심판, 주자가 되어 1인칭으로 직접 뛰면서 야구 규칙을 배우는 게임. 신인부터 은퇴까지 아홉 명을 키우는 커리어 모드도 있어요",
       "subjects": [
         "체육"
       ],
@@ -562,10 +562,10 @@
         5,
         6
       ],
-      "status": "plan",
-      "url": "",
-      "expect": "https://jodaehyeon4-debug.github.io/apps/energy/",
-      "thumb": "thumbs/energy.jpg"
+      "status": "dev",
+      "url": "https://jodaehyeon4-debug.github.io/apps/energy/",
+      "thumb": "thumbs/energy.jpg",
+      "updated": "2026-12-25"
     }
   ]
 }
