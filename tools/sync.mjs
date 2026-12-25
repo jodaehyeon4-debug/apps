@@ -246,5 +246,5 @@ log(notes.length ? notes.join('\n') : '바뀐 것 없음');
 if (!DRY) {
   fs.writeFileSync('apps.json', JSON.stringify(data, null, 2) + '\n');
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1) + '\n');
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `msg=${(notes[0] || '날짜 갱신') + (notes.length > 1 ? ` 외 ${notes.length - 1}건` : '')}\n`);
+  if (process.env.CI) fs.writeFileSync('/tmp/drawer-msg', (notes[0] || '날짜 갱신') + (notes.length > 1 ? ` 외 ${notes.length - 1}건` : ''));
 }
