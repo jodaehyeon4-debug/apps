@@ -136,9 +136,10 @@
   },
   "baseball-gm": {
    "autoThumb": true,
-   "shot": "need",
    "sha": "89a9c799df5664ebae8e24f60ac9efadf042b723",
-   "title": "단장 일지"
+   "title": "단장 일지",
+   "shotSha": "89a9c799df5664ebae8e24f60ac9efadf042b723",
+   "shotAt": 1798166128089
   },
   "slow-island": {
    "sha": "a9e59513c0dc1753b8a1bf86cc9d45676a3c6698",
