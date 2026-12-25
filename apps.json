@@ -654,7 +654,8 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/kongtteok/",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "thumb": "thumbs/kongtteok.jpg"
     },
     {
       "id": "clock-town",
@@ -668,7 +669,8 @@
       ],
       "status": "dev",
       "url": "https://jodaehyeon4-debug.github.io/apps/clock-town/",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "thumb": "thumbs/clock-town.jpg"
     },
     {
       "id": "snack-stall",
@@ -682,6 +684,21 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/snack-stall/",
+      "updated": "2026-12-25",
+      "thumb": "thumbs/snack-stall.jpg"
+    },
+    {
+      "id": "shadow-dokkaebi",
+      "title": "그림자 도깨비",
+      "desc": "햇빛에 닿으면 빗자루로 변하는 도깨비가 되어, 지구와 달을 돌려 그림자를 만들고 마을을 빠져나가는 잠입 게임. 자전과 공전, 달의 모양, 계절별 별자리를 써야 길이 열린다.",
+      "subjects": [
+        "과학"
+      ],
+      "grades": [
+        6
+      ],
+      "status": "live",
+      "url": "https://jodaehyeon4-debug.github.io/apps/shadow-dokkaebi/",
       "updated": "2026-12-25"
     }
   ]
