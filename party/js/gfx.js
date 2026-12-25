@@ -75,14 +75,11 @@ export const matGlow = new T.MeshBasicMaterial({ vertexColors: true });
 export const matFlat = rim(new T.MeshLambertMaterial({ vertexColors: true, flatShading: true }), .15);
 export const solid = (c, o = {}) => rim(new T.MeshLambertMaterial({ color: c, ...o }), .25);
 // 친구들 재질: 보송한 가장자리 빛과 부드러운 윤기
-export const matChar = new T.MeshLambertMaterial({ vertexColors: true });
-matChar.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `
-    vec3 vn=normalize(vViewPosition);float rm=pow(1.-clamp(dot(vn,normal),0.,1.),2.2),sp=pow(clamp(dot(normal,normalize(vn+vec3(-.45,.75,.35))),0.,1.),26.);
-    outgoingLight+=diffuseColor.rgb*rm*.5+vec3(1.,.97,.9)*(rm*.1+sp*.07);
-    #include <opaque_fragment>`); };
-// 테두리는 새까만 선 대신 그 자리 색을 짙게 한 선
-export const outline = new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide });
-outline.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=position+normal*.017;'); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb=diffuseColor.rgb*.2+vec3(.018,.008,.02);'); };
+export const charMat = o => { const m = new T.MeshLambertMaterial({ vertexColors: true, ...o }); m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `
+    vec3 vn=normalize(vViewPosition);float rm=pow(1.-clamp(dot(vn,normal),0.,1.),2.6),sp=pow(clamp(dot(normal,normalize(vn+vec3(-.45,.75,.35))),0.,1.),22.);
+    outgoingLight=mix(outgoingLight,diffuseColor.rgb*1.04,.3)+diffuseColor.rgb*rm*.34+vec3(1.,.97,.9)*(rm*.07+sp*.05);
+    #include <opaque_fragment>`); }; m.customProgramCacheKey = () => 'char'; return m; };
+export const matChar = charMat({});
 export function mesh(parts, m = mat, sh = 1) { const o = new T.Mesh(parts.isBufferGeometry ? parts : merge(parts), m); o.castShadow = !!sh; o.receiveShadow = true; return o; }
 
 // ── 하늘과 빛

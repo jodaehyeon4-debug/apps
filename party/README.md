@@ -20,3 +20,11 @@
 
 ## 쓴 것
 three.js r180(MIT), PeerJS 1.5.5(MIT), 주아체(OFL). 라이선스는 `vendor/`에 있습니다. 그림과 소리, 캐릭터는 모두 새로 만든 것입니다.
+
+## 배경음악
+`assets/bgm/`의 12곡은 `test/music/bgm.py`에 적힌 악보로 만들었습니다. 고치려면 fluidsynth, ffmpeg, FluidR3 GM 악기 모음을 갖추고 `python3 bgm.py 곡이름`을 돌린 뒤 `out/`의 mp3를 옮깁니다. 곡 길이가 바뀌면 `js/audio.js`의 `LEN`도 고칩니다. 게임마다 쓰는 곡은 `js/main.js`의 `TUNE`에 있습니다.
+악기 소리: FluidR3 GM SoundFont, © 2000-2002, 2008 Frank Wen, MIT License.
+
+## 캐릭터 얼굴과 자판
+- 얼굴은 `js/chars.js`의 `paint()`가 그림으로 그려 머리 표면에 입힙니다. 머리 모양은 `hd()`, 주둥이 크기는 `MUZ`입니다. 확인은 `test/chars.html?from=0`과 `?from=8`.
+- 단추에 `data-pk`를 붙이면 자판으로 눌립니다(s 스페이스, x X, l r 화살표, 숫자).
