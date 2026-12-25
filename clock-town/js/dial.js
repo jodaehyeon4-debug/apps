@@ -1,0 +1,26 @@
+// 손으로 돌리는 시계. 긴바늘을 돌리면 짧은바늘이 따라 돈다
+import { angM, angH, mod } from './time.js';
+const N = 'http://www.w3.org/2000/svg', el = (t, a, p) => { const e = document.createElementNS(N, t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; }, pt = (a, r) => [Math.sin(a * Math.PI / 180) * r, -Math.cos(a * Math.PI / 180) * r]; let uid = 0;
+export class Dial {
+  constructor(root, { mini } = {}) {
+    this.t = 0; this.snap = 5; const id = 'd' + uid++, s = this.s = el('svg', { viewBox: '-118 -118 236 236', class: 'dial' + (mini ? ' mini' : ''), role: 'img', 'aria-label': '시계' }, root), d = el('defs', {}, s), g = (n, a, b) => { const q = el('radialGradient', { id: id + n, cx: .38, cy: .3, r: .8 }, d); el('stop', { offset: 0, 'stop-color': a }, q); el('stop', { offset: 1, 'stop-color': b }, q); return `url(#${id + n})`; };
+    el('circle', { r: 114, fill: g('a', '#ffe08a', '#c47a2c') }, s); el('circle', { r: 104, fill: '#8f5522' }, s); el('circle', { r: 101, fill: g('b', '#fffdf6', '#f6e8cc') }, s); if (mini) el('circle', { r: 113, fill: 'none', stroke: '#2b1d2e', 'stroke-width': 7 }, s);
+    this.sec = el('path', { fill: '#2f7fe0', opacity: 0 }, s); if (!mini) for (let i = 0; i < 60; i++) { const [x, y] = pt(i * 6, 97), [a, b] = pt(i * 6, i % 5 ? 90 : 84); el('line', { x1: x, y1: y, x2: a, y2: b, stroke: i % 5 ? '#a08c78' : '#4a3530', 'stroke-width': i % 5 ? 1.6 : 4, 'stroke-linecap': 'round' }, s); }
+    for (let i = 1; i <= 12; i++) { if (mini && i % 3) { const [x, y] = pt(i * 30, 84); el('circle', { cx: x, cy: y, r: 5, fill: '#4a3530' }, s); continue; } const [x, y] = pt(i * 30, mini ? 74 : 69), t = el('text', { x, y: y + (mini ? 12 : 8.5), 'text-anchor': 'middle', 'font-size': mini ? 36 : 25, fill: '#4a3530' }, s); t.textContent = i; }
+    this.ring = el('g', { class: 'ring' }, s); if (!mini) for (let i = 1; i <= 12; i++) { const [x, y] = pt(i * 30, 109.2), t = el('text', { x, y: y + 4.2, 'text-anchor': 'middle', 'font-size': 12, fill: '#fff', stroke: '#1f4f98', 'stroke-width': 3.4, 'paint-order': 'stroke' }, this.ring); this['r' + i] = t; }
+    this.gh = el('g', { opacity: 0 }, s); el('path', { d: 'M-4 10L-4 -62L-9 -62L0 -80L9 -62L4 -62L4 10Z', fill: '#2f7fe0', opacity: .35 }, this.gh);
+    const hand = (L, w, c, k, txt) => { const h = el('g', { class: 'hand' }, s); el('path', { d: `M${-w} 14L${-w * .8} ${-L + w * 3}L${-w * 1.9} ${-L + w * 3}L0 ${-L}L${w * 1.9} ${-L + w * 3}L${w * .8} ${-L + w * 3}L${w} 14Z`, fill: c, stroke: k, 'stroke-width': mini ? 4 : 2, 'stroke-linejoin': 'round' }, h); if (txt) { const q = el('g', { transform: `translate(0 ${-L * .5})` }, h); el('circle', { r: 9, fill: '#fff', stroke: k, 'stroke-width': 2 }, q); const t = el('text', { y: 4.4, 'text-anchor': 'middle', 'font-size': 13, fill: k }, q); t.textContent = txt; h.lab = q; } return h; };
+    this.h = hand(mini ? 54 : 54, mini ? 9 : 7, '#ff6a58', '#a82a22', mini ? '' : '시'); this.m = hand(mini ? 84 : 85, mini ? 7 : 5, '#4a94f2', '#1b4a96', mini ? '' : '분'); el('circle', { r: mini ? 11 : 9, fill: '#ffd65c', stroke: '#8f5522', 'stroke-width': 3 }, s);
+    this.set(0); if (!mini) this.bind();
+  }
+  set(t) { this.t = t; const a = angM(t), b = angH(t); this.m.setAttribute('transform', `rotate(${a})`); this.h.setAttribute('transform', `rotate(${b})`); this.m.lab?.lastChild.setAttribute('transform', `rotate(${-a})`); this.h.lab?.lastChild.setAttribute('transform', `rotate(${-b})`); if (this.fill) { const [x, y] = pt(a, 60); this.sec.setAttribute('d', a < .5 ? '' : `M0 0L0 -60A60 60 0 ${a > 180 ? 1 : 0} 1 ${x} ${y}Z`); } }
+  // 도움: 1 바깥에 분 숫자, 2 맞는 자리에 흐린 바늘
+  hint(k, t, before) { this.ring.style.display = k ? '' : 'none'; this.fill = k; this.sec.setAttribute('opacity', k ? .13 : 0); this.gh.setAttribute('opacity', k > 1 ? 1 : 0); for (let i = 1; i <= 12; i++) if (this['r' + i]) this['r' + i].textContent = before ? (i == 12 ? '0' : 60 - i * 5) : i == 12 ? '0' : i * 5; if (t != null) this.gh.setAttribute('transform', `rotate(${angM(t)})`); this.set(this.t); }
+  bind() {
+    const s = this.s; let g = null; const an = e => { const b = s.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2; return [mod(Math.atan2(x, -y) * 180 / Math.PI, 360), Math.hypot(x, y) / b.width * 236]; }, dd = (a, b) => { const d = mod(a - b, 360); return d > 180 ? d - 360 : d; };
+    s.addEventListener('pointerdown', e => { if (this.off) return; e.preventDefault(); s.setPointerCapture(e.pointerId); const [a, r] = an(e), m = Math.abs(dd(a, angM(this.t))), h = Math.abs(dd(a, angH(this.t))); g = { id: e.pointerId, a, k: r < 62 && h < 28 && h < m ? 'h' : 'm', t: this.t }; this[g.k].classList.add('on'); });
+    s.addEventListener('pointermove', e => { if (!g || e.pointerId != g.id) return; const [a, r] = an(e); if (r < 8) return; const d = dd(a, g.a); g.a = a; g.t += g.k == 'm' ? d / 6 : d * 2; const v = Math.round(g.t / this.snap) * this.snap; if (v != this.t) { const o = this.t; this.set(v); this.on?.(v, o); } });
+    const up = () => { if (!g) return; this[g.k].classList.remove('on'); g = null; }; s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up);
+  }
+  move(d) { const o = this.t; this.set(Math.round((this.t + d) / this.snap) * this.snap); this.on?.(this.t, o); }
+}

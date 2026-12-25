@@ -1,0 +1,5 @@
+// 마을을 여러 시각에 찍어 보기
+import {chromium} from 'playwright';const b=await chromium.launch({executablePath:process.env.CH||'/opt/pw-browsers/chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1200,height:675}});p.on('pageerror',e=>console.log('ERR',e.stack));p.on('console',m=>/Driver/.test(m.text())||console.log(m.text().slice(0,900)));
+await p.goto('http://localhost:8125/test/town.html');await p.waitForFunction(()=>document.title=='ok',null,{timeout:60000});
+const L={z:[600,0,24,32,0,0,-1],a:[600,0,24,32,0,0,-1],b:[615,0,10,13,0,.5,-2,['fountain',610,630]],c:[1230,0,24,32,0,0,-1],d:[1100,-13,9,6,-13,1,-7,['flower',1098,1110]],e:[540,9,10,14,9,0,2,['pads',538,550]],f:[555,-3,9,18,-3,.5,5,['bus',554,560]],g:[600,14,10,8,15,0,-3,['bridge',598,610]],h:[600,-17,7,14,-16,1,4,['balloon',598,610]]};
+for(const k of (process.argv[2]||'abcdefgh')){console.log(k,await p.evaluate(a=>shot(...a),L[k]));await p.screenshot({path:`/tmp/t_${k}.jpg`,type:'jpeg',quality:85})}await b.close()

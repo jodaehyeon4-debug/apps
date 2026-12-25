@@ -1,0 +1,4 @@
+<body style="margin:0"><style>@font-face{font-family:Jua;src:url(../vendor/jua.woff2)}</style><script type=module>
+import {T} from '../js/gfx.js';import {loadFriends} from '../js/chars.js';import {Town} from '../js/town.js';
+await document.fonts.load('20px Jua','가1');await loadFriends();const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+const w=new Town(),c=new T.PerspectiveCamera(35,innerWidth/innerHeight,.1,400);window.shot=(t,cx,cy,cz,x,y,z,ev,R=26)=>{if(ev)w.event(...ev);w.sky.size(R);w.sky.at(x,z);w.set(t);for(let i=0;i<20;i++)w.tick(.05,i*.05);c.position.set(cx,cy,cz);c.lookAt(x,y,z);r.info.reset();r.render(w.sc,c);return [r.info.render.calls,r.info.render.triangles]};document.title='ok'</script>
