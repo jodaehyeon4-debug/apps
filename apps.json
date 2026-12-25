@@ -795,6 +795,22 @@
       "url": "https://jodaehyeon4-debug.github.io/apps/batchim/",
       "updated": "2026-12-25",
       "thumb": "thumbs/batchim.jpg"
+    },
+    {
+      "id": "climate-cards",
+      "title": "기후 원정대",
+      "desc": "세계 여섯 기후의 동물·옷·집 카드 159장으로 덱을 짜서 친구나 컴퓨터와 겨루는 1대1 카드 대전. 먹이사슬과 기후에 맞는 생활이 곧 전투 규칙이에요.",
+      "subjects": [
+        "사회",
+        "과학"
+      ],
+      "grades": [
+        6
+      ],
+      "status": "dev",
+      "url": "https://jodaehyeon4-debug.github.io/apps/climate-cards/",
+      "updated": "2026-12-25",
+      "thumb": "thumbs/climate-cards.jpg"
     }
   ]
 }
