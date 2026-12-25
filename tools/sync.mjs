@@ -58,11 +58,11 @@ function readmeIntro(md) {
   }
   return '';
 }
-function similar(a, b) { // 두 글자씩 겹치는 비율
+function similar(a, b) { // 짧은 쪽 글이 긴 쪽에 얼마나 들어 있나 (길이만 달라진 소개는 같은 것으로 봄)
   const g = s => { const m = new Map(); s = s.replace(/\s/g, ''); for (let i = 0; i < s.length - 1; i++) m.set(s.slice(i, i + 2), (m.get(s.slice(i, i + 2)) || 0) + 1); return m; };
-  const A = g(a), B = g(b); let hit = 0, all = 0;
-  A.forEach((n, k) => hit += Math.min(n, B.get(k) || 0)); [A, B].forEach(m => m.forEach(n => all += n));
-  return all ? 2 * hit / all : 1;
+  const A = g(a), B = g(b); let hit = 0, na = 0, nb = 0;
+  A.forEach((n, k) => hit += Math.min(n, B.get(k) || 0)); A.forEach(n => na += n); B.forEach(n => nb += n);
+  return na && nb ? hit / Math.min(na, nb) : 1;
 }
 const SUBJECT_WORDS = {
   '사회': /역사|조선|고려|전쟁|해전|임금|지도|국토|지리|경제|사회과|문화유산|독립/g, '도덕': /도덕|딜레마|배려|양심|철학/g,
