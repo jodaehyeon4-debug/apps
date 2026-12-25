@@ -699,6 +699,21 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/shadow-dokkaebi/",
+      "updated": "2026-12-25",
+      "thumb": "thumbs/shadow-dokkaebi.jpg"
+    },
+    {
+      "id": "ppyong",
+      "title": "쓴 대로 뿅!",
+      "desc": "소리를 듣고 낱말을 바르게 쓰면 그 물건이 나와 지우개 괴물을 막는 받아쓰기 게임. 급수표 인쇄와 교실에서 불러 주기도 있어요.",
+      "subjects": [
+        "국어"
+      ],
+      "grades": [
+        2
+      ],
+      "status": "live",
+      "url": "https://jodaehyeon4-debug.github.io/apps/ppyong/",
       "updated": "2026-12-25"
     }
   ]
