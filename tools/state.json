@@ -3,9 +3,10 @@
   "baseball-rules": {
    "autoThumb": true,
    "shotAt": 1798165745273,
-   "sha": "a42bc441fb60fd28986f92095d3fd5d2a4752dca",
+   "sha": "142a7e433320ad0af047ddc7efc93432c2ef1059",
    "title": "내가 뛴다: 직접 뛰면서 배우는 야구 규칙",
-   "intro": "유격수, 심판, 주자가 되어 1인칭으로 직접 뛰면서 야구 규칙을 배우는 게임"
+   "intro": "유격수, 주자, 포수, 투수, 타자, 심판이 되어 1인칭으로 직접 뛰면서 야구 규칙을 배우는 3D 웹 게임입니다. 설명을 먼저 읽는 대신 상황 속에 들어가서 고르고, 달리고, 던지고, 판정한 다음 왜 그렇게 되었는지를 다시 보기와 함께 확인합니다.",
+   "shot": "need"
   },
   "namwon3d": {
    "autoThumb": true,
@@ -49,7 +50,7 @@
   "last-one-out": {
    "autoThumb": true,
    "shotAt": 1798165745274,
-   "sha": "fb058af897c33735a1fbe346a390b39523f04606",
+   "sha": "d2e1a91ee0846a69caa3e93a0da637bd1732ae4f",
    "title": "LAST ONE OUT",
    "intro": "불이 꺼진 마을 캔들웰을 다시 잇는 도트 액션 RPG입니다. 모두 여덟 장이고, 웹 브라우저에서 바로 합니다."
   },
