@@ -9,7 +9,7 @@
 - `qrcode.js` — QR 생성 (qrcode-generator, MIT)
 
 ## 저절로 채워지는 것
-`.github/workflows/drawer.yml`이 이 저장소에 push하거나 Pages가 새로 나올 때, 그리고 하루 두 번(13:12, 21:12) `tools/sync.mjs`를 돌려 `apps.json`과 `thumbs/`를 고칩니다. 토큰을 따로 넣을 필요가 없습니다.
+`.github/workflows/drawer.yml`이 이 저장소에 push하거나 Pages가 새로 나올 때, 또는 Actions 화면에서 직접 돌릴 때(30분 예약도 걸려 있으나 2026-12-25 현재 GitHub에서 돌지 않음) `tools/sync.mjs`를 돌려 `apps.json`과 `thumbs/`를 고칩니다. 토큰을 따로 넣을 필요가 없습니다.
 
 - **새 앱:** Pages가 켜진 새 저장소, 또는 이 저장소에 새로 생긴 폴더(`party/`처럼 `index.html`이 든 것)를 찾아 카드를 만듭니다. 제목은 `<title>`, 설명은 `<meta name="description">`이나 README 첫 문단에서 가져오고, 그림은 첫 화면을 찍습니다. `hub.json`이 있으면 그 내용을 씁니다.
 - **이름과 방향:** 게임의 `<title>`이 바뀌면 카드 제목을, 소개 글이 크게 바뀌면 카드 설명을 고치고 그림을 다시 찍습니다.
