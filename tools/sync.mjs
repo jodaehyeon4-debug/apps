@@ -50,7 +50,7 @@ function shorten(s, max = 95) {
 }
 function readmeIntro(md) {
   if (!md) return '';
-  for (const block of md.replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '').split(/\n\s*\n/)) {
+  for (const block of md.replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '').replace(/^#.*$/gm, '\n').split(/\n\s*\n/)) {
     const line = block.trim();
     if (!line || /^([#>|!<\[]|[-*+] |\d+\. |---)/.test(line)) continue;
     const text = squash(line.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/https?:\/\/\S+/g, ''));
