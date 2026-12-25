@@ -594,7 +594,8 @@
       ],
       "status": "dev",
       "url": "https://jodaehyeon4-debug.github.io/apps/hop/",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "thumb": "thumbs/hop.jpg"
     },
     {
       "id": "law-robots",
@@ -623,7 +624,8 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/animal-body/",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "thumb": "thumbs/animal-body.jpg"
     },
     {
       "id": "malssi",
@@ -637,7 +639,8 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/malssi/",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "thumb": "thumbs/malssi.jpg"
     },
     {
       "id": "kongtteok",
@@ -651,6 +654,34 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/kongtteok/",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "clock-town",
+      "title": "째깍마을: 시간 도둑을 잡아라",
+      "desc": "시계를 돌리면 마을의 시간이 움직이는 2학년 수학 액션 모험 게임. 시각을 맞춰 길을 열고, 거대한 시계판 위에서 시간 도둑과 겨뤄요.",
+      "subjects": [
+        "수학"
+      ],
+      "grades": [
+        2
+      ],
+      "status": "dev",
+      "url": "https://jodaehyeon4-debug.github.io/apps/clock-town/",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "snack-stall",
+      "title": "오늘은 뭘 팔까?",
+      "desc": "닷새 장날 동안 간식 가게를 꾸려 건너편 가게를 이기는 게임. 무엇을 만들고 무엇을 포기할지 고르며 생산과 소비, 합리적 선택을 배워요.",
+      "subjects": [
+        "사회"
+      ],
+      "grades": [
+        4
+      ],
+      "status": "live",
+      "url": "https://jodaehyeon4-debug.github.io/apps/snack-stall/",
       "updated": "2026-12-25"
     }
   ]
