@@ -608,7 +608,8 @@
       ],
       "status": "dev",
       "url": "https://jodaehyeon4-debug.github.io/apps/law-robots/",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "thumb": "thumbs/law-robots.jpg"
     },
     {
       "id": "animal-body",
@@ -636,6 +637,20 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/malssi/",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "kongtteok",
+      "title": "달토끼 콩떡집",
+      "desc": "말랑한 콩떡을 붙이고 잘라 손님이 말하는 수를 맞추는 게임. 모으기와 가르기를 떡집 장사와 호랑이, 도깨비 대결로 익혀요.",
+      "subjects": [
+        "수학"
+      ],
+      "grades": [
+        1
+      ],
+      "status": "live",
+      "url": "https://jodaehyeon4-debug.github.io/apps/kongtteok/",
       "updated": "2026-12-25"
     }
   ]
