@@ -38,7 +38,8 @@
       "status": "live",
       "repo": "HistoryJudgement",
       "url": "https://jodaehyeon4-debug.github.io/HistoryJudgement/",
-      "thumb": "thumbs/HistoryJudgement.jpg"
+      "thumb": "thumbs/HistoryJudgement.jpg",
+      "updated": "2026-12-23"
     },
     {
       "id": "naega-wang",
@@ -54,7 +55,8 @@
       "status": "live",
       "repo": "naega-wang",
       "url": "https://jodaehyeon4-debug.github.io/naega-wang/",
-      "thumb": "thumbs/naega-wang.jpg"
+      "thumb": "thumbs/naega-wang.jpg",
+      "updated": "2026-12-22"
     },
     {
       "id": "select",
@@ -71,7 +73,8 @@
       "status": "dev",
       "repo": "Select_",
       "url": "https://jodaehyeon4-debug.github.io/Select_/",
-      "thumb": "thumbs/Select_.jpg"
+      "thumb": "thumbs/Select_.jpg",
+      "updated": "2026-12-22"
     },
     {
       "id": "civilization-korean",
@@ -87,7 +90,8 @@
       "status": "live",
       "repo": "Civilization_Korean",
       "url": "https://jodaehyeon4-debug.github.io/Civilization_Korean/",
-      "thumb": "thumbs/Civilization_Korean.jpg"
+      "thumb": "thumbs/Civilization_Korean.jpg",
+      "updated": "2026-12-23"
     },
     {
       "id": "gukto-dapsacheop",
@@ -103,7 +107,8 @@
       "status": "live",
       "repo": "Gukto-dapsacheop",
       "url": "https://jodaehyeon4-debug.github.io/Gukto-dapsacheop/",
-      "thumb": "thumbs/Gukto-dapsacheop.jpg"
+      "thumb": "thumbs/Gukto-dapsacheop.jpg",
+      "updated": "2026-12-22"
     },
     {
       "id": "namwon3d",
@@ -122,7 +127,8 @@
       "status": "dev",
       "repo": "namwon3d",
       "url": "https://jodaehyeon4-debug.github.io/namwon3d/",
-      "thumb": "thumbs/namwon3d.jpg"
+      "thumb": "thumbs/namwon3d.jpg",
+      "updated": "2026-12-25"
     },
     {
       "id": "namketmon",
@@ -147,7 +153,8 @@
           "label": "안내서·도감",
           "url": "https://jodaehyeon4-debug.github.io/namketmon-book/"
         }
-      ]
+      ],
+      "updated": "2026-11-15"
     },
     {
       "id": "math-review-quest",
@@ -162,7 +169,8 @@
       "status": "live",
       "repo": "math-review-quest-",
       "url": "https://jodaehyeon4-debug.github.io/math-review-quest-/",
-      "thumb": "thumbs/math-review-quest-.jpg"
+      "thumb": "thumbs/math-review-quest-.jpg",
+      "updated": "2026-12-22"
     },
     {
       "id": "science-math-56",
@@ -179,7 +187,8 @@
       "status": "live",
       "repo": "Science_math_56",
       "url": "https://jodaehyeon4-debug.github.io/Science_math_56/",
-      "thumb": "thumbs/Science_math_56.jpg"
+      "thumb": "thumbs/Science_math_56.jpg",
+      "updated": "2026-12-22"
     },
     {
       "id": "gyogu",
@@ -193,7 +202,8 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/Science_math_56/gyogu/",
-      "thumb": "thumbs/gyogu.svg"
+      "thumb": "thumbs/gyogu.svg",
+      "updated": "2026-12-22"
     },
     {
       "id": "baseball-rules",
@@ -209,7 +219,8 @@
       "status": "live",
       "repo": "baseball-Simulator_1",
       "url": "https://jodaehyeon4-debug.github.io/baseball-Simulator_1/",
-      "thumb": "thumbs/baseball-rules.jpg"
+      "thumb": "thumbs/baseball-rules.jpg",
+      "updated": "2026-12-25"
     },
     {
       "id": "tiermaker",
@@ -231,7 +242,8 @@
           "label": "교사 대시보드",
           "url": "https://jodaehyeon4-debug.github.io/TierMaker/dashboard.html"
         }
-      ]
+      ],
+      "updated": "2026-12-22"
     },
     {
       "id": "ideal-worldcup",
@@ -252,7 +264,8 @@
           "label": "교사 화면",
           "url": "https://jodaehyeon4-debug.github.io/TierMaker/worldcup/teacher.html"
         }
-      ]
+      ],
+      "updated": "2026-12-22"
     },
     {
       "id": "tamgu-ai",
@@ -283,7 +296,8 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/korea-3d-history/myeongnyang/",
-      "thumb": "thumbs/myeongnyang.jpg"
+      "thumb": "thumbs/myeongnyang.jpg",
+      "updated": "2026-12-23"
     },
     {
       "id": "srpg",
@@ -299,7 +313,8 @@
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/korea-srpg/",
       "thumb": "thumbs/srpg.jpg",
-      "repo": "korea-srpg"
+      "repo": "korea-srpg",
+      "updated": "2026-12-25"
     },
     {
       "id": "tangpyeong",
@@ -313,7 +328,8 @@
       ],
       "status": "dev",
       "url": "https://jodaehyeon4-debug.github.io/apps/tangpyeong/",
-      "thumb": "thumbs/tangpyeong.jpg"
+      "thumb": "thumbs/tangpyeong.jpg",
+      "updated": "2026-12-25"
     },
     {
       "id": "composer",
@@ -358,11 +374,11 @@
         5,
         6
       ],
-      "status": "plan",
-      "url": "",
+      "status": "dev",
+      "url": "https://jodaehyeon4-debug.github.io/baseball-gm/",
       "thumb": "thumbs/baseball-gm.jpg",
       "repo": "baseball-gm",
-      "expect": "https://jodaehyeon4-debug.github.io/baseball-gm/"
+      "updated": "2026-12-25"
     },
     {
       "id": "vibestage",
@@ -399,7 +415,8 @@
       "status": "dev",
       "repo": "slow-island",
       "url": "https://jodaehyeon4-debug.github.io/apps/slow-island/",
-      "thumb": "thumbs/slow-island.jpg"
+      "thumb": "thumbs/slow-island.jpg",
+      "updated": "2026-12-25"
     },
     {
       "id": "korea-atlas",
@@ -414,7 +431,8 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/korea-3d-history/atlas/",
-      "thumb": "thumbs/korea-atlas.jpg"
+      "thumb": "thumbs/korea-atlas.jpg",
+      "updated": "2026-12-25"
     },
     {
       "id": "korean-war-1950",
@@ -429,7 +447,8 @@
       "status": "live",
       "repo": "korean-war-1950",
       "url": "https://jodaehyeon4-debug.github.io/korean-war-1950/",
-      "thumb": "thumbs/korean-war-1950.jpg"
+      "thumb": "thumbs/korean-war-1950.jpg",
+      "updated": "2026-12-25"
     },
     {
       "id": "last-one-out",
@@ -445,7 +464,8 @@
       "status": "dev",
       "repo": "last-one-out",
       "url": "https://jodaehyeon4-debug.github.io/last-one-out/",
-      "thumb": "thumbs/last-one-out.jpg"
+      "thumb": "thumbs/last-one-out.jpg",
+      "updated": "2026-12-25"
     },
     {
       "id": "central-idea-court",
@@ -465,7 +485,8 @@
       "status": "live",
       "repo": "central-idea-court",
       "url": "https://jodaehyeon4-debug.github.io/central-idea-court/",
-      "thumb": "thumbs/central-idea-court.jpg"
+      "thumb": "thumbs/central-idea-court.jpg",
+      "updated": "2026-12-22"
     },
     {
       "id": "typing",
@@ -489,7 +510,8 @@
           "url": "https://jodaehyeon4-debug.github.io/typing/teacher.html"
         }
       ],
-      "thumb": "thumbs/typing.jpg"
+      "thumb": "thumbs/typing.jpg",
+      "updated": "2026-12-22"
     },
     {
       "id": "deokgwa-farm",
@@ -508,7 +530,8 @@
       "status": "live",
       "repo": "deokgwa-farm",
       "url": "https://jodaehyeon4-debug.github.io/deokgwa-farm/",
-      "thumb": "thumbs/deokgwa-farm.jpg"
+      "thumb": "thumbs/deokgwa-farm.jpg",
+      "updated": "2026-12-25"
     },
     {
       "id": "party",
@@ -525,7 +548,8 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/party/",
-      "thumb": "thumbs/party.jpg"
+      "thumb": "thumbs/party.jpg",
+      "updated": "2026-12-25"
     },
     {
       "id": "energy",

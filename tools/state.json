@@ -2,51 +2,152 @@
  "cards": {
   "baseball-rules": {
    "autoThumb": true,
-   "shotAt": 1798165745273
+   "shotAt": 1798165745273,
+   "sha": "a42bc441fb60fd28986f92095d3fd5d2a4752dca",
+   "title": "내가 뛴다: 직접 뛰면서 배우는 야구 규칙",
+   "intro": "유격수, 심판, 주자가 되어 1인칭으로 직접 뛰면서 야구 규칙을 배우는 게임"
   },
   "namwon3d": {
    "autoThumb": true,
-   "shotAt": 1798165745273
+   "shotAt": 1798165745273,
+   "sha": "56d3da3aa4fac02649fbe36198f0e5d3655f5c52",
+   "title": "남원 3D 지도",
+   "intro": "남원시 전체를 실제 자료로 옮긴 초등 탐구용 3차원 지도입니다. 묶기(빌드) 없이 그대로 열리는 정적 웹앱입니다(three.js r188, WebGL2)."
   },
   "srpg": {
    "autoThumb": true,
-   "shotAt": 1798165745274
+   "shotAt": 1798165745274,
+   "sha": "76ddb52da6f37f59d777a42e2d201263fe785b37",
+   "title": "이순신전 — 1592~1598 남해",
+   "intro": "조조전 방식의 턴제 전략 RPG로 만든 임진왜란 수군 이야기입니다. 초등 고학년 역사 수업용으로 만들고 있습니다."
   },
   "myeongnyang": {
    "autoThumb": true,
-   "shotAt": 1798165745274
+   "shotAt": 1798165745274,
+   "sha": "f2ea6947c0060f033deb47449d0d70895ef95d96",
+   "title": "명량 1597"
   },
   "tangpyeong": {
    "autoThumb": true,
-   "shotAt": 1798165745274
+   "shotAt": 1798165745274,
+   "sha": "2f789c944d29041e5d5c370d669ef325627e1a47",
+   "title": "탕평: 살아남기"
   },
   "korea-atlas": {
    "autoThumb": true,
-   "shotAt": 1798165745274
+   "shotAt": 1798165745274,
+   "sha": "80a4938271cee75ce7103f3c35b1c262e80e0d8c",
+   "title": "3D 사회과부도",
+   "intro": "위성사진과 실제 땅 높이로 만든 우리나라 3D 사회과부도"
   },
   "korean-war-1950": {
    "autoThumb": true,
-   "shotAt": 1798165745274
+   "shotAt": 1798165745274,
+   "sha": "c0cd400cb28c4d07eb463821ddcf54954771bf2b",
+   "title": "한국전쟁 1950",
+   "intro": "쓰인 라이브러리: three.js, PeerJS (THIRDPARTY.md). index.html은 빌드 결과(dist/index.html)를 복사한 것."
   },
   "last-one-out": {
    "autoThumb": true,
-   "shotAt": 1798165745274
+   "shotAt": 1798165745274,
+   "sha": "fb058af897c33735a1fbe346a390b39523f04606",
+   "title": "LAST ONE OUT",
+   "intro": "불이 꺼진 마을 캔들웰을 다시 잇는 도트 액션 RPG입니다. 모두 여덟 장이고, 웹 브라우저에서 바로 합니다."
   },
   "central-idea-court": {
    "autoThumb": true,
-   "shotAt": 1798165745274
+   "shotAt": 1798165745274,
+   "sha": "0ecadfae24cbd2fc6e7eaf6a1eafd3407fd1a6d7",
+   "title": "중심아이디어 법정",
+   "intro": "초등학생이 IB PYP 중심아이디어를 한 문장으로 쓰면 부엉 판사가 판결하는 수업용 웹게임입니다. 사실은 구슬, 큰 생각은 구슬을 꿰는 실."
   },
   "typing": {
    "autoThumb": true,
-   "shotAt": 1798165745274
+   "shotAt": 1798165745274,
+   "sha": "3baca77dff282b1a73a91046f7b21468d2ad6cd2",
+   "title": "타다닥! 키보드 파이터즈",
+   "intro": "초등학생 학급용 한글 타자 게임입니다. 낱말·짧은 글·긴 글 연습을 네 가지 오락실 게임으로 바꿨고, 반 전체 순위표와 주간 칭호가 있습니다. 캐릭터·무대·그림·음악은 모두 이 게임을 위해 새로 만든 것입니다."
   },
   "deokgwa-farm": {
    "autoThumb": true,
-   "shotAt": 1798165745274
+   "shotAt": 1798165745274,
+   "sha": "edd87b04711d09b066e7a4ab3519f3cd148d0add",
+   "title": "덕과초 텃밭 일기",
+   "intro": "학교 텃밭을 가꾸며 마을 사람들과 친해지는 도트 농장 게임입니다. 설치할 것 없이 index.html 하나만 열면 됩니다."
   },
   "party": {
    "autoThumb": true,
-   "shotAt": 1798165745274
-  }
- }
+   "shotAt": 1798165745274,
+   "sha": "7bb3fd235b83953361466bdaa0bbcc8a7fd9f365",
+   "title": "와글와글 파티섬",
+   "intro": "2명부터 14명까지 함께 하는 한국어 웹 파티 보드게임입니다. 모두가 한꺼번에 주사위를 굴려 섬을 돌고, 바퀴마다 미니게임을 합니다. 미니게임은 46가지이고, 모두 14명이 한 번에 할 수 있습니다. 컴퓨터 친구가 있어서 혼자서도 됩니다."
+  },
+  "history-judgement": {
+   "sha": "94fd125869c4b349b224afeabf88cc8c66ec9da8",
+   "title": "역사재판",
+   "intro": "초등 5학년 역사 수업용 법정 추리 웹게임. 역전재판을 참고한 오리지널 게임으로, 사료를 증거로 역사 인물의 증언을 따지고 판결문을 씁니다."
+  },
+  "naega-wang": {
+   "sha": "4606d55cdd51e93a7ba32dd38e81ac6a5f633a99",
+   "title": "왕BTI",
+   "intro": "초등 5학년 역사 의사결정 게임 - 왕BTI, 내가 왕이라면 나는 어떤 왕일까?"
+  },
+  "select": {
+   "sha": "ecd0a154aca88357132ef1bacf73606ea0ec19d7",
+   "title": "선택: 마음이 머무는 갈래",
+   "intro": "트롤리 딜레마와 철학사 딜레마를 다루는 도트 웹게임입니다. 어린이판과 어른판이 있습니다. 주인공 '지우'는 학교(어른판은 회사)에서 누구의 잘못도 아닌 갈등을 겪습니다. 그러다 낡은 게임 속 선로 위에서 선택을 거듭하며 \"내가 한 선택이 결국 나였다\"는 것을 알아 갑니다."
+  },
+  "civilization-korean": {
+   "sha": "309c84242f3052abe5ec2c9be35a1c778366701a",
+   "title": "문명: 한국",
+   "intro": "전국 167개 시·군 지도 위에서 네 세력(현무·청룡·백호·주작)이 겨루는 문명식 전략 게임이에요. 초등 5~6학년 사회 「국토」 단원과 시·군 특산물·명소 학습에 맞춰 만들었어요."
+  },
+  "gukto-dapsacheop": {
+   "sha": "7e0c853b11293d6f9044c4efc7daccc7d461e58a",
+   "title": "국토 답사첩",
+   "intro": "전국 167개 시·군을 3D 지도에서 답사하며 특산물·명소·지형을 익히는 학습 웹앱이에요. 초등 5~6학년 사회 「국토」 단원에 맞춰 만들었어요."
+  },
+  "namketmon": {
+   "sha": "6c774b7c038b0f6e25c718513c0d3dd4f689a883",
+   "title": "남켓몬 용성지방",
+   "intro": "남켓몬 용성지방 — 덕과초등학교 비공식 교육용 팬게임"
+  },
+  "math-review-quest": {
+   "sha": "10b7075c74e75ef5821c8c4894bd183928332fe8",
+   "title": "수학 복습 퀘스트",
+   "intro": "2학년 덧셈·뺄셈·곱셈 복습 도트 웹게임과 교사 기록장입니다."
+  },
+  "science-math-56": {
+   "sha": "ddf8b44139cc25e69cd17e86eb8140b72a9112f4",
+   "title": "성취기준 시뮬레이션",
+   "intro": "2022 개정 교육과정 5–6학년 과학·수학 성취기준 96개를 그림 해설로 보고 그 그림 안에서 직접 실험하는 웹앱입니다. gyogu/는 수학 교구 시뮬레이션입니다."
+  },
+  "gyogu": {
+   "sha": "ba4ee00055b81e2aeb6095720a2a6ea9742b5b35",
+   "title": "깊이 보는 교구실"
+  },
+  "tiermaker": {
+   "sha": "d84b8acc46230f404c3f36ec83fa862158b5e35d",
+   "title": "우리반 티어메이커",
+   "intro": "초등 5~6학년용 티어 순위표 웹앱 (웨일북·태블릿 터치 지원)."
+  },
+  "ideal-worldcup": {
+   "sha": "29055f1f751e3355f546ec40fc06459f9d1bd4b1",
+   "title": "우리반 이상형 월드컵"
+  },
+  "baseball-gm": {
+   "autoThumb": true,
+   "shot": "need",
+   "sha": "89a9c799df5664ebae8e24f60ac9efadf042b723",
+   "title": "단장 일지",
+   "intro": "GitHub Pages나 내 컴퓨터에서 열면 저장은 그 브라우저에만 됩니다. 다른 컴퓨터로 옮길 때는 설정의 '저장 글 복사'를 씁니다."
+  },
+  "slow-island": {
+   "sha": "a9e59513c0dc1753b8a1bf86cc9d45676a3c6698",
+   "title": "작은 섬, 느린 하루",
+   "intro": "원본은 slow-island 저장소입니다. 여기서 고치지 말고, 그쪽을 고친 뒤 index.html·js/·css/·assets/를 이 폴더에 통째로 덮어씁니다."
+  },
+  "energy": {}
+ },
+ "beat": "2026-12-25"
 }
