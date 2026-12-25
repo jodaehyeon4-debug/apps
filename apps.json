@@ -579,7 +579,8 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/angle/",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "thumb": "thumbs/angle.jpg"
     },
     {
       "id": "hop",
