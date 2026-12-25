@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>남원 한 바퀴: 눈 온 저녁의 자전거 산책</title>
+<meta name="description" content="눈 온 저녁, 공공자전거를 빌려 진짜 남원 거리를 달리는 3D 산책 게임. 실제 가게 간판이 켜진 골목을 지나 광한루원, 요천, 남원역까지 여덟 곳의 도장을 모읍니다. 컴퓨터용.">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="cv"></canvas><div id="flash"></div>
+<div id="hud" hidden>
+  <div id="gl" hidden><b></b><span></span></div>
+  <div id="spd"><b id="kmh">0</b><span>km/h</span></div>
+  <div id="br"><canvas id="mini"></canvas><p><b id="rd"></b><span id="sc"></span></p></div>
+  <div id="bub" hidden></div>
+</div>
+<div id="pins" hidden></div><div id="card" hidden></div>
+<div id="page" hidden></div><div id="over" hidden></div>
+<div id="tip"></div><div id="toast"></div><div id="fade"></div>
+<div id="load"><h1>남원 한 바퀴</h1><p id="lt">불러오는 중</p><div class="bar"><i id="lb"></i></div></div>
+<script type="module" src="game.js"></script>
+</body></html>
