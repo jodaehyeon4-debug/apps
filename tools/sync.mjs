@@ -184,7 +184,7 @@ for (const r of repos) {
     const url = HOST + r.name + '/' + (path ? encodeURIComponent(path) + '/' : '');
     const commit = await lastCommit(r.name, r.default_branch, path); if (!commit) continue;
     let up = await opens(url);
-    while (!up && now - new Date(commit.date) < 15 * 60e3 && Date.now() - now < 6 * 60e3) { await sleep(15000); up = await opens(url); } // 막 올린 폴더는 Pages가 내보낼 때까지 기다림
+    while (!up && now - new Date(commit.date) < 15 * 60e3 && Date.now() - now < 2 * 60e3) { await sleep(15000); up = await opens(url); } // 막 올린 폴더는 Pages가 내보낼 때까지 잠깐 기다림 (늦으면 page_build로 다시 돎)
     if (!up) continue;
     const app = await readApp(r.name, commit.sha, path);
     let id = (path || r.name).toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-|-$/g, '');
