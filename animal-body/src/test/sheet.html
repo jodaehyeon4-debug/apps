@@ -1,0 +1,9 @@
+<body style="margin:0;background:#cfe6ee"><canvas id=c></canvas><script type=module>
+import*as THREE from'../node_modules/three/build/three.module.js';
+const H=await(await fetch('../build/models.json')).json(),B=await(await fetch('../build/models.bin')).arrayBuffer();
+const src=(await(await fetch('../src/models.js')).text()).replace("'three'","'"+new URL('../node_modules/three/build/three.module.js',location).href+"'");const{geo,loadModels}=await import(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));loadModels(H,B);
+const q=new URLSearchParams(location.search);const re=new RegExp(q.get('m')||'.');const names=Object.keys(H).filter(n=>re.test(n));const cols=+q.get('c')||8,S=+q.get('s')||190,rows=Math.ceil(names.length/cols);
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});r.setSize(cols*S,rows*S);r.setScissorTest(true);r.toneMapping=THREE.ACESFilmicToneMapping;
+const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75});const yaw=+(q.get('y')||-35)*Math.PI/180;
+names.forEach((n,i)=>{const sc=new THREE.Scene();sc.background=new THREE.Color('#cfe6ee');sc.add(new THREE.HemisphereLight('#ffffff','#b89a80',1.9));const d=new THREE.DirectionalLight('#fff0d8',2.6);d.position.set(3,5,4);sc.add(d);const m=new THREE.Mesh(geo[n],mat);m.rotation.y=yaw;sc.add(m);const b=geo[n].boundingSphere;const ce=b.center.clone().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);const cam=new THREE.PerspectiveCamera(28,1,.1,50);cam.position.copy(ce).add(new THREE.Vector3(0,b.radius*.8,b.radius*4.1));cam.lookAt(ce);r.setViewport(i%cols*S,(rows-1-(i/cols|0))*S,S,S);r.setScissor(i%cols*S,(rows-1-(i/cols|0))*S,S,S);r.render(sc,cam)});document.title='ok'
+</script>
