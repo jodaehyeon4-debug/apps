@@ -566,6 +566,20 @@
       "url": "https://jodaehyeon4-debug.github.io/apps/energy/",
       "thumb": "thumbs/energy.jpg",
       "updated": "2026-12-25"
+    },
+    {
+      "id": "angle",
+      "title": "안개 바다 등대지기",
+      "desc": "각도로 등대 빛과 대포를 겨누어 배를 구하고 바다 괴물을 막는 액션 게임. 어림하기부터 사각형의 각까지 아홉 밤.",
+      "subjects": [
+        "수학"
+      ],
+      "grades": [
+        4
+      ],
+      "status": "live",
+      "url": "https://jodaehyeon4-debug.github.io/apps/angle/",
+      "updated": "2026-12-25"
     }
   ]
 }
