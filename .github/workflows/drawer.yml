@@ -1,0 +1,39 @@
+name: 서랍 자동 채우기
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['*/index.html', 'tools/sync.mjs', '.github/workflows/drawer.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: drawer
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock --silent playwright-core
+      - id: sync
+        run: node tools/sync.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: 바뀐 것이 있으면 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSG: ${{ steps.sync.outputs.msg }}
+        run: |
+          git add apps.json thumbs tools/state.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "서랍 자동 갱신: $MSG"
+          git pull -q --rebase && git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

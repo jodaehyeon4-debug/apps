@@ -8,16 +8,20 @@
 - `thumbs/` — 카드 그림
 - `qrcode.js` — QR 생성 (qrcode-generator, MIT)
 
-## 앱이 자동으로 반영되는 방식
-페이지를 열 때마다 두 가지를 확인합니다. 토큰이 필요 없고, 앱 저장소가 GitHub Pages에 배포되자마자 반영됩니다.
+## 저절로 채워지는 것
+`.github/workflows/drawer.yml`이 30분마다 `tools/sync.mjs`를 돌려 `apps.json`과 `thumbs/`를 고칩니다. 토큰을 따로 넣을 필요가 없습니다.
 
-1. **각 앱 저장소의 `hub.json`** — `https://jodaehyeon4-debug.github.io/<저장소>/hub.json`을 읽어 `apps.json`의 같은 저장소 항목을 덮어씁니다.
-2. **GitHub 저장소 목록** — Pages가 켜진 새 저장소는 `apps.json`에 없어도 카드가 생깁니다. `hub.json`이 있으면 그 내용으로, 없으면 페이지 제목으로 '새로 올라온 앱' 칸에 놓입니다. 마지막 푸시 날짜로 "n일 전 업데이트"를 표시합니다.
-3. **GitHub 밖에 있는 앱**(Firebase `web.app`, 구글 Apps Script, Claude 아티팩트)은 자동으로 찾을 수 없어서 `apps.json`에 직접 적습니다.
+- **새 앱:** Pages가 켜진 새 저장소, 또는 이 저장소에 새로 생긴 폴더(`party/`처럼 `index.html`이 든 것)를 찾아 카드를 만듭니다. 제목은 `<title>`, 설명은 `<meta name="description">`이나 README 첫 문단에서 가져오고, 그림은 첫 화면을 찍습니다. `hub.json`이 있으면 그 내용을 씁니다.
+- **이름과 방향:** 게임의 `<title>`이 바뀌면 카드 제목을, 소개 글이 크게 바뀌면 카드 설명을 고치고 그림을 다시 찍습니다.
+- **기획 중인 앱:** `"expect"`에 적어 둔 주소가 열리면 카드에 연결하고 '체험'으로 바꿉니다.
+- **그림:** 자동으로 찍은 그림은 앱이 바뀌면 사흘에 한 번까지 새로 찍습니다.
 
-4. **이 저장소 안에 실행본을 둔 앱**(`party/`, `ecocity/`, `slow-island/`)도 자동으로 찾지 못합니다. `apps.json`에 항목과 `url`(`https://jodaehyeon4-debug.github.io/apps/<폴더>/`)을 적고 `thumbs/`에 그림(640×360)을 둡니다.
+`apps.json`은 손으로 고쳐도 됩니다. 앱 쪽이 바뀌기 전까지 그대로 남습니다. 자동으로 고치지 않을 카드에는 `"lock": true`를 적습니다. 어디까지 확인했는지는 `tools/state.json`에 있습니다.
+이 저장소에 push하기 전에는 자동 커밋이 있을 수 있으니 `git pull --rebase`를 하세요.
 
-카드로 만들지 않을 저장소는 `apps.json`의 `site.ignoreRepos`에 적습니다.
+GitHub 밖에 있는 앱(Firebase `web.app`, 구글 Apps Script, Claude 아티팩트)은 자동으로 찾을 수 없어서 `apps.json`에 직접 적습니다.
+
+카드로 만들지 않을 저장소는 `apps.json`의 `site.ignoreRepos`에, 폴더는 `site.ignorePaths`에 적습니다.
 
 ## hub.json (각 앱 저장소의 맨 위 폴더에 둠)
 ```json
@@ -38,4 +42,4 @@
 - 카드에서 숨기려면 `"hide": true`
 
 ## 기획 중인 앱 추가
-저장소가 아직 없으면 `apps.json`에 `"status": "plan"`, `"url": ""`로 넣고 `thumbs/`에 그림을 둡니다. 나중에 저장소를 만들면 `"repo"`를 적어 두세요. 그 저장소에 `hub.json`이 생기는 순간 카드가 자동으로 바뀝니다.
+`apps.json`에 `"status": "plan"`, `"url": ""`로 넣고 `thumbs/`에 그림을 둡니다. 올라올 주소를 알면 `"expect"`에 적어 두세요. 그 주소가 열리는 순간 카드가 연결됩니다.
