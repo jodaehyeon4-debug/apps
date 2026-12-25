@@ -233,7 +233,8 @@
    "title": "쓴 대로 뿅!",
    "intro": "2학년 국어 받아쓰기 게임. 소리를 듣고 낱말을 바르게 쓰면 그 물건이 나와 지우개 괴물을 막아요. 꽃이, 같이, 닭처럼 소리와 글자가 다른 낱말 60개를 익혀요.",
    "autoThumb": true,
-   "shot": "need"
+   "shotSha": "79817e77bb07aaabb455822a9ab5fbea6ca04754",
+   "shotAt": 1798178814130
   },
   "bug-bus": {
    "sha": "1a2e407ad37466a153448aaa299b20d4efcfda7e",
@@ -250,6 +251,22 @@
    "autoThumb": true,
    "shotSha": "a78a73d511e292e02f2d643c5079d21778bbf819",
    "shotAt": 1798178232402
+  },
+  "delivery": {
+   "sha": "b9ef4b91f7639e0cce14c7b460088bdcf974cc16",
+   "title": "남원 밤배달",
+   "intro": "스쿠터를 타고 진짜 남원 시내 길을 달리며 음식을 배달하는 3D 게임. 가게에서 음식을 받아 식기 전에 손님 집 문 앞까지 가져다줍니다.",
+   "autoThumb": true,
+   "shotSha": "b9ef4b91f7639e0cce14c7b460088bdcf974cc16",
+   "shotAt": 1798178814130
+  },
+  "late-clock": {
+   "sha": "77563871f12cc8d3e9eaadf38a19462b496882d1",
+   "title": "시계가 좀 늦어서",
+   "intro": "시계로 가득한 빈집에서 물건에 남은 기억을 거꾸로 따라가는 도트 이야기 게임. 30~40분, 소리를 켜고 하세요.",
+   "autoThumb": true,
+   "shotSha": "77563871f12cc8d3e9eaadf38a19462b496882d1",
+   "shotAt": 1798178814130
   }
  },
  "beat": "2026-12-25"

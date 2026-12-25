@@ -714,7 +714,8 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/ppyong/",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "thumb": "thumbs/ppyong.jpg"
     },
     {
       "id": "bug-bus",
@@ -747,6 +748,34 @@
       "url": "https://jodaehyeon4-debug.github.io/last-train/",
       "updated": "2026-12-25",
       "thumb": "thumbs/last-train.jpg"
+    },
+    {
+      "id": "delivery",
+      "title": "남원 밤배달",
+      "desc": "스쿠터를 타고 진짜 남원 시내 길을 달리며 음식을 배달하는 3D 게임. 가게에서 음식을 받아 식기 전에 손님 집 문 앞까지 가져다줍니다.",
+      "subjects": [
+        "사회"
+      ],
+      "grades": [],
+      "status": "dev",
+      "url": "https://jodaehyeon4-debug.github.io/apps/delivery/",
+      "updated": "2026-12-25",
+      "thumb": "thumbs/delivery.jpg"
+    },
+    {
+      "id": "late-clock",
+      "title": "시계가 좀 늦어서",
+      "desc": "시계로 가득한 빈집에서 물건에 남은 기억을 거꾸로 따라가는 도트 이야기 게임.",
+      "subjects": [
+        "국어"
+      ],
+      "grades": [
+        "어른"
+      ],
+      "status": "dev",
+      "url": "https://jodaehyeon4-debug.github.io/apps/late-clock/",
+      "updated": "2026-12-25",
+      "thumb": "thumbs/late-clock.jpg"
     }
   ]
 }
