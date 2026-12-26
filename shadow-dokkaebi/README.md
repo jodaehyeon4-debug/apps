@@ -8,9 +8,12 @@
 
 ## 파일
 - `js/astro.js` 하늘 계산, `js/world.js` 놀이 규칙(그림과 분리), `js/levels.js` 마을 지도와 글
-- `js/view.js` 3D 마을, `js/art.js` 모형, `js/skyband.js` 위쪽 하늘 띠, `js/orrery.js` 지구·달 모형, `js/audio.js` 소리, `js/main.js` 화면과 조작
+- `js/view.js` 3D 마을, `js/art.js` 모형, `js/ink.js` 먹선과 종이 결(느린 기기에서는 저절로 꺼짐), `js/skyband.js` 위쪽 하늘 띠(일월오봉도풍), `js/orrery.js` 지구·달 모형, `js/audio.js` 소리, `js/main.js` 화면과 조작
 - `test/solve.mjs` 그늘이 이어지는지 찾기, `test/bot.mjs 판번호` 실제 규칙으로 끝까지 깨 보기(`FIX=시각`을 주면 하늘을 멈추고 시험), `test/rush.mjs` 하늘을 안 돌려도 지나가지는지 보기, `test/gen.mjs` 낮 마을 지도 만들기. 지도를 고치면 앞의 세 개를 돌려 볼 것.
 - 글을 고치면 `test/fonts.py`로 글꼴을 다시 줄여 담을 것(쓰인 글자만 들어 있음).
 
 ## 가져온 것
 three.js(MIT), d3-celestial 별 자료(BSD-3), three.js 예제의 지구·달 사진, IBM Plex Sans KR·Yeon Sung 글꼴(OFL)
+
+## 그림 기준
+일월오봉도와 민화의 색만 쓴다: 한지(#f3e6c8), 먹(#241f2c), 주홍(#bf3a26), 쪽빛(#22304f), 황토(#e3b04b), 청록 산. 단추와 이름표는 모두 종이 조각이고, 물건에는 먹선을 두른다. 보이는 그림자와 규칙(world.js의 boxes)이 같아야 하므로 지붕이나 나무 모양을 바꾸면 둘을 함께 고칠 것.

@@ -2,7 +2,7 @@
 import{World,T}from'../js/world.js';import{LEVELS}from'../js/levels.js';import{MONTH,mod}from'../js/astro.js';
 const L=LEVELS[+process.argv[2]-1],W=new World(L),CX=W.cols*2,CZ=W.rows*2,DT=.25,can=k=>L.can.includes(k);
 const clone=()=>{const V=new World(L);V.sky={...W.sky};V.refresh();V.guards=W.guards.map(g=>({...g}));return V};
-const FIX=process.env.FIX;if(FIX){W.sky.hour=+FIX;W.refresh()}
+if(process.env.SKY){const[a,b]=process.env.SKY.split(',');W.sky.doy=+a;W.sky.age=+b;W.refresh()}const FIX=process.env.FIX;if(FIX){W.sky.hour=+FIX;W.refresh()}
 function plan(targets,TM){const V=clone(),fl=L.flow?L.flow+W.pieces*.12:0;
  const o={h:can('spin')&&!FIX?[-60,60,.25]:[0,0,0],m:can('moon')&&!L.flow?[-20,20,.7]:[0,0,0],d:can('orbit')&&!L.flow?[-12,12,14]:[0,0,0]};const S=[];
  for(let a=o.h[0];a<=o.h[1];a++)for(let b=o.m[0];b<=o.m[1];b++)for(let c=o.d[0];c<=o.d[1];c++){let h=W.sky.hour+a*o.h[2];if(can('spin')){if(h<=L.hours[0]-.2499||h>=L.hours[1]+.2499)continue;h=Math.max(L.hours[0],Math.min(L.hours[1],h))}S.push({a,b,c,hour:h,age:mod(W.sky.age+b*o.m[2],MONTH),doy:mod(W.sky.doy+c*o.d[2],365)})}

@@ -23,5 +23,5 @@ export function moonName(age){const d=mod(age,MONTH);
   if(d<1.2||d>28.3)return'달이 안 보이는 날';if(d<5.5)return'초승달';if(d<9.6)return'상현달';if(d<13.2)return'차오르는 달';if(d<16.4)return'보름달';if(d<20.2)return'기우는 달';if(d<24.2)return'하현달';return'그믐달'}
 const ML=[31,28,31,30,31,30,31,31,30,31,30,31];
 export function dateName(doy){let d=mod(doy,365)+1,m=0;while(d>ML[m]){d-=ML[m];m++}return`${m+1}월 ${d<=10?'초':d<=20?'중순':'말'}`}
-export function hourName(h){h=mod(h,24);let H=Math.floor(h),M=Math.floor((h-H)*6+1e-6)*10;const n=H<5?'새벽':H<11?'아침':H<13?'낮':H<18?'오후':H<21?'저녁':'밤';const k=H%12===0?12:H%12;return`${n} ${k}시${M?` ${M}분`:''}`}
+export function hourName(h){h=mod(h,24);let H=Math.floor(h),M=Math.floor((h-H)*6+1e-6)*10;const n=H<1?'밤':H<6?'새벽':H<11?'아침':H<13?'낮':H<18?'오후':H<21?'저녁':'밤';const k=H%12===0?12:H%12;return`${n} ${k}시${M?` ${M}분`:''}`}
 export const seasonName=doy=>{const m=mod(doy,365);return m<59||m>=334?'겨울':m<151?'봄':m<243?'여름':'가을'};
