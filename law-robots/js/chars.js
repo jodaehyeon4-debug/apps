@@ -66,7 +66,7 @@ export class Char {
     this.blob = new T.Mesh(blobG, blobM); this.blob.rotation.x = -PI / 2; this.blob.renderOrder = 2; g.add(this.blob);
     this.ring = new T.Mesh(new T.RingGeometry(.46, me ? .62 : .54, 28), new T.MeshBasicMaterial({ color, transparent: true, opacity: .9, depthWrite: false })); this.ring.rotation.x = -PI / 2; this.ring.renderOrder = 3; g.add(this.ring);
     if (name) { this.tag = textSprite(name, { bg: color, c: ['#ffc21f', '#e9e9f2', '#9bd11f'].includes(color) ? '#2b1d2e' : '#fff', h: me ? .5 : .4 }); this.tag.position.y = 2.12; g.add(this.tag); }
-    if (me) { const a = this.arrow = new T.Mesh(merge([[cone(.2, .32, 4), '#ffef5a', { r: [PI, 0, 0] }]]), new T.MeshBasicMaterial({ vertexColors: true, depthTest: false, fog: false })); a.renderOrder = 21; a.position.y = 2.6; g.add(a); }
+    if (me) { const a = this.arrow = new T.Mesh(merge([[cone(.2, .32, 4), '#c8321f', { r: [PI, 0, 0] }]]), new T.MeshBasicMaterial({ vertexColors: true, depthTest: false, fog: false })); a.renderOrder = 21; a.position.y = 2.6; g.add(a); }
     this.k = TEMPER[ANIMALS[ai].p]; this.t = Math.random() * 9; this.sp = 0; this.face(0); this.bl = 2; this.lk = 0; this.ey = this.ev = 0; this.lx = 0; this.fy = null;
   }
   face(k) { if (this.fc === k) return; this.fc = k; const f = FACES[k]; this.x.x = f[0]; this.x.y = f[1]; this.x.z = k == 3 ? 1 : 0; }

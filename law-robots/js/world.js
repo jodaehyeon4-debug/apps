@@ -1,6 +1,6 @@
 // 게임의 셈: 법 문장, 로봇, 이웃, 수레, 대왕. 그리기와 떨어져 있어서 node로도 돌아간다.
 export const HOW = {
-  no: { t: '들어갈 수 없다', p: '에', neg: 1 }, ok: { t: '들어갈 수 있다', p: '에' }, runno: { t: '뛸 수 없다', p: '에서', neg: 1 },
+  no: { t: '들어갈 수 없다', p: '에', neg: 1 }, ok: { t: '들어갈 수 있다', p: '에' }, runno: { t: '달릴 수 없다', p: '에서', neg: 1 },
   talkno: { t: '말할 수 없다', p: '에서', neg: 1 }, talkok: { t: '말할 수 있다', p: '에서' }, work: { t: '일해야 한다', p: '에서' }, rest: { t: '쉬어야 한다', p: '에서' },
   exempt: { t: '지키지 않아도 된다', p: '을' }, obey: { t: '지켜야 한다', p: '을' },
 };
@@ -48,7 +48,7 @@ export class World {
   replanCells() { this.sc = null; }
   // 2막: 대왕이 법판을 다시 쓴다
   applyAct(n) {
-    const A = this.L.acts[n]; this.actN = n; for (const i in A.set) { const b = this.boards[i]; b.off = !A.set[i]; if (A.set[i]) { b.s = [...A.set[i]]; b.flash = this.t; b.pop = 4; } } for (const i in A.lock || {}) this.boards[i].lock = A.lock[i];
+    const A = this.L.acts?.[n]; if (!A) return; this.actN = n; for (const i in A.set) { const b = this.boards[i]; b.off = !A.set[i]; if (A.set[i]) { b.s = [...A.set[i]]; b.flash = this.t; b.pop = 4; } } for (const i in A.lock || {}) this.boards[i].lock = A.lock[i];
     this.words = []; this.me.hold = null; A.words.forEach(w => this.addWord(w[0], w[1] + .5, w[2] + .5)); if (A.bots) this.bots = A.bots.map((b, i) => this.mkBot(b, i)); if (A.carts) this.carts = this.mkCarts(A.carts); this.win = 0; this.me.inv = 2.5; this.me.stun = 0; if (this.hp < this.max) this.hp++; this.replan();
   }
   mkCarts(l) { return l.map((c, i) => ({ i, tags: ['수레'], x: c.p[0][0] + .5, z: c.p[0][1] + .5, p: c.p.map(q => ({ x: q[0] + .5, z: q[1] + .5 })), k: 1, dir: 1, v: c.v || 5, a: 0, w: c.w || 0, r: .62, col: c.col })); }
@@ -70,7 +70,7 @@ export class World {
   // 지금 어기고 있는 법. 없으면 null
   breaks(e) {
     const z = this.zoneOf(e); if (this.exempt(e)) return null;
-    for (const b of this.laws()) { if (!this.match(e, b)) continue; const h = b.s[2], k = this.zk(b.s[1]); if (h == 'no' && k == z && z) return b; if (h == 'runno' && k == z && z && e.run > 0) return b; if ((h == 'work' || h == 'rest') && k && k != z) return b; }
+    for (const b of this.laws()) { if (!this.match(e, b)) continue; const h = b.s[2], k = this.zk(b.s[1]); if (h == 'no' && k == z && z) return b; if (h == 'runno' && k == z && z && e.run > 0) return b; if (h == 'talkno' && k == z && z && e.tags.includes('대왕')) return b; if ((h == 'work' || h == 'rest') && k && k != z) return b; }
     return null;
   }
   // ── 길 찾기
@@ -144,7 +144,7 @@ export class World {
     if (du) { const k = this.zk(du.s[1]), want = f.goal == k && f.act == du.s[2]; const to = want ? f.spot : this.seat(f, k); f.st = this.go(f, to, 2.6, dt, '') == 1 ? du.s[2] : 'walk'; f.sad = !want; if (want && f.st == du.s[2]) f.done = true; }
     else {
       const ban = this.banned(f), z = this.zoneOf(f); f.sad = false; if (ban.includes(f.goal)) { f.sad = true; f.st = this.go(f, f.home, 2.2, dt, ban) == 1 ? 'wait' : 'walk'; }
-      else { const r = this.go(f, f.spot, 3.6, dt, ban); f.st = r == 1 ? f.act : r < 0 ? 'wait' : 'walk'; if (r < 0) f.sad = true; if (r == 1) { f.done = true; if (this.L.dirty == f.goal && !this.rule(this.carts[0], 'no', f.goal)) { f.done = false; f.sad = true; f.st = 'mute'; } if (f.act == 'talk' && this.rule(f, 'talkno', f.goal)) { f.done = false; f.sad = true; f.st = 'mute'; } if (f.act == 'home' && this.bots.some(b => this.zoneOf(b) == f.goal)) { f.done = false; f.sad = true; f.st = 'mute'; } } }
+      else { const r = this.go(f, f.spot, 3.6, dt, ban); f.st = r == 1 ? f.act : r < 0 ? 'wait' : 'walk'; if (r < 0) f.sad = true; if (r == 1) { f.done = true; if (this.L.peril == f.goal && !this.rule(this.carts[0], 'no', f.goal) && !this.rule(this.carts[0], 'runno', f.goal)) { f.done = false; f.st = 'mute'; } if (f.act == 'bell' && this.bots.some(b => this.zoneOf(b) == f.goal && this.exempt(b))) { f.done = false; f.sad = true; f.st = 'mute'; } if (this.L.dirty == f.goal && !this.rule(this.carts[0], 'no', f.goal)) { f.done = false; f.sad = true; f.st = 'mute'; } if (f.act == 'talk' && this.rule(f, 'talkno', f.goal)) { f.done = false; f.sad = true; f.st = 'mute'; } if (f.act == 'home' && this.bots.some(b => this.zoneOf(b) == f.goal)) { f.done = false; f.sad = true; f.st = 'mute'; } } }
     } if (f.done && !was) this.say({ t: 'done', f });
   }
   // 일하거나 쉬는 자리: 그 구역 빈칸을 번호대로 나눠 갖는다
@@ -187,7 +187,7 @@ export class World {
   }
   // ── 끝없이 출동
   // 이 낱말을 끼우면 그 자리 이웃이 모두 풀려나는가
-  fixes(J, w) { const i = kindOf(w), b = J.b; if (b.lock[i] || i == 1 || b.s[i] == w) return false; const s = [...b.s]; s[i] = w; return J.F.every(f => { if (s[0] != '누구나' && !f.tags.includes(s[0])) return true; return !(s[2] == 'no' || s[2] == 'work' || s[2] == 'rest' || s[2] == 'talkno' && f.act == 'talk'); }); }
+  fixes(J, w) { const i = kindOf(w), b = J.b; if (b.lock[i] || i == 1 || b.s[i] == w) return false; const s = [...b.s]; s[i] = w; if (['수레', '대왕'].includes(s[0]) && ['work', 'rest'].includes(s[2])) return false; return J.F.every(f => { if (s[0] != '누구나' && !f.tags.includes(s[0])) return true; return !(s[2] == 'no' || s[2] == 'work' || s[2] == 'rest' || s[2] == 'talkno' && f.act == 'talk'); }); }
   // 창고의 낱말을 새로 놓는다. 열린 일마다 맞는 낱말이 적어도 하나는 있다
   rack(used) {
     const R = this.words.filter(q => q.inf), J = Object.values(this.arc.jobs).filter(j => !j.end), P = [['ok', 'runno', 'talkok'], ['로봇', '수레', '대왕']], X = [['no', 'talkno', 'work', 'rest'], ['토끼', '곰', '어린이', '어른', '노인', '누구나']], pick = l => l[this.rnd() * l.length | 0], put = (q, v) => { if (q.w != v) { q.w = v; q.born = this.t; this.say({ t: 'rack', x: q.x, z: q.z }); } };
