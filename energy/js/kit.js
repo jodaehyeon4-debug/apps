@@ -10,7 +10,7 @@ export const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x 
 const mats = new Map();
 export function mat(color, o = {}) {
   const k = color + JSON.stringify(o);
-  if (!mats.has(k)) mats.set(k, new T.MeshLambertMaterial({ color, ...o }));
+  if (!mats.has(k)) { const c = new T.Color(color), h = c.getHSL({}); c.setHSL(h.h, h.s * .84, h.l * .97); mats.set(k, new T.MeshStandardMaterial({ roughness: .72, ...o, color: c })); }
   return mats.get(k);
 }
 export function mesh(geo, m, x = 0, y = 0, z = 0) {
@@ -25,14 +25,14 @@ export function bake(g) {
     for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(M); pos.push(v.x, v.y, v.z); v.fromBufferAttribute(n, i).applyMatrix3(N).normalize(); nor.push(v.x, v.y, v.z); vc ? col.push(vc.getX(i), vc.getY(i), vc.getZ(i)) : col.push(c.r, c.g, c.b); }
     if (q.index) for (let i = 0; i < q.index.count; i++) idx.push(b + q.index.getX(i)); else for (let i = 0; i < p.count; i++) idx.push(b + i); });
   const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); q.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); q.setAttribute('color', new T.Float32BufferAttribute(col, 3)); q.setAttribute('bakeColor', q.attributes.color); q.setIndex(idx);
-  const m = new T.Mesh(q, new T.MeshLambertMaterial({ vertexColors: true })); m.castShadow = m.receiveShadow = true; m.position.copy(g.position); m.rotation.copy(g.rotation); m.scale.copy(g.scale); return m;
+  const m = new T.Mesh(q, new T.MeshStandardMaterial({ roughness: .72, vertexColors: true })); m.castShadow = m.receiveShadow = true; m.position.copy(g.position); m.rotation.copy(g.rotation); m.scale.copy(g.scale); return m;
 }
 const ball = (r, a = 20, b = 14) => new T.SphereGeometry(r, a, b);
 const caps = (r, l) => new T.CapsuleGeometry(r, l, 6, 14);
 const cyl = (a, b, h, n = 16) => new T.CylinderGeometry(a, b, h, n);
 
 // 땅: 높이 함수와 색 함수로 만든 덩어리. 옆면에는 흙의 층이 보인다.
-const STRATA = ['#8a5f3d', '#7a5136', '#92694a', '#6b4732', '#59402f'];
+const STRATA = ['#7c6453', '#7a5136', '#92694a', '#6b4732', '#59402f'];
 export function land({ x0 = -10, x1 = 10, d = 9, h, color, base = -2.4, nx = 100, nz = 44 }) {
   const pos = [], col = [], idx = [], c = new T.Color(), w = x1 - x0;
   const X = i => x0 + (i / nx) * w, Z = j => -d / 2 + (j / nz) * d;
@@ -67,7 +67,7 @@ export function land({ x0 = -10, x1 = 10, d = 9, h, color, base = -2.4, nx = 100
   g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
   g.setIndex(idx); g.computeVertexNormals();
-  const m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
+  const m = new T.Mesh(g, new T.MeshStandardMaterial({ roughness: .72, vertexColors: true, side: T.DoubleSide }));
   m.receiveShadow = true; m.castShadow = true; return m;
 }
 
@@ -100,8 +100,8 @@ export function water({ x0, x1, d = 9, y = 0, bottom = -2.2, color = '#2a9fc4' }
 
 export function tree(x, y, z, s = 1, kind = 0) {
   const g = group(mesh(cyl(.09, .14, .7), '#7b5235', 0, .35, 0));
-  if (kind === 0) [[0, 1.05, 0, .56], [.36, .85, .1, .38], [-.34, .9, .06, .4], [.05, 1.45, -.05, .4]].forEach(([a, b, c, r], i) => g.add(mesh(new T.IcosahedronGeometry(r, 2), i % 2 ? '#5fae4e' : '#4a9a45', a, b, c)));
-  if (kind === 1) [[.62, .9, .75], [.5, .8, 1.25], [.34, .7, 1.75]].forEach(([r, h, b], i) => g.add(mesh(new T.ConeGeometry(r, h, 12), i % 2 ? '#2f7d57' : '#266c4c', 0, b, 0)));
+  if (kind === 0) [[0, 1.05, 0, .56], [.36, .85, .1, .38], [-.34, .9, .06, .4], [.05, 1.45, -.05, .4]].forEach(([a, b, c, r], i) => g.add(mesh(new T.IcosahedronGeometry(r, 2), i % 2 ? '#6d8f3c' : '#567a35', a, b, c)));
+  if (kind === 1) [[.62, .9, .75], [.5, .8, 1.25], [.34, .7, 1.75]].forEach(([r, h, b], i) => g.add(mesh(new T.ConeGeometry(r, h, 12), i % 2 ? '#3f6b4a' : '#32573f', 0, b, 0)));
   if (kind === 2) {
     g.clear(); let px = 0;
     for (let i = 0; i < 6; i++) { const m = mesh(cyl(.09, .11, .36), '#a57b4e', px += .035 * i, .17 + i * .33, 0); m.rotation.z = -.05 * i; g.add(m); }
@@ -116,10 +116,10 @@ export function rock(r = 1, seed = 5, color = '#9a9ea3') {
     const k = 1 + .09 * Math.sin(n.x * 4 + seed) + .07 * Math.sin(n.y * 5 + seed * 2) + .06 * Math.sin(n.z * 6 - seed);
     v.multiplyScalar(k); p.setXYZ(i, v.x, v.y * .68, v.z * .85);
   }
-  g.computeVertexNormals(); return mesh(g, new T.MeshLambertMaterial({ color }));
+  g.computeVertexNormals(); return mesh(g, new T.MeshStandardMaterial({ roughness: .72, color }));
 }
 export function cloud(s = 1) {
-  const m = new T.MeshLambertMaterial({ color: '#ffffff', emissive: '#8fa9bd', emissiveIntensity: .35, transparent: true, opacity: .97 }), g = new T.Group();
+  const m = new T.MeshStandardMaterial({ roughness: .72, color: '#ffffff', emissive: '#8fa9bd', emissiveIntensity: .35, transparent: true, opacity: .97 }), g = new T.Group();
   [[0, 0, 0, .95], [.95, -.12, .1, .72], [-.95, -.1, .05, .75], [1.65, -.3, 0, .45], [-1.7, -.3, .05, .48], [.42, .5, -.1, .68], [-.45, .42, 0, .62], [.3, -.15, .5, .6], [-.5, -.18, .45, .55]].forEach(([x, y, z, r]) => { const b = mesh(ball(r, 18, 12), m, x, y, z); b.scale.y = .86; b.receiveShadow = false; g.add(b); });
   g.material = m; g.scale.setScalar(s);
   g.wet = k => m.color.set('#ffffff').lerp(C('#6f8294'), k); return g;
@@ -159,11 +159,11 @@ export function kid({ shirt = '#e2574c', hair = '#2d211c', pants = '#3d5a80', sk
 }
 export function kite() {
   const s = new T.Shape([[0, .85], [.6, .15], [0, -.75], [-.6, .15]].map(a => new T.Vector2(...a)));
-  const g = group(mesh(new T.ShapeGeometry(s), new T.MeshLambertMaterial({ color: '#e8443a', side: T.DoubleSide, emissive: '#7a1510', emissiveIntensity: .4 })));
+  const g = group(mesh(new T.ShapeGeometry(s), new T.MeshStandardMaterial({ roughness: .72, color: '#e8443a', side: T.DoubleSide, emissive: '#7a1510', emissiveIntensity: .4 })));
   const s2 = new T.Shape([[0, .85], [.6, .15], [0, .15]].map(a => new T.Vector2(...a)));
-  g.add(mesh(new T.ShapeGeometry(s2), new T.MeshLambertMaterial({ color: '#ffd44a', side: T.DoubleSide }), 0, 0, .01));
+  g.add(mesh(new T.ShapeGeometry(s2), new T.MeshStandardMaterial({ roughness: .72, color: '#ffd44a', side: T.DoubleSide }), 0, 0, .01));
   const s3 = new T.Shape([[0, -.75], [-.6, .15], [0, .15]].map(a => new T.Vector2(...a)));
-  g.add(mesh(new T.ShapeGeometry(s3), new T.MeshLambertMaterial({ color: '#2f7fc1', side: T.DoubleSide }), 0, 0, .01));
+  g.add(mesh(new T.ShapeGeometry(s3), new T.MeshStandardMaterial({ roughness: .72, color: '#2f7fc1', side: T.DoubleSide }), 0, 0, .01));
   g.bows = [0, 1, 2, 3].map(i => { const b = mesh(new T.TetrahedronGeometry(.13), ['#ffd44a', '#fff', '#2f7fc1', '#e8443a'][i], 0, -1 - i * .35, 0); g.add(b); return b; });
   return g;
 }
@@ -171,7 +171,7 @@ export function boat() {
   const s = new T.Shape(); s.moveTo(-1, .35); s.lineTo(1.15, .35); s.quadraticCurveTo(.85, -.28, .45, -.3); s.lineTo(-.65, -.3); s.quadraticCurveTo(-.95, -.2, -1, .35);
   const h = mesh(new T.ExtrudeGeometry(s, { depth: .6, bevelEnabled: true, bevelSize: .06, bevelThickness: .08, bevelSegments: 2 }), '#a5532f', 0, 0, -.3);
   const sail = new T.Shape(); sail.moveTo(0, 0); sail.quadraticCurveTo(.95, .5, 0, 2); sail.lineTo(0, 0);
-  const sm = mesh(new T.ShapeGeometry(sail), new T.MeshLambertMaterial({ color: '#fff6e4', side: T.DoubleSide, emissive: '#fff6e4', emissiveIntensity: .25 }), .06, .55, 0);
+  const sm = mesh(new T.ShapeGeometry(sail), new T.MeshStandardMaterial({ roughness: .72, color: '#fff6e4', side: T.DoubleSide, emissive: '#fff6e4', emissiveIntensity: .25 }), .06, .55, 0);
   const lamp = new T.Mesh(ball(.12, 12, 8), new T.MeshBasicMaterial({ color: '#ffe08a' })); lamp.position.set(-.8, .75, 0);
   const g = group(h, mesh(cyl(.045, .05, 2.3, 8), '#6d4630', 0, 1.45, 0), sm, lamp, mesh(cyl(.02, .02, .4, 6), '#6d4630', -.8, .52, 0)); g.sail = sm; return g;
 }
@@ -189,7 +189,7 @@ export function windmill() {
 }
 export function flag() {
   const g = group(mesh(cyl(.05, .06, 2.6, 8), '#f4f4f0', 0, 1.3, 0)), geo = new T.PlaneGeometry(1.3, .6, 10, 1); geo.translate(.65, 0, 0);
-  const f = mesh(geo, new T.MeshLambertMaterial({ color: '#e8443a', side: T.DoubleSide }), 0, 2.25, 0); g.add(f); g.cloth = f;
+  const f = mesh(geo, new T.MeshStandardMaterial({ roughness: .72, color: '#e8443a', side: T.DoubleSide }), 0, 2.25, 0); g.add(f); g.cloth = f;
   g.blow = (t, k) => { f.rotation.y = k < 0 ? Math.PI : 0; const p = geo.attributes.position, a = Math.abs(k); for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setZ(i, Math.sin(x * 4 - t * 7) * .12 * x * a); } p.needsUpdate = true; f.rotation.z = -(1 - clamp(a)) * 1.25 * 1; };
   return g;
 }
@@ -201,10 +201,16 @@ export function solar() {
   const g = group(p, mesh(cyl(.05, .05, .6, 8), '#8a959c', 0, .3, 0));
   for (let i = -1; i <= 1; i++) { const l = mesh(new T.BoxGeometry(.03, .08, .85), '#cfe3f2', i * .42, .62, 0); l.rotation.x = .55; g.add(l); } return bake(g);
 }
+// 재료의 결. 그림 파일 없이 캔버스에 그려 큰 면이 밋밋하지 않게 한다.
+const tex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), rnd(17)); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; };
+let soilT, grassT, woodT;
+export const soilTex = () => soilT ??= tex(512, 256, (g, r) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 512, 256); [[0, '#e9dccb'], [58, '#cdb8a2'], [120, '#b39c88'], [190, '#94806f']].forEach(([y, c]) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, 256); for (let x = 0; x <= 512; x += 16) g.lineTo(x, y ? y + Math.sin(x / 512 * 6.283 * 2 + y) * 6 + Math.sin(x / 512 * 6.283 * 5 + y) * 3 : 0); g.lineTo(512, 256); g.fill(); }); for (let i = 0; i < 90; i++) { const x = 14 + r() * 484, y = 20 + r() * 228, a = 2 + r() * 6; g.fillStyle = ['#f3e8d8', '#7d6a5b', '#a8947f'][i % 3]; g.globalAlpha = .55; g.beginPath(); g.ellipse(x, y, a * 1.5, a, r() * 3, 0, 7); g.fill(); } g.globalAlpha = 1; });
+export const grassTex = () => grassT ??= tex(256, 256, (g, r) => { g.fillStyle = '#ececec'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 2600; i++) { g.fillStyle = r() < .5 ? '#ffffff' : '#c4c9b8'; g.globalAlpha = .35; g.fillRect(r() * 256, r() * 256, 2, 2 + r() * 5); } g.globalAlpha = 1; });
+export const woodTex = () => woodT ??= tex(1024, 512, (g, r) => { for (let p = 0; p < 4; p++) { const y = p * 128, l = 78 + r() * 14; g.fillStyle = `hsl(27 34% ${l}%)`; g.fillRect(0, y, 1024, 128); for (let i = 0; i < 46; i++) { const a = y + r() * 126, b = r() * 6.3; g.strokeStyle = '#6b4427'; g.globalAlpha = .05 + r() * .13; g.lineWidth = .8 + r() * 1.8; g.beginPath(); for (let x = 0; x <= 1024; x += 32) g.lineTo(x, a + Math.sin(x / 1024 * 6.283 + b) * 5); g.stroke(); } g.globalAlpha = .75; g.fillStyle = '#3d2616'; g.fillRect(0, y, 1024, 3); g.globalAlpha = 1; } });
 // 풀, 보리, 꽃처럼 많은 것은 한 번에 그린다.
 export function tufts(list, { color = '#6fb04f', h = .34, w = .05 } = {}) {
   const g = new T.ConeGeometry(w, h, 4); g.translate(0, h / 2, 0);
-  const m = new T.InstancedMesh(g, new T.MeshLambertMaterial({ color }), list.length), o = new T.Object3D(), r = rnd(77), c = new T.Color();
+  const m = new T.InstancedMesh(g, new T.MeshStandardMaterial({ roughness: .72, color }), list.length), o = new T.Object3D(), r = rnd(77), c = new T.Color();
   list.forEach(([x, y, z], i) => { o.position.set(x, y, z); o.rotation.set((r() - .5) * .5, r() * 6, (r() - .5) * .5); o.scale.setScalar(.7 + r() * .7); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.set(color).multiplyScalar(.82 + r() * .36)); });
   m.material.color.set('#fff'); m.castShadow = true; m.paint = col => { const q = rnd(5); for (let i = 0; i < list.length; i++) m.setColorAt(i, c.set(col).multiplyScalar(.82 + q() * .36)); m.instanceColor.needsUpdate = true; }; return m;
 }

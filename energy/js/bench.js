@@ -1,5 +1,5 @@
 // 작업대: '에너지의 모습'과 '발전소'가 함께 쓰는 부품과 손잡이
-import { T, C, clamp, lerp, mesh, group, mat, house, tufts, scatter } from './kit.js';
+import { T, C, clamp, lerp, mesh, group, mat, house, tufts, scatter, soilTex, grassTex } from './kit.js';
 import { ramp } from './view.js';
 import { el } from './lab.js';
 export { T, C, clamp, lerp, mesh, group, mat, el, ramp };
@@ -12,12 +12,14 @@ export const cyl = (a, b, h, c, x = 0, y = 0, z = 0, n = 24) => mesh(new T.Cylin
 export const ball = (r, c, x = 0, y = 0, z = 0) => mesh(new T.SphereGeometry(r, 26, 18), c, x, y, z);
 export const glass = (c, o = .35) => new T.MeshPhongMaterial({ color: c, transparent: true, opacity: o, shininess: 90, specular: '#ffffff', depthWrite: false });
 export function pipe(pts, r, c, z = 0) { const p = new T.CurvePath(), v = pts.map(q => new T.Vector3(q[0], q[1], q[2] ?? z)); for (let i = 1; i < v.length; i++) p.add(new T.LineCurve3(v[i - 1], v[i])); const g = group(); for (let i = 1; i < v.length; i++) { g.add(mesh(new T.TubeGeometry(new T.LineCurve3(v[i - 1], v[i]), 1, r, 14), c)); if (i < v.length - 1) { const b = mesh(new T.SphereGeometry(r * 1.02, 14, 10), c, v[i].x, v[i].y, v[i].z); g.add(b); } } return g; }
-export function setup(S, { floor = '#7cb958', soil = '#8a5f3d', cut = [], fit, clear = false } = {}) {
-  const { L } = S; $('#stage').classList.add('bench'); $('#stage').classList.toggle('clear', clear); L.view.bench(true); L.view.fit = fit; L.bench = () => { }; const V = L.view, D = 5.4; let x = -10; const seg = [];
+// 땅 도막: 흙의 층과 풀의 결이 보인다
+function slab(w, h, c, map, unit, x, y, d) { const g = new T.BoxGeometry(w, h, d), uv = g.attributes.uv, n = g.attributes.normal; for (let i = 0; i < uv.count; i++) { const k = Math.abs(n.getX(i)) > .5 ? d : w; uv.setX(i, uv.getX(i) * k / unit + x * .13); if (n.getY(i) > .5) uv.setY(i, uv.getY(i) * d / unit); } return mesh(g, new T.MeshStandardMaterial({ color: c, map: map(), roughness: .95 }), x, y, 0); }
+export function setup(S, { floor = '#76905a', soil = '#7c6453', cut = [], fit } = {}) {
+  const { L } = S; $('#stage').classList.add('bench'); L.view.bench(true); L.view.fit = fit; L.bench = () => { }; const V = L.view, D = 5.4; let x = -10; const seg = [];
   for (const [a, b, d] of [...cut, [10, 10, 0]]) { if (a > x) seg.push([x, a, 0]); if (b > a) seg.push([a, b, d]); x = b; }
-  for (const [a, b, d] of seg) { const w = b - a, m = (a + b) / 2, h = 1.75 - d; if (h > .05) { V.prop(box(w, h, D, soil, m, -d - h / 2, 0)); if (!d) V.prop(box(w, .16, D + .02, floor, m, -.07, 0)); } }
+  for (const [a, b, d] of seg) { const w = b - a, m = (a + b) / 2, h = 1.75 - d; if (h > .05) { V.prop(slab(w, h, soil, soilTex, 5, m, -d - h / 2, D)); if (!d) V.prop(slab(w, .16, floor, grassTex, 2.5, m, -.07, D + .02)); } }
   if (cut.length) V.prop(box(20, 1.75, .2, soil, 0, -.875, -D / 2)); V.prop(box(20, .28, D, '#4a3526', 0, -1.89, 0));
-  if (floor === '#7cb958') V.prop(tufts(scatter(130, 9, r => { const X = -9.8 + r() * 19.6, back = r() < .7; return cut.some(([a, b]) => X > a - .1 && X < b + .1) ? null : [X, 0, back ? -2.6 + r() * .9 : 2.45 + r() * .2]; }), { color: '#5f9f43', h: .26, w: .045 })); L.view.size(); return L;
+  if (floor === '#76905a') V.prop(tufts(scatter(130, 9, r => { const X = -9.8 + r() * 19.6, back = r() < .7; return cut.some(([a, b]) => X > a - .1 && X < b + .1) ? null : [X, 0, back ? -2.6 + r() * .9 : 2.45 + r() * .2]; }), { color: '#667f4b', h: .26, w: .045 })); L.view.size(); return L;
 }
 // 자석과 구리선으로 된 발전기. 축은 x 방향이다.
 export function gen(x, y, s = 1) {
@@ -31,7 +33,14 @@ export function gen(x, y, s = 1) {
 export function turbine(x, y, s = 1) { const g = group(); for (let i = 0; i < 5; i++) { const R = .55 + i * .16, w = group(cyl(.2, .2, .12, '#90a4ae')); w.children[0].rotation.z = Math.PI / 2; for (let k = 0; k < 12; k++) { const b = box(.05, R, .2, k % 3 ? '#b0bec5' : '#eceff1', 0, R / 2, 0); b.rotation.y = .5; const h = group(b); h.rotation.x = k / 12 * 6.283; w.add(h); } w.position.x = (i - 2) * .42; g.add(w); } const a = cyl(.1, .1, 3.2, '#cfd8dc'); a.rotation.z = Math.PI / 2; g.add(a); g.position.set(x, y, .2); g.scale.setScalar(s); return g; }
 // 마을. set(0~1)만큼 창문에 불이 켜진다.
 export function town(S, x0, n = 6, dx = 1.35) { const V = S.L.view, W = []; for (let i = 0; i < n; i++) { const h = house(['#d8604a', '#e59a3c', '#5b8fc7'][i % 3]); h.position.set(x0 + (i % 3) * dx + (i > 2 ? .5 : 0), 0, i > 2 ? 1.4 : -1.3); h.scale.setScalar(.72); h.win.material = new T.MeshBasicMaterial({ color: '#33424c' }); h.win.scale.set(1.5, 1.4, 1); V.prop(h); W.push(h); } const tag = S.L.tag('', x0 + dx * 1.2, 2.5, 'tag'); let last = -1; return { n: 0, set(p) { const k = p < .04 ? 0 : Math.min(n, Math.round(p * n)); this.n = k; W.forEach((h, i) => h.win.material.color.set(i < k ? '#ffd83a' : '#33424c')); if (k !== last) { last = k; tag.e.textContent = k ? `불 켜진 집 ${k}채` : '불이 꺼졌어요'; } }, tag }; }
-export function bulb(x, y, s = 1) { const m = new T.MeshLambertMaterial({ color: '#dfe7ea', emissive: '#ffcf33', emissiveIntensity: 0 }), g = group(mesh(new T.SphereGeometry(.42, 24, 18), m, 0, .5, 0), cyl(.2, .2, .3, '#78909c')), h = new T.Mesh(new T.PlaneGeometry(4.4, 4.4), new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { k: { value: 0 } }, vertexShader: 'varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 q;uniform float k;void main(){float r=length(q);gl_FragColor=vec4(1.,.86,.25,k*pow(max(0.,1.-r),1.8));}' })); h.position.set(0, .5, .5); g.add(h); g.position.set(x, y, .4); g.scale.setScalar(s); g.set = k => { m.emissiveIntensity = clamp(k) * 1; m.color.set('#dfe7ea').lerp(C('#fff0a8'), clamp(k)); h.material.uniforms.k.value = clamp(k) * .9; }; return g; }
+// 아파트 한 동. 창문 하나가 전기 100kW만큼이다.
+export function flats(S, x, cols = 5, rows = 4) {
+  const V = S.L.view, W = [], w = cols * .62 + .5, h = rows * .72 + .55, g = group(box(w, h, 1.5, '#d9cdb8', 0, h / 2, 0), box(w + .2, .16, 1.7, '#8c5a43', 0, h + .08, 0), box(.5, .42, .1, '#5a3f30', 0, .21, .78)); g.position.set(x, 0, -.4); V.prop(g);
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const m = new T.Mesh(new T.BoxGeometry(.4, .46, .06), new T.MeshBasicMaterial({ color: '#33424c' })); m.position.set((i - (cols - 1) / 2) * .62, .82 + j * .72, .77); g.add(m); W.push(m); }
+  const tag = S.L.tag('', x, h + 1, 'tag'); let last = -1;
+  return { n: 0, set(p) { const k = Math.round(clamp(p) * W.length); this.n = k; if (k === last) return; last = k; W.forEach((m, i) => m.material.color.set(i < k ? '#ffd257' : '#33424c')); tag.e.textContent = k ? `불 켜진 창문 ${k}개` : '불이 꺼졌어요'; }, tag };
+}
+export function bulb(x, y, s = 1) { const m = new T.MeshStandardMaterial({ roughness: .25, color: '#dfe7ea', emissive: '#ffcf33', emissiveIntensity: 0 }), g = group(mesh(new T.SphereGeometry(.42, 24, 18), m, 0, .5, 0), cyl(.2, .2, .3, '#78909c')), h = new T.Mesh(new T.PlaneGeometry(4.4, 4.4), new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { k: { value: 0 } }, vertexShader: 'varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 q;uniform float k;void main(){float r=length(q);gl_FragColor=vec4(1.,.86,.25,k*pow(max(0.,1.-r),1.8));}' })); h.position.set(0, .5, .5); g.add(h); g.position.set(x, y, .4); g.scale.setScalar(s); g.set = k => { m.emissiveIntensity = clamp(k) * 1; m.color.set('#dfe7ea').lerp(C('#fff0a8'), clamp(k)); h.material.uniforms.k.value = clamp(k) * .9; }; return g; }
 // 불꽃: 아래는 노랗고 위로 갈수록 붉어지며 일렁인다
 export function flame(x, y, s = 1) {
   const u = { k: { value: 0 }, t: { value: 0 } }, m = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: u, vertexShader: 'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',

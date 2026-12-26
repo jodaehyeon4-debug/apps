@@ -23,7 +23,7 @@ export class Sky {
     this.th = new Float32Array(N); this.qv = new Float32Array(N); this.qc = new Float32Array(N); this.tmp = new Float32Array(N); this.u2 = new Float32Array(this.u.length); this.v2 = new Float32Array(this.v.length);
     this.js = new Int16Array(NX); this.kind = Array(NX); this.soil = new Float32Array(NX * SOIL); this.moist = new Float32Array(NX); this.rain = new Float32Array(NX);
     this.shade = new Float32Array(NX); this.flux = { sun: new Float32Array(NX), abs: new Float32Array(NX), up: new Float32Array(NX), down: new Float32Array(NX), H: new Float32Array(NX), E: new Float32Array(NX) };
-    this.base = new Float32Array(NY); this.T0 = T0; this.gas = gas; this.sin = 0; this.t = 0; this.fluid = 1; this.drift = drift; this.lag = T0;
+    this.base = new Float32Array(NY); this.T0 = T0; this.gas = gas; this.sin = 0; this.t = 0; this.fluid = 1; this.ref = null; this.iters = 26; this.drift = drift; this.lag = T0;
     for (let j = 0; j < NY; j++) this.base[j] = T0 + 1.1 * (j + .5) * DX;
     for (let i = 0; i < NX; i++) {
       const x = -10 + (i + .5) * DX; this.js[i] = Math.max(0, Math.round(hill(x) / DX)); this.kind[i] = ground(x); this.moist[i] = KINDS[this.kind[i]].wet;
@@ -78,7 +78,7 @@ export class Sky {
     for (let j = 1; j < NY; j++) { const top = j > NY - 9 ? (j - NY + 9) / 9 : 0, dr = 1 - dt * (.12 + top * 1.5); for (let i = 0; i < NX; i++) { const c = j * NX + i, l = i ? v2[c - 1] : v2[c], r = i < NX - 1 ? v2[c + 1] : v2[c]; v[c] = open[c] && open[c - NX] ? (v2[c] + nu * (l + r + v2[c - NX] + v2[c + NX] - 4 * v2[c])) * dr : 0; } }
     for (let i = 0; i < NX; i++) v[i] = v[NY * NX + i] = 0;
     // 압력: 공기가 한곳에 쌓이거나 비지 않게 한다
-    const p = this.p, w = 1.75; for (let it = 0; it < 26; it++) for (let rb = 0; rb < 2; rb++) for (let j = 0; j < NY; j++) for (let i = (j + rb) & 1; i < NX; i += 2) {
+    const p = this.p, w = 1.75; for (let it = 0; it < (this.iters || 26); it++) for (let rb = 0; rb < 2; rb++) for (let j = 0; j < NY; j++) for (let i = (j + rb) & 1; i < NX; i += 2) {
       const c = j * NX + i; if (!open[c]) continue; let n = 0, s = 0; if (i && open[c - 1]) { n++; s += p[c - 1]; } if (i < NX - 1 && open[c + 1]) { n++; s += p[c + 1]; } if (j && open[c - NX]) { n++; s += p[c - NX]; } if (j < NY - 1) { n++; s += p[c + NX]; }
       const div = u[j * W + i + 1] - u[j * W + i] + v[c + NX] - v[c]; p[c] += w * ((s - div) / n - p[c]); }
     let m = 0; for (let j = 0; j < NY; j++) for (let i = 1; i < NX; i++) { const c = j * NX + i; if (open[c] && open[c - 1]) { const q = u[j * W + i] -= p[c] - p[c - 1]; m = Math.max(m, Math.abs(q)); } }

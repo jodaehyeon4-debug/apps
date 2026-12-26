@@ -3,7 +3,7 @@ const I = '#12323f', H = i => { const s = Math.sin(i * 127.1) * 43758.5453; retu
 const L = (g, p, c = I, w = 4, close) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (close) g.closePath(); g.stroke(); };
 const O = (g, x, y, r, f, s, w = 3) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, 7); if (f) { g.fillStyle = f; g.fill(); } if (s) { g.strokeStyle = s; g.lineWidth = w; g.stroke(); } };
 const B = (g, x, y, w, h, f, r = 6) => { g.fillStyle = f; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
-const X = (g, t, x, y, c = I, s = 16, a = 'center') => { g.font = `${s}px Jua, sans-serif`; g.textAlign = a; g.fillStyle = c; g.fillText(t, x, y); };
+const X = (g, t, x, y, c = I, s = 16, a = 'center') => { g.font = `${s}px UI, sans-serif`; g.textAlign = a; g.fillStyle = c; g.fillText(t, x, y); };
 const kid = (g, x, y, c, s = 1, up = 0) => { L(g, [[x - 5 * s, y], [x - 3 * s, y - 13 * s]], I, 4 * s); L(g, [[x + 5 * s, y], [x + 3 * s, y - 13 * s]], I, 4 * s); B(g, x - 8 * s, y - 32 * s, 16 * s, 21 * s, c, 6 * s); L(g, [[x - 7 * s, y - 27 * s], [x - 15 * s, y - (up ? 38 : 18) * s]], c, 5 * s); L(g, [[x + 7 * s, y - 27 * s], [x + 15 * s, y - (up ? 38 : 18) * s]], c, 5 * s); O(g, x, y - 41 * s, 9 * s, '#ffd9b8', I, 2 * s); g.fillStyle = I; g.beginPath(); g.arc(x, y - 43 * s, 9.5 * s, 3.1, 6.3); g.fill(); };
 const spring = (g, x, y, a, len, c, w = 4) => { g.save(); g.translate(x, y); g.rotate(a); const p = [[0, 0]]; for (let i = 0; i <= 7; i++) p.push([len * (.1 + i / 7 * .8), i % 2 ? 7 : -7]); p.push([len, 0]); L(g, p, c, w); g.restore(); };
 export const heatCol = k => `hsl(${Math.max(4, 215 - k * 210)} 85% ${52}%)`;

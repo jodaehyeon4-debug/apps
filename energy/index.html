@@ -6,16 +6,17 @@
 <meta name="description" content="공을 떨어뜨리고, 나무를 태우고, 발전기를 돌리며 에너지와 날씨를 배우는 3D 실험실. 실험 21개.">
 <meta name="claude:search" content="초등 5학년이 에너지의 흐름, 날씨, 기후를 실험하는 3D 하늘 실험실이다. 해를 끌고 땅의 종류를 바꾸면 물리 계산으로 공기가 데워지고 바람, 구름, 비가 저절로 생긴다. 열 카메라와 온도계로 보이지 않는 열을 보며 질문을 예상하고 확인한다. 위치·운동·열·화학·전기 에너지와 화력·원자력·수력·풍력·태양광 발전의 원리도 속이 보이는 모형으로 다룬다. 대기 시뮬레이션, 과학 교육 게임.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="vendor/fonts/jua.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="stage" class="home">
-  <div id="sky"></div><div id="hills"></div><canvas id="gl"></canvas>
+  <div id="sky"></div><canvas id="gl"></canvas>
   <div id="marks"></div>
   <header id="top">
     <button id="bmap" type="button">처음으로</button>
     <div id="say" aria-live="polite"><p id="txt"></p><button id="read" type="button">소리로 듣기</button></div>
+    <div id="wait" hidden><i></i></div>
     <button id="snd" type="button">소리 켬</button>
   </header>
   <figure id="chart" hidden><canvas></canvas></figure>
@@ -32,13 +33,11 @@
     <div id="flow"><div class="fr"><b>어디서 왔나요</b><div id="fin"></div></div><div class="fr"><b>어디로 갔나요</b><div id="fout"></div></div></div>
   </div>
   <section id="home">
-    <h1>에너지 실험실</h1>
-    <p>공을 떨어뜨리고, 나무를 태우고, 발전기를 돌려 보세요.</p>
-    <button id="go" type="button" class="big">시작하기</button>
-    <nav id="tabs" class="seg"><button type="button">에너지</button><button type="button">날씨</button><button type="button">발전소</button></nav>
-    <ol id="list"></ol>
-    <div class="links"><button id="mine" type="button" class="link" hidden>내 기록</button><button id="teach" type="button" class="link">선생님 안내</button></div>
+    <h1>에너지 실험실</h1><p id="err"></p>
+    <button id="go" type="button" class="big">실험 시작하기</button>
+    <nav><button id="choose" type="button">실험 고르기</button><button id="mine" type="button" hidden>내 기록</button><button id="teach" type="button">선생님 안내</button></nav>
   </section>
+  <section id="pick" hidden><button id="back" type="button">돌아가기</button><div id="cols"></div></section>
   <dialog id="dlg"></dialog>
 </main>
 <noscript>이 실험실은 자바스크립트를 켜야 움직입니다.</noscript>
