@@ -28,4 +28,6 @@ m_go='자, 시작!',m_hat='모자 가게.',m_free='말랑 놀이터.',m_map='달
 for i in range(2,20):
   del L[f'jt{i}']; del L[f'h{i}']
 for k in ['combo','t_undo','m_go','m_free','m_map','t_count','alldone','more']: L.pop(k,None)
+for i in range(3,16): L[f'br{i}']=f'콩 {K[i]} 개를, 둘로 나눠 주세요!'
+L.update(rest='나머지도 주세요!',br_no='떡을 잘라서, 둘로 나눠 주세요.',rush='급해요! 빨리 주세요!',t_br='새 손님이에요! 떡 하나를 둘로 갈라서, 따로따로 주세요.',facts='오늘 만든 떡이에요.')
 json.dump(L,open('lines.json','w'),ensure_ascii=False,indent=0); print(len(L),sum(map(len,L.values())))

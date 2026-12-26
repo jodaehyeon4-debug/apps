@@ -5,7 +5,7 @@ t=TTS(model_dir='/tmp/tts',auto_download=False,intra_op_num_threads=1,inter_op_n
 def who(k):
     if k[:2]=='tg':return ['M2']
     if k[:2]=='gb':return ['M3']
-    if re.match(r'sp\d+$|p[1-6]$|under$|over$|bye$',k):return ['F1','F4']
+    if re.match(r'sp\d+$|p[1-6]$|under$|over$|bye$|br\d+$|rest$|br_no$|rush$',k):return ['F1','F4']
     return ['F2']
 J=[(k,v) for k in L if not only or k in only for v in who(k)]
 for k,v in J[part::of]:
