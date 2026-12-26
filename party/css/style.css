@@ -1,7 +1,6 @@
-@font-face{font-family:Jua;src:url(../vendor/jua.woff2) format("woff2");font-display:swap}
 :root{--ink:#2b1d2e;--cream:#fff8e7;--paper:#fffdf6;--sun:#ffc21f;--red:#ff4d5e;--blue:#2f8bff;--green:#2fb65d;--line:3px solid var(--ink);color-scheme:light}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#8fd8ff;color:var(--ink);font:17px/1.4 Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#8fd8ff;color:var(--ink);font:17px/1.4 Body,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
 [hidden],.no{display:none!important}

@@ -19,7 +19,7 @@
 - `test/play.html` 미니게임 하나만 띄우기: 콘솔에서 `go('ice', 14, 0, 8)`
 
 ## 쓴 것
-three.js r180(MIT), PeerJS 1.5.5(MIT), 주아체(OFL). 라이선스는 `vendor/`에 있습니다. 그림과 소리, 캐릭터는 모두 새로 만든 것입니다.
+three.js r180(MIT), PeerJS 1.5.5(MIT), Bagel Fat One과 Pretendard(OFL), Phosphor Icons(MIT). 라이선스는 `vendor/`에 있습니다. 그림과 소리, 캐릭터는 모두 새로 만든 것입니다.
 
 ## 배경음악
 `assets/bgm/`의 12곡은 `test/music/bgm.py`에 적힌 악보로 만들었습니다. 고치려면 fluidsynth, ffmpeg, FluidR3 GM 악기 모음을 갖추고 `python3 bgm.py 곡이름`을 돌린 뒤 `out/`의 mp3를 옮깁니다. 곡 길이가 바뀌면 `js/audio.js`의 `LEN`도 고칩니다. 게임마다 쓰는 곡은 `js/main.js`의 `TUNE`에 있습니다.
@@ -36,6 +36,15 @@ three.js r180(MIT), PeerJS 1.5.5(MIT), 주아체(OFL). 라이선스는 `vendor/`
 
 ## 놀이 시간
 - 대기실에서 15~90분을 고르면 `Room.plan()`이 지금까지 한 판에 걸린 시간을 재서 남은 판 수를 맞춘다. `opt.min`을 0으로 두면 `opt.rounds` 판만 한다(시험용).
+
+## 겉모습 원칙
+점토로 빚은 섬과 종이로 만든 화면. 점토 친구들과 같은 재질로 보여야 한다.
+- 색은 `tone()`을 거쳐 차분하게 만든다. 형광색 네 가지를 그대로 나란히 쓰지 않는다.
+- 글자와 단추에 검은 외곽선을 두르지 않는다. 화면 모양은 `css/paper.css`(종이, 먹갈색, 토마토, 버터)에서 정한다. 한 화면에 토마토색 단추는 하나.
+- 제목·숫자는 Bagel, 본문은 Pretendard. 그림 글자(이모지) 대신 `ui.js`의 `IC` 그림을 쓴다.
+- 나무·바위·버섯은 `lump()`, `frill()`, `tube()`로 비뚤비뚤하게. 울타리는 `view.js`의 `FN`에서 놀이마다 고른다.
+- 물거품은 `liquid()`가 섬(`userData.isl`)과 상자(`pads`)의 가장자리를 찾아 그린다.
+- 첫 화면의 입체 제목은 `js/title.js`의 글자 윤곽으로 만든다.
 
 ## 땅과 물
 - `js/gfx.js`의 `ground(종류)`는 풀·얼음·눈·모래·바위·나무·사탕·매트 무늬를 세계 좌표로 입히는 재질이다. 새 땅은 `mat` 대신 이것을 쓴다. `liquid(종류)`는 바다·구름·용암·꿀.
