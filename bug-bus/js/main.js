@@ -30,7 +30,8 @@ function title(){
 }
 // ───── 지도
 const rate=(w,s)=>sv.r[`${w}-${s}`]||0;
-const openS=(w,s)=>sv.all||(s>0?rate(w,s-1)>0:w==0||rate(w-1,4)>0);
+const NEED=7,sumW=w=>[0,1,2,3,4].reduce((a,s)=>a+rate(w,s),0);
+const openS=(w,s)=>sv.all||rate(w,s)>0||(s>0?rate(w,s-1)>0:w==0||rate(w-1,4)>0&&sumW(w-1)>=NEED);
 const three=n=>[1,2,3].map(i=>`<img src="img/u/star.webp" alt="" class="${i<=n?'':'no'}">`).join('');
 const purse=()=>`<div class="purse"><img src="img/u/star.webp" alt="">${sv.star}</div>`;
 function map(){
@@ -38,7 +39,7 @@ function map(){
   bgScene(now?now[0]:4);S.music('town');const lead=['mug','bus','cot','map','sun'];
   show(`<div class="scr"><div class="back row"><button class="btn w s" data-a="home">처음으로</button><button class="btn p s" data-a="free"><img src="img/u/infinity.webp" alt="">끝없이 막기</button></div><h2>어디를 지킬까요?</h2>
   <div style="position:absolute;right:190px;top:22px"><button class="btn y s" data-a="shop"><img src="img/u/shop.webp" alt="">능력</button></div>${purse()}
-  <div class="map">${WORLDS.map((w,i)=>`<div class="wd ${openS(i,0)?'':'lock'}" style="--c:${w.c}"><div class="pic" style="background-image:url(img/b/${w.id}_s.jpg)"><img src="${pic(lead[i])}" alt=""></div><h3>${w.n}</h3><p>${w.s}</p><div class="st">${[0,1,2,3,4].map(s=>`<button data-a="go:${i}:${s}" ${openS(i,s)?'':'disabled'} class="${s==4?'boss':''} ${now&&now[0]==i&&now[1]==s?'now':''}" aria-label="${w.n} ${s+1}판">${s==4?`<img src="img/c/b_ang1.webp" alt="">대장`:s+1}<span class="r">${three(rate(i,s))}</span></button>`).join('')}</div></div>`).join('')}</div></div>`,
+  <div class="map">${WORLDS.map((w,i)=>`<div class="wd ${openS(i,0)?'':'lock'}" style="--c:${w.c}"><div class="pic" style="background-image:url(img/b/${w.id}_s.jpg)"><img src="${pic(lead[i])}" alt=""></div><h3>${w.n}</h3><p>${!openS(i,0)&&i&&rate(i-1,4)?`앞 마을 별 ${sumW(i-1)}/${NEED}개`:w.s}</p><div class="st">${[0,1,2,3,4].map(s=>`<button data-a="go:${i}:${s}" ${openS(i,s)?'':'disabled'} class="${s==4?'boss':''} ${now&&now[0]==i&&now[1]==s?'now':''}" aria-label="${w.n} ${s+1}판">${s==4?`<img src="img/c/b_ang1.webp" alt="">대장`:s+1}<span class="r">${three(rate(i,s))}</span></button>`).join('')}</div></div>`).join('')}</div></div>`,
   {home:title,shop,free:freeMenu,go:(w,s)=>{w=+w;s=+s;s==0&&!sv.intro[w]?story(w,()=>play(w,s)):play(w,s);}});
 }
 function story(w,then){const I=WORLDS[w].intro;let i=0;sv.intro[w]=1;save();const ex=[['bug','mug'],['bug','bus'],['cat','cot'],['web','wet'],['mug','hug']][w];
@@ -58,11 +59,11 @@ const sayW=w=>S.say([...[...w].map(c=>'l/'+c),.12,'w/'+w],{gap:.03});
 function result(g){
   const{w,s,o}=cur;V.paused=true;const words=Object.keys(g.found),nw=words.filter(x=>!sv.dex[x]);words.forEach(x=>sv.dex[x]=1);const k=`${w}-${s}`,win=g.done=='win',end=g.endless;
   const first=win&&!end&&!sv.r[k];let bonus=win&&!end?g.rate*5+(first?20:0):0;const got=g.stars+bonus;sv.star+=got;let hi=false;if(end&&!o.safe&&g.pop>sv.hi){sv.hi=g.pop;hi=true;}if(win&&!end){sv.r[k]=Math.max(sv.r[k]||0,g.rate);delete sv.help[k];}if(!win&&!end)sv.help[k]=(sv.help[k]||0)+1;save();
-  const miss=[...new Set(g.miss.filter(x=>x.length==3&&(WORDS[x]||EXTRA[x])&&!g.found[x]))].slice(0,5);const last=w==4&&s==4&&win&&!end;const nx=s<4?[w,s+1]:w<4?[w+1,0]:null;
-  const say=win?'s/win':end?'s/great':'s/again';setTimeout(()=>S.say(say),300);S.music('town');
+  const miss=[...new Set(g.miss.filter(x=>x.length==3&&(WORDS[x]||EXTRA[x])&&!g.found[x]))].slice(0,5);const last=w==4&&s==4&&win&&!end;const ac=Math.round((g.acc==null?1:g.acc)*100);const nx0=s<4?[w,s+1]:w<4?[w+1,0]:null;
+  const nx=nx0&&(rate(...nx0)||openS(...nx0))?nx0:null;const say=win?'s/win':end?'s/great':'s/again';setTimeout(()=>S.say(say),300);S.music('town');
   show(`<div class="veil"></div><div class="card" style="width:980px;padding:24px 40px 30px"><h1>${end?(o.safe?'연습 끝!':`${g.pop}마리를 막았어요!`):win?'마을을 지켰어요!':'말썽꾼이 울타리를 넘었어요'}</h1>
-  ${end?`<div style="text-align:center;font-size:26px;color:#6a6192;margin:8px">${o.safe?'':hi?'새 기록이에요!':`내 최고 기록은 ${sv.hi}마리`}</div>`:win?`<div class="stars3">${[1,2,3].map(i=>`<img src="img/u/star.webp" alt="" style="animation-delay:${i*.22}s" class="${i<=g.rate?'':'no'}">`).join('')}</div>`:`<div class="row" style="margin:8px"><img src="img/c/n_ha.webp" alt="" style="width:130px"><span style="font-size:27px;max-width:560px;line-height:1.35">${sv.help[k]<=3?'다시 하면 응원 하트가 하나 더 생겨요. ':''}모은 별로 능력을 키우거나, 설정에서 빠르기를 ‘느긋하게’로 바꿔도 좋아요.</span></div>`}
-  <div style="text-align:center;font-size:24px;color:#6a6192;margin:4px 0">별 <b style="color:#d98a00;font-weight:400">+${got}</b>${g.best>1?` · 가장 길게 ${g.best}번 이어서`:''}${nw.length?` · 새 낱말 ${nw.length}개`:''}</div>
+  ${end?`<div style="text-align:center;font-size:26px;color:#6a6192;margin:8px">${o.safe?'':hi?'새 기록이에요!':`내 최고 기록은 ${sv.hi}마리`}</div>`:win?`<div class="stars3">${[1,2,3].map(i=>`<img src="img/u/star.webp" alt="" style="animation-delay:${i*.22}s" class="${i<=g.rate?'':'no'}">`).join('')}</div>${g.rate<3?`<div style="text-align:center;font-size:22px;color:#6a6192">별 셋: 하트를 지키고 열 번에 여덟 번 맞히기</div>`:''}`:`<div class="row" style="margin:8px"><img src="img/c/n_ha.webp" alt="" style="width:130px"><span style="font-size:27px;max-width:560px;line-height:1.35">${sv.help[k]<=3?'다시 하면 응원 하트가 하나 더 생겨요. ':''}모은 별로 능력을 키우거나, 설정에서 빠르기를 ‘느긋하게’로 바꿔도 좋아요.</span></div>`}
+  <div style="text-align:center;font-size:24px;color:#6a6192;margin:4px 0">별 <b style="color:#d98a00;font-weight:400">+${got}</b>${g.thr?` · 맞힌 비율 ${ac}%`:''}${g.best>1?` · 가장 길게 ${g.best}번 이어서`:''}${nw.length?` · 새 낱말 ${nw.length}개`:''}${win&&!end&&s==4&&!nx&&!last?`<br>다음 마을은 이 마을에서 별 ${NEED}개를 모으면 열려요 (지금 ${sumW(w)}개)`:''}</div>
   ${words.length||miss.length?`<div style="text-align:center;font-size:22px;color:#6a6192;margin-top:6px">${miss.length?'붉은 낱말은 놓친 낱말이에요. ':''}눌러서 다시 들어 봐요</div><div class="wl" style="${win&&!end?'max-height:176px':'max-height:200px'}">${miss.map(x=>wbtn(x,1)).join('')}${words.map(x=>wbtn(x)).join('')}</div>`:''}
   <div class="row" style="margin-top:16px"><button class="btn w s" style="background:#f0edfb" data-a="map">지도</button><button class="btn y s" data-a="shop"><img src="img/u/shop.webp" alt="">능력</button><button class="btn s ${win&&!end?'w':''}" ${win&&!end?'style="background:#f0edfb"':'autofocus'} data-a="re">다시 하기</button>${last?'<button class="btn s" data-a="fin" autofocus>대장에게 가기</button>':win&&nx&&!end?`<button class="btn s" data-a="nx" autofocus>다음 판</button>`:''}</div></div>`,
   {say:sayW,map,shop,re:()=>play(w,s,o),nx:()=>{nx[1]==0&&!sv.intro[nx[0]]?story(nx[0],()=>play(...nx)):play(...nx);},fin:ending});
