@@ -1,5 +1,5 @@
 // 소리: 효과음은 그 자리에서 만들고, 배경음악은 구워 둔 곡을 쓴다
-let C = null, M, MU, FX, nz; const st = { m: +(localStorage.stM ?? .5), s: +(localStorage.stS ?? .8) };
+let C = null, M, MU, FX, nz; const st = { m: .5, s: .8 }; try { st.m = +(localStorage.stM ?? .5); st.s = +(localStorage.stS ?? .8); } catch (e) { }
 const mtof = n => 440 * 2 ** ((n - 69) / 12);
 export class Audio2 {
   constructor() { this.song = null; this.last = {}; const un = () => { this.init(); C?.resume?.(); }; addEventListener('pointerdown', un); addEventListener('keydown', un); }

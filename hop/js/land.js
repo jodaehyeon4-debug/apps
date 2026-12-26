@@ -1,0 +1,105 @@
+// 강가 풍경: 겹겹의 산등성이, 언덕, 잎이 달린 나무, 풀, 물, 강돌. 철마다 빛깔은 세 가지 안팎으로 줄였다
+import { T, SKY, rnd, cyl, merge, mesh, sph, box } from './gfx.js';
+const PI = Math.PI, C = c => new T.Color(c), V = new T.Vector3(), N = new T.Vector3();
+Object.assign(SKY, {
+  hSpring: { top: '#7fb0bd', mid: '#d3dfd2', low: '#f6e8d2', sun: '#ffe9c4', si: 2.7, amb: '#c4d6d8', gnd: '#7d8156', ai: 1.25 },
+  hSummer: { top: '#4b91a3', mid: '#b9d6c8', low: '#eef0d2', sun: '#fff0c0', si: 2.9, amb: '#b5d3cf', gnd: '#5c7a4a', ai: 1.15 },
+  hAutumn: { top: '#8f7f8e', mid: '#e9b98a', low: '#fbe0ac', sun: '#ffcf8e', si: 2.8, amb: '#dcb9ab', gnd: '#8a6238', ai: 1.15 },
+  hNight: { top: '#0b1530', mid: '#27406b', low: '#58739b', sun: '#b9cdf5', si: 1.7, amb: '#6f8cc4', gnd: '#22303f', ai: 1.35 },
+  hWinter: { top: '#8aa6b8', mid: '#cfdadd', low: '#f3ece0', sun: '#fff0da', si: 2.2, amb: '#cddbe6', gnd: '#93a3b2', ai: 1.45 },
+});
+export const LOOK = {
+  spring: { sky: 'hSpring', a: '#1f5a63', b: '#a9c4b6', w: '#fdf6e6', st: '#e2dccf', ink: '#26302f', land: ['#5f7339', '#a3a955'], bank: '#6b5a41', ridge: '#5f8a87', trees: ['cherry', 'cherry', 'cherry', 'willow', 'willow'], grass: ['#66803a', '#aab456'], drift: ['#f3c6c0', '#fbe6dd'], fall: -.5, song: 'board1' },
+  summer: { sky: 'hSummer', a: '#12474a', b: '#8fbda5', w: '#f7f8df', st: '#d9dacd', ink: '#1d2c2a', land: ['#2f5a35', '#6f9140'], bank: '#4d5238', ridge: '#3f7a78', trees: ['zelkova', 'zelkova', 'willow', 'zelkova'], grass: ['#386a37', '#86a546'], drift: ['#f4efb6', '#dfeccc'], fall: .25, song: 'board2' },
+  autumn: { sky: 'hAutumn', a: '#23404f', b: '#c9a58c', w: '#fff0d2', st: '#d9d6cf', ink: '#33241d', land: ['#8a6a33', '#c7a04c'], bank: '#6a4a30', ridge: '#a2706a', trees: ['maple', 'maple', 'ginkgo', 'maple'], grass: ['#b99a55', '#efe0b8'], drift: ['#d9632f', '#e8b545', '#b5472a'], fall: -.7, song: 'game1' },
+  night: { sky: 'hNight', a: '#0a1429', b: '#3f5f91', w: '#c4d6f5', st: '#b9c3d6', ink: '#0d1730', land: ['#1a2f3a', '#31505a'], bank: '#17252f', ridge: '#1d3358', trees: ['pine', 'pine', 'zelkova'], grass: ['#1f3b44', '#456a6c'], leaf: '#5d7f98', drift: ['#ffe9a0', '#e7f3a4'], fall: .15, song: 'sneak' },
+  winter: { sky: 'hWinter', a: '#2c5166', b: '#c3d3d6', w: '#ffffff', st: '#dfe1e0', ink: '#26343f', land: ['#c9d5dc', '#f7f6f0'], bank: '#7c8a93', ridge: '#7f9aab', trees: ['bare', 'snowpine', 'bare', 'snowpine'], grass: ['#a8926c', '#e2d4b4'], drift: ['#ffffff'], fall: -1, song: 'game2' },
+};
+const canvas = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
+const tex = (c, srgb) => { const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; };
+const once = {}, keep = (k, f) => once[k] ||= f();
+// 잎 뭉치 그림(흰색, 빛깔은 꼭짓점에서): 둥근 잎 · 솔잎 · 늘어진 버들
+const leafTex = () => keep('leaf', () => { const r = rnd(4), t = tex(canvas(768, 256, x => {
+  x.fillStyle = '#fff'; const leaf = (cx, cy, a, l, w, v) => { x.save(); x.translate(cx, cy); x.rotate(a); x.fillStyle = `rgb(${v},${v},${v})`; x.beginPath(); x.moveTo(-l, 0); x.quadraticCurveTo(0, -w, l, 0); x.quadraticCurveTo(0, w, -l, 0); x.fill(); x.restore(); };
+  for (let i = 0; i < 120; i++) { const a = r() * 6.28, q = Math.sqrt(r()) * 96; leaf(128 + Math.cos(a) * q, 128 + Math.sin(a) * q, r() * 6.28, 13 + r() * 9, 9 + r() * 5, 175 + r() * 80 | 0); }
+  for (let i = 0; i < 150; i++) { const a = r() * 6.28, q = r() * 60; x.strokeStyle = `hsl(0,0%,${70 + r() * 30}%)`; x.lineWidth = 4; x.beginPath(); x.moveTo(384 + Math.cos(a) * q, 128 + Math.sin(a) * q * .5); x.lineTo(384 + Math.cos(a) * (q + 52), 128 + Math.sin(a) * (q * .5 + 40)); x.stroke(); }
+  for (let j = 0; j < 9; j++) { const sx = 530 + j * 27 + r() * 8, len = 170 + r() * 76; x.strokeStyle = '#aaa'; x.lineWidth = 2.500; x.beginPath(); x.moveTo(sx, 2); x.quadraticCurveTo(sx + 8, len * .5, sx - 4, len); x.stroke(); for (let y = 6; y < len; y += 9) leaf(sx + 5 * Math.sin(y * .02) + (y % 2 ? 7 : -7), y, 1.57 + (y % 2 ? -.5 : .5), 11, 5, 180 + r() * 75 | 0); }
+})); return t; });
+// 풀잎 그림
+const grassTex = () => keep('grass', () => { const r = rnd(9); return tex(canvas(256, 128, x => { for (let i = 0; i < 46; i++) { const b = 20 + r() * 216, h = 50 + r() * 74, l = r() * 50 - 25, v = 165 + r() * 90 | 0; x.fillStyle = `rgb(${v},${v},${v})`; x.beginPath(); x.moveTo(b - 4, 128); x.quadraticCurveTo(b - 2, 128 - h * .6, b + l, 128 - h); x.quadraticCurveTo(b + 4, 128 - h * .5, b + 5, 128); x.fill(); } })); });
+// 붓으로 문지른 듯한 땅의 결
+const strokeTex = () => keep('stroke', () => { const r = rnd(12), t = tex(canvas(512, 512, x => { x.fillStyle = '#d8d8d8'; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 1500; i++) { const v = 190 + r() * 65 | 0, X = r() * 512, Y = r() * 512, l = 14 + r() * 40; x.strokeStyle = `rgba(${v},${v},${v},.5)`; x.lineWidth = 2 + r() * 6; x.lineCap = 'round'; for (const ox of [0, -512, 512]) { x.beginPath(); x.moveTo(X + ox, Y); x.quadraticCurveTo(X + ox + l * .5, Y - 5, X + ox + l, Y + r() * 5); x.stroke(); } } })); t.wrapS = t.wrapT = T.RepeatWrapping; return t; });
+// 화강암의 얼룩
+const rockTex = () => keep('rock', () => { const r = rnd(21), t = tex(canvas(256, 256, x => { x.fillStyle = '#e6e6e6'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 26; i++) { const g = x.createRadialGradient(0, 0, 0, 0, 0, 1), v = r() < .5 ? 205 : 250; g.addColorStop(0, `rgba(${v},${v},${v},.5)`); g.addColorStop(1, `rgba(${v},${v},${v},0)`); x.save(); x.translate(r() * 256, r() * 256); x.scale(20 + r() * 40, 12 + r() * 20); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore(); } for (let i = 0; i < 1900; i++) { const v = r() < .6 ? 120 + r() * 60 : 255; x.fillStyle = `rgba(${v | 0},${v | 0},${v | 0},${.25 + r() * .35})`; x.fillRect(r() * 256, r() * 256, 1 + r() * 2, 1 + r() * 2); } })); t.wrapS = t.wrapT = T.RepeatWrapping; return t; });
+
+// 잎은 앞뒤 어느 쪽에서 보아도 나무 한가운데에서 바깥으로 빛을 받는다
+const cardMat = map => { const m = new T.MeshLambertMaterial({ map, vertexColors: true, alphaTest: .45, side: T.DoubleSide }); m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', T.ShaderChunk.normal_fragment_begin.replace(/gl_FrontFacing \? 1\.0 : - ?1\.0/, '1.0')); }; m.customProgramCacheKey = () => 'card'; return m; };
+class Cards {
+  constructor() { this.p = []; this.n = []; this.c = []; this.u = []; this.i = []; }
+  // 가운데, 가로 벡터, 세로 벡터, 빛 방향, 빛깔 둘(아래, 위), 그림 칸
+  add(o, a, b, n, c0, c1, u0, u1) { const k = this.p.length / 3; for (const [s, t] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { this.p.push(o.x + a.x * s + b.x * t, o.y + a.y * s + b.y * t, o.z + a.z * s + b.z * t); this.n.push(n.x, n.y, n.z); const c = t < 0 ? c0 : c1; this.c.push(c.r, c.g, c.b); this.u.push(s < 0 ? u0 : u1, t < 0 ? .004 : .996); } this.i.push(k, k + 1, k + 2, k, k + 2, k + 3); }
+  mesh(map) { const g = new T.BufferGeometry(); for (const [k, a, n] of [['position', this.p, 3], ['normal', this.n, 3], ['color', this.c, 3], ['uv', this.u, 2]]) g.setAttribute(k, new T.Float32BufferAttribute(a, n)); g.setIndex(this.i); g.computeBoundingSphere(); const m = new T.Mesh(g, cardMat(map)); m.userData.own = 1; return m; }
+}
+const HUE = { cherry: [['#d9989a', '#ffe9e0'], ['#e3aca8', '#fff3ea']], willow: [['#6c8135', '#c3c769'], ['#7a8c3b', '#cdd07a']], zelkova: [['#1f4a2c', '#7fa045'], ['#28543a', '#6f9646']], maple: [['#8f2f1f', '#e2813a'], ['#a8431f', '#ea9a45'], ['#7f2a22', '#cf5b32']], ginkgo: [['#b27c1c', '#f0cf62'], ['#a8741d', '#e9c251']], pine: [['#122a30', '#3f6a66'], ['#16323a', '#4a7a70']], snowpine: [['#2f4c48', '#eef2ef'], ['#36544f', '#f6f6f0']] };
+// 나무 한 그루: 휘어진 줄기와 가지는 wood에, 잎은 leaf에 쌓는다
+function tree(kind, x, y, z, s, r, wood, leaf, dim) {
+  const bark = C({ cherry: '#5a4038', willow: '#5d5138', bare: '#6a5f5a', snowpine: '#57453c', pine: '#1d2a30' }[kind] || '#54412f'), lean = r() * .5 - .25, big = kind == 'zelkova' ? 1.25 : 1, H = { willow: 2.3, zelkova: 1.6, pine: 2.6, snowpine: 2.6, bare: 1.6 }[kind] || 1.5;
+  const limb = (a, b, w0, w1) => { const g = new T.CylinderGeometry(w1, w0, 1, 7); const d = b.clone().sub(a), q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.clone().normalize()); g.applyMatrix4(new T.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), q, new T.Vector3(1, d.length(), 1))); wood.push([g, bark, { p: [x, y, z], s }]); };
+  const P = (a, b, c) => new T.Vector3(a, b, c), k1 = P(lean * .5, H * .5, r() * .2 - .1), k2 = P(lean * 1.3, H, r() * .3 - .15); limb(P(0, -.15, 0), k1, .14 * big, .1 * big); limb(k1, k2, .1 * big, .065 * big);
+  const put = (c, w, h, n, hue, t, cell, roll = r() * 6.28) => { const f = n.clone().add(P(r() - .5, r() - .5, r() + .15)).normalize(), a = P(0, 1, 0).cross(f).normalize(), b = f.clone().cross(a); if (roll) { const q = Math.cos(roll), e = Math.sin(roll), a2 = a.clone().multiplyScalar(q).addScaledVector(b, e); b.multiplyScalar(q).addScaledVector(a, -e); a.copy(a2); } const c0 = C(hue[0]).lerp(C(hue[1]), Math.max(0, t - .2)), c1 = C(hue[0]).lerp(C(hue[1]), Math.min(1, t + .2)); if (dim) { c0.lerp(dim, .3); c1.lerp(dim, .3); } leaf.add(P(x, y, z).addScaledVector(c, s), a.multiplyScalar(w * s), b.multiplyScalar(h * s), n, c0, c1, cell / 3 + .004, (cell + 1) / 3 - .004); };
+  if (kind == 'bare') { const go = (a, d, l, w, k) => { const b = a.clone().addScaledVector(d, l); limb(a, b, w, w * .6); if (k) for (let i = 0; i < 3; i++) go(b, d.clone().add(P(r() * 1.7 - .85, r() * .7, r() * 1.2 - .6)).normalize(), l * .72, w * .58, k - 1); }; go(k2, P(lean, 1, 0).normalize(), .75, .085, 2); for (let i = 0; i < 3; i++) go(k1, P(r() * 2 - 1, .8, r() - .5).normalize(), .7, .06, 1); return; }
+  const hue = HUE[kind][r() * HUE[kind].length | 0];
+  if (kind == 'willow') { for (let i = 0; i < 6; i++) { const a = i * 1.05 + r(); limb(k2, P(k2.x + Math.cos(a) * .8, H + .5 + r() * .3, Math.sin(a) * .7), .07, .03); } for (let i = 0; i < 30; i++) { const a = r() * 6.28, q = .35 + r() * .95, h = 1 + r() * .45, c = P(k2.x + Math.cos(a) * q, H + .85 - q * q * .35 - h * .75, k2.z + Math.sin(a) * q), n = P(Math.cos(a), .55, Math.sin(a)).normalize(), f = P(-Math.sin(a), 0, Math.cos(a)); const c0 = C(hue[0]).lerp(C(hue[1]), r() * .35), c1 = C(hue[0]).lerp(C(hue[1]), .55 + r() * .45); leaf.add(P(x, y, z).addScaledVector(c, s), f.multiplyScalar(.55 * s), P(0, h * .8 * s, 0), n, c0, c1, 2 / 3 + .004, .996); } for (let i = 0; i < 12; i++) { const a = r() * 6.28, q = r() * .8, n = P(Math.cos(a) * .5, 1, Math.sin(a) * .5).normalize(); put(P(k2.x + Math.cos(a) * q, H + .8 - q * .25, k2.z + Math.sin(a) * q), .42, .42, n, hue, .8 + r() * .2, 0); } return; }
+  if (kind == 'pine' || kind == 'snowpine') { limb(k2, P(lean * 1.8, H + .9, 0), .09, .03); for (let j = 0; j < 5; j++) { const h = .95 + j * .56, R = (1.15 - j * .2) * (.9 + r() * .2), m = 13 - j * 2; for (let i = 0; i < m; i++) { const a = i / m * 6.28 + r() * .6, q = R * (.45 + r() * .45), n = P(Math.cos(a) * .7, .75, Math.sin(a) * .7).normalize(); const c = P(lean * (.4 + j * .3) + Math.cos(a) * q, h - q * .22 + .1, Math.sin(a) * q), out = P(Math.cos(a), -.18, Math.sin(a)), side = P(-Math.sin(a), 0, Math.cos(a)); const c0 = C(hue[0]).lerp(C(hue[1]), .12), c1 = C(hue[0]).lerp(C(hue[1]), .55 + j * .1); leaf.add(P(x, y, z).addScaledVector(c, s), side.multiplyScalar(.62 * s), P(-out.x * .32, .34, -out.z * .32).multiplyScalar(s), n, c0, c1, 1 / 3 + .004, 2 / 3 - .004); } } return; }
+  // 넓은잎나무: 가지마다 달린 잎 뭉치 다섯 안팎
+  const lobes = [], m = kind == 'zelkova' ? 7 : 5; for (let i = 0; i < m; i++) { const a = i / m * 6.28 + r() * .7, q = (.55 + r() * .35) * big, c = P(k2.x + Math.cos(a) * q, H + .25 + r() * .75, k2.z + Math.sin(a) * q * .8); limb(k2, c, .06 * big, .02); lobes.push([c, (.42 + r() * .16) * big]); } lobes.push([P(k2.x + lean, H + 1.05 * big, 0), .55 * big]);
+  const y0 = H - .1, y1 = H + 1.7 * big; for (const [c, R] of lobes) for (let i = 0; i < 9; i++) { const n = P(r() * 2 - 1, r() * 1.7 - .6, r() * 2 - 1).normalize(), q = c.clone().addScaledVector(n, R * (.55 + r() * .5)), g = q.clone().sub(P(k2.x, H + .3, k2.z)).normalize().add(P(0, .35, 0)).normalize(); const sz = .3 + r() * .14; put(q, sz, sz, g, hue, Math.max(0, Math.min(1, (q.y - y0) / (y1 - y0) * .85 + r() * .25)), 0); }
+}
+// 언덕과 숲과 산등성이. hill(x, z)은 땅의 높이
+export function shore(s, k, th, X0, X1, seed, fog) {
+  const r = rnd(seed), W = X1 - X0, seg = Math.min(300, W / 1.3 | 0), g = new T.PlaneGeometry(W, 46, seg, 22), p = g.attributes.position, u = g.attributes.uv, col = new Float32Array(p.count * 3), lo = C(k.land[0]), hi = C(k.land[1]), bank = C(k.bank), cc = new T.Color();
+  const edge = x => -9.2 - Math.sin(x * .13) * 1.4 - Math.sin(x * .31) * .7 - Math.sin(x * .83 + 1) * .25, hill = (x, z) => { const d = edge(x) - z; return d < 0 ? -.9 : Math.min(1, d / .7) * .42 + Math.max(0, Math.min(1, (d - .5) / 7)) ** 1.4 * (1.3 + Math.sin(x * .09) + Math.sin(x * .05 + z * .12) * 1.2) + d * .05 - .12; };
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i) + (X0 + X1) / 2, q = (23 - p.getY(i)) / 46, z = -7.6 - q * q * 38 - q * 6, h = hill(x, z), d = edge(x) - z; p.setXYZ(i, x, h, z); u.setXY(i, x * .11, z * .16); const n = .5 + .28 * Math.sin(x * .37 + z * .5) + .22 * Math.sin(x * .91 - z * .77); cc.copy(lo).lerp(hi, Math.max(0, Math.min(1, n * .75 + h * .09))); cc.lerp(bank, 1 - Math.max(0, Math.min(1, (d - .55) / 1.1))); col.set([cc.r, cc.g, cc.b], i * 3); }
+  g.setAttribute('color', new T.BufferAttribute(col, 3)); g.computeVertexNormals(); const land = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, map: strokeTex(), side: T.DoubleSide })); land.receiveShadow = true; land.userData.own = 1; s.add(land);
+  // 산등성이 네 겹: 멀수록 안개 빛에 가깝다
+  for (let j = 0; j < 4; j++) { const n = 200, q = [], c = [], ix = [], z = -48 - j * 15, base = C(k.ridge).lerp(fog, .16 + j * .22), foot = base.clone().lerp(fog, .55), a = 5 + j * 5.2, w = W + 160 + j * 60, x0 = (X0 + X1) / 2 - w / 2, f = .055 - j * .008, o = r() * 40; for (let i = 0; i <= n; i++) { const x = x0 + w * i / n, h = a + Math.sin(x * f + o) * a * .34 + Math.sin(x * f * 2.3 + o * 2) * a * .2 + Math.sin(x * f * 6.1 + o) * a * .05 + Math.sin(x * f * 13 + o) * a * .02; q.push(x, h, z, x, -3, z); c.push(base.r, base.g, base.b, foot.r, foot.g, foot.b); if (i < n) { const v = i * 2; ix.push(v, v + 1, v + 2, v + 1, v + 3, v + 2); } } const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(q, 3)); b.setAttribute('color', new T.Float32BufferAttribute(c, 3)); b.setIndex(ix); const m = new T.Mesh(b, new T.MeshBasicMaterial({ vertexColors: true, fog: false, side: T.DoubleSide, depthWrite: true })); m.userData.own = 1; m.renderOrder = -5 - j; s.add(m); }
+  // 숲은 무리 지어 서고, 사이에 빈터가 있다
+  const CELL = 26, cells = new Map(), at = x => { const c = Math.floor(x / CELL); if (!cells.has(c)) cells.set(c, { w: [], l: new Cards(), g: new Cards() }); return cells.get(c); }, dim = k.leaf && C(k.leaf).multiplyScalar(.5);
+  for (let i = 0; i < W / 1.45; i++) { const x = X0 + r() * W, grove = Math.sin(x * .21 + seed) + Math.sin(x * .08 + 2); if (grove < -.35 && r() < .85) continue; const z = edge(x) - 1.3 - r() * r() * 17, y = hill(x, z), c = at(x), kd = k.trees[(Math.floor(x / 9) * 7 + (r() < .25 ? 1 : 0) + 700) % k.trees.length]; tree(kd, x, y - .05, z, (kd == 'zelkova' ? 1.1 : 1) * (.95 + r() * .75), r, c.w, c.l, dim); }
+  const g0 = C(k.grass[0]), g1 = C(k.grass[1]); for (let i = 0; i < W * 2.4; i++) { const x = X0 + r() * W, d = r() < .6 ? .45 + r() * .7 : 1 + r() * 9, z = edge(x) - d, y = hill(x, z), h = (th == 'autumn' && d < 1.2 ? .75 : .3) * (.7 + r() * .7), a = r() * .8 - .4; at(x).g.add(V.set(x, y + h * .82, z), new T.Vector3(Math.cos(a) * h * 1.25, 0, Math.sin(a) * h * 1.25), new T.Vector3(0, h, 0), N.set(0, .9, .43), g0, g0.clone().lerp(g1, .4 + r() * .6), .01, .99); }
+  // 물가의 바위
+  for (let i = 0; i < W / 3.4; i++) { const x = X0 + r() * W, z = edge(x) + .5 - r() * .9, q = .25 + r() * r() * .8; const b = stoneGeo(3 + (r() * 5 | 0)); b.deleteAttribute('uv'); b.deleteAttribute('color'); at(x).w.push([b, C(k.st).multiplyScalar(.5 + r() * .22), { p: [x, .02, z], s: [q * 1.5, q * 1.5, q], r: [0, r() * 6, r() * .2], c2: C(k.st).multiplyScalar(.95) }]); }
+  for (const c of cells.values()) { if (c.w.length) s.add(mesh(c.w)); if (c.l.i.length) { const m = c.l.mesh(leafTex()); m.castShadow = true; m.receiveShadow = false; s.add(m); } if (c.g.i.length) { const m = c.g.mesh(grassTex()); m.receiveShadow = true; s.add(m); } }
+  // 얇은 구름 몇 가닥
+  if (th != 'night') { const t = keep('cloud', () => { const r = rnd(5); return tex(canvas(1024, 256, x => { for (let i = 0; i < 90; i++) { const cx = r() * 1024, cy = 60 + r() * 150, w = 80 + r() * 190, h = 4 + r() * 12, a = x.createRadialGradient(0, 0, 0, 0, 0, 1); a.addColorStop(0, 'rgba(255,255,255,.28)'); a.addColorStop(1, 'rgba(255,255,255,0)'); x.save(); x.translate(cx, cy); x.scale(Math.min(w, cx, 1024 - cx), h); x.fillStyle = a; x.fillRect(-1, -1, 2, 2); x.restore(); } }), 1); }); for (let i = 0; i < W / 90 + 1; i++) { const m = new T.Mesh(new T.PlaneGeometry(110, 24), new T.MeshBasicMaterial({ map: t, color: C(SKY[k.sky].low), transparent: true, opacity: .85, depthWrite: false, fog: false })); m.userData.own = 1; m.position.set(X0 + 20 + i * 95 + r() * 20, 33 + r() * 9, -112); m.renderOrder = -10; s.add(m); } }
+  return { hill, edge };
+}
+// 강돌: 위는 평평하고 옆은 물살에 닳아 둥글다. 물에 닿는 아래쪽은 젖어서 어둡다
+export function stoneGeo(seed = 1) {
+  const r = rnd(seed), rings = [[0, .24], [.2, .245], [.4, .24], [.52, .222], [.6, .17], [.655, .08], [.68, -.04], [.66, -.18], [.6, -.27]], n = 30, p = [], c = [], u = [], ix = [], o = [r() * 6, r() * 6, r() * 6];
+  rings.forEach(([R, y], j) => { for (let i = 0; i <= n; i++) { const a = i / n * PI * 2, w = 1 + .07 * Math.sin(a * 2 + o[0]) + .05 * Math.sin(a * 3 + o[1]) + .025 * Math.sin(a * 7 + o[2]), X = Math.cos(a) * R * w, Z = Math.sin(a) * R * w, Y = y + (j < 4 ? .012 * Math.sin(X * 7 + o[0]) * Math.sin(Z * 6 + o[1]) : .02 * Math.sin(a * 5 + o[2])); p.push(X, Y, Z); u.push(X * .8 + .5, Z * .8 + .5 + (j > 3 ? Y * .9 : 0)); const wet = Math.max(0, Math.min(1, (Y + .1) / .2)), v = .36 + .64 * wet * wet * (3 - 2 * wet), m = j > 3 && j < 7 ? .5 + .5 * Math.sin(a * 4 + o[1]) : 0; c.push(v * (1 - m * .1), v, v * (1 - m * .16)); } });
+  for (let j = 0; j < rings.length - 1; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i, b = a + n + 1; ix.push(a, a + 1, b, b, a + 1, b + 1); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); g.setIndex(ix); g.computeVertexNormals(); return g;
+}
+export const stoneMat = () => new T.MeshLambertMaterial({ color: '#ffffff', vertexColors: true, map: rockTex() });
+// 물: 깊은 빛깔 위에 하늘과 강둑이 비치고, 옆으로 길게 누운 물결이 지나간다
+export function water(k, fog, edge) {
+  const m = new T.ShaderMaterial({ uniforms: { t: { value: 0 }, a: { value: C(k.a) }, b: { value: C(k.b) }, w: { value: C(k.w) }, g: { value: C(k.land[0]).lerp(C(k.a), .45) }, fc: { value: fog.clone() } },
+    vertexShader: 'varying vec3 p;varying vec3 v;void main(){p=(modelMatrix*vec4(position,1.)).xyz;v=cameraPosition-p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',
+    fragmentShader: `varying vec3 p;varying vec3 v;uniform float t;uniform vec3 a,b,w,g,fc;
+    float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+    float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+    void main(){float dz=length(v);vec3 e=normalize(v);float far=smoothstep(12.,60.,dz),fr=pow(1.-clamp(e.y,0.,1.),2.2);
+    float s1=n(vec2(p.x*.42+t*.16,p.z*2.1-t*.1)),s2=n(vec2(p.x*.95-t*.22,p.z*4.6+t*.13)),big=n(vec2(p.x*.07+t*.02,p.z*.22));float r=(s1*.62+s2*.38-.5);
+    vec3 c=mix(a,b,clamp(fr*1.05+r*.5*(1.-far*.6)+(big-.5)*.3,0.,1.));
+    float ed=-9.2-sin(p.x*.13)*1.4-sin(p.x*.31)*.7;float rf=smoothstep(7.5,.3,p.z-ed+r*3.2);c=mix(c,g,rf*.72*step(-40.,p.z));
+    float s3=n(vec2(p.x*1.5+t*.3,p.z*7.-t*.2)),l=smoothstep(.7,.76,s3*.62+s2*.38)*smoothstep(.42,.6,big);c=mix(c,w,l*.38*(1.-far));
+    c=mix(c,fc,smoothstep(38.,95.,dz));gl_FragColor=vec4(c,1.);
+    #include <colorspace_fragment>
+    }` });
+  const o = new T.Mesh(new T.PlaneGeometry(420, 300), m); o.userData.own = 1; o.rotation.x = -PI / 2; o.tick = t => { m.uniforms.t.value = t; }; return o;
+}
+// 돌 둘레: 물에 비친 그늘과 끊어진 물테
+export const FOAM = `uniform float t;uniform vec3 w,k;varying vec2 q;varying float s;void main(){float a0=atan(q.y,q.x),d=length(q*vec2(1.,1.06))+.018*sin(a0*4.+s)+.012*sin(a0*9.-t);float sh=smoothstep(.82,.5,d)*.5;float f=fract(t*.22+s),R=.555+f*.3,br=smoothstep(-.2,.5,sin(a0*3.+s*7.+f*2.));float l=smoothstep(.028,.0,abs(d-R))*(1.-f)*.55*br+smoothstep(.02,.0,abs(d-.545))*.5*smoothstep(-.5,.4,sin(a0*2.+s*3.+t*.6));float al=max(sh,l);if(al<.02)discard;gl_FragColor=vec4(mix(k,w,step(sh,l)*l/max(al,.001)),al);
+#include <colorspace_fragment>
+}`;

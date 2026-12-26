@@ -8,7 +8,7 @@ export function why(s, i) {
   const a = Math.max(i, s.at), b = Math.min(i, s.at); return `${a}÷${b}=${a / b | 0}…${a % b}. ${i}번은 ${s.at}의 약수도 배수도 아니에요.`;
 }
 // lv 0 아무 데나, 1 상대가 갈 곳이 적은 돌, 2 끝까지 내다보기
-export function think(s, lv, rnd = Math.random, ms = 500) {
+export function think(s, lv, rnd = Math.random, ms = 120) {
   const m = moves(s); if (!m.length) return 0; const any = () => m[rnd() * m.length | 0];
   const after = i => { const at = s.at; s.up[i] = 0; s.at = i; const c = moves(s).length; s.up[i] = 1; s.at = at; return c; };
   if (lv == 0) return any(); const by = m.map(i => [after(i), rnd(), i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);

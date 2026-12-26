@@ -156,8 +156,8 @@ export class Puffs {
 }
 // 글씨 그림
 export function textSprite(t, { c = '#fff', bg = null, size = 44, h = .42, stroke = '#2b1d2e', depth = false } = {}) {
-  const k = document.createElement('canvas'), x = k.getContext('2d'), f = `${size}px Jua, sans-serif`; x.font = f; const w = Math.ceil(x.measureText(t).width) + 28; k.width = w; k.height = size + 20;
-  x.font = f; x.textBaseline = 'middle'; x.textAlign = 'center'; x.lineJoin = 'round'; if (bg) { x.fillStyle = bg; x.beginPath(); x.roundRect(2, 2, w - 4, k.height - 4, 22); x.fill(); } else { x.lineWidth = 9; x.strokeStyle = stroke; x.strokeText(t, w / 2, k.height / 2 + 2); } x.fillStyle = c; x.fillText(t, w / 2, k.height / 2 + 2);
+  const k = document.createElement('canvas'), x = k.getContext('2d'), f = `700 ${size}px Plex, sans-serif`; x.font = f; const w = Math.ceil(x.measureText(t).width) + 28; k.width = w; k.height = size + 20;
+  x.font = f; x.textBaseline = 'middle'; x.textAlign = 'center'; x.lineJoin = 'round'; if (bg) { x.fillStyle = bg; x.beginPath(); x.roundRect(2, 2, w - 4, k.height - 4, 8); x.fill(); } else { x.lineWidth = 9; x.strokeStyle = stroke; x.strokeText(t, w / 2, k.height / 2 + 2); } x.fillStyle = c; x.fillText(t, w / 2, k.height / 2 + 2);
   const tx = new T.CanvasTexture(k); tx.colorSpace = T.SRGBColorSpace; const s = new T.Sprite(new T.SpriteMaterial({ map: tx, depthTest: depth, depthWrite: false, fog: false })); s.scale.set(h * w / k.height, h, 1); s.renderOrder = 20; return s;
 }
 export function dispose(root) { root.traverse(o => { if (o.isSprite) { o.material.map?.dispose(); o.material.dispose(); } else if (o.isMesh && o.userData.own) o.geometry.dispose(); if (o.skeleton) o.skeleton.dispose(); if (o.isLight && o.shadow?.map) o.shadow.dispose?.(); }); }
