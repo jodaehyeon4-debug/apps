@@ -1,3 +1,0 @@
-NanumSquareRound (나눔스퀘어라운드) — Copyright (c) NAVER Corporation.
-Licensed under the SIL Open Font License, Version 1.1 (the same license text as OFL-Gaegu.txt).
-Source: https://hangeul.naver.com/font (files from github.com/innks/NanumSquareRound mirror)

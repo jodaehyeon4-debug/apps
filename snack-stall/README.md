@@ -9,7 +9,7 @@
 ## 구조 (빌드 없음)
 - `js/core.js` 규칙과 숫자(재료, 간식, 손님, 날마다의 일, 가게 물건). 화면을 모르는 계산만 있습니다.
 - `js/main.js` 화면과 조작, `js/people.js` 이웃과 재료의 길, `js/audio.js` 소리.
-- `node test/bot.mjs [smart|mid|naive]` 가상 경기로 날마다의 승률과 번 돈을 잽니다.
+- `node test/bot.mjs match kid std` 가상 경기로 날마다의 승률과 번 돈을 잽니다(match 대신 pricey, gogu).
 
 ## 쓴 것
-그림은 Blender로 직접 빚어 그렸고, 이웃 모형은 「작은 섬, 느린 하루」에서 가져왔습니다. 음악은 「와글와글 파티섬」의 곡입니다(악기 소리 FluidR3 GM SoundFont, © Frank Wen, MIT). 글꼴은 주아체(OFL)와 나눔스퀘어라운드이며 라이선스는 `assets/font/`에 있습니다.
+그림은 Blender로 직접 빚어 그렸고, 이웃 모형은 「작은 섬, 느린 하루」에서 가져왔습니다. 음악은 「와글와글 파티섬」의 곡입니다(악기 소리 FluidR3 GM SoundFont, © Frank Wen, MIT). 글꼴은 연성체와 IBM Plex Sans KR(둘 다 OFL)이며 라이선스는 `assets/font/`에 있습니다.
