@@ -204,7 +204,7 @@
    "shotAt": 1798176711178
   },
   "animal-body": {
-   "sha": "278da0e66e2aa69e0bccd06d4e1f6f164d51dd5c",
+   "sha": "3628abfff0e45d9664c9279cee370c799cd78af8",
    "title": "이 몸으로 갈 수 있을까?",
    "intro": "빨판 발로 벽을 타고, 삽 발로 땅을 파고, 지느러미로 바다를 건너는 3학년 과학 「동물의 생활」 액션 게임. 사는 곳에 알맞은 동물의 몸으로 갈아입으며 네모가 된 동물들을 구해요.",
    "autoThumb": true,
@@ -320,7 +320,7 @@
    }
   },
   "bug-bus": {
-   "sha": "aad0cfb8a15e1bdf8bfe7b3224026771c6465887",
+   "sha": "9bde3533ae5faed4e77e0af59bdcfc4c6d6a54e4",
    "title": "버그가 버스로! 한 글자 수비대",
    "intro": "초등 3학년 영어. 글자 하나를 바꿔 말썽꾼을 내 편으로 만드는 방어 게임. bug에 s를 던지면 bus가 되어 길을 밀어 버립니다. 알파벳 소리와 쉬운 낱말을 귀로 듣고 읽습니다.",
    "autoThumb": true,
@@ -338,7 +338,7 @@
    }
   },
   "last-train": {
-   "sha": "e234412da45422bd49d28d914f0af950a4df23e4",
+   "sha": "607fc049a2d3c516414c850c1e9673a3cdcf03b1",
    "title": "막차",
    "intro": "한밤의 기차역에서 막차를 떠나보내는 넓은 방탈출. 혼자서도, 여덟 명까지 함께도.",
    "autoThumb": true,
