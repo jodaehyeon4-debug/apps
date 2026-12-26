@@ -11,7 +11,7 @@ function play(w,s,[think,acc],seed,ups){
     if(g.gauge>=g.GMAX&&g.E.length>1)g.parade();const L=g.E.filter(e=>e.x<1260);for(const e of L){tot++;if(!g.tray.some(c=>c&&g.good(e,c)))un++;}
     if(g.real>next){next=g.real+think*(.7+R()*.6);const e=L.sort((a,b)=>a.x-b.x)[0];if(!e){next=g.real+.5;continue;}
       const good=[],any=[];g.tray.forEach((c,i)=>{if(!c)return;(g.good(e,c)?good:any).push(i);});
-      const i=acc<0?(a=>a.length?a[Math.floor(R()*a.length)]:null)([...good,...any]):R()<acc&&good.length?good[Math.floor(R()*good.length)]:any.length?any[Math.floor(R()*any.length)]:null;if(i==null)continue;
+      const i=acc<0?(a=>a.length?a[Math.floor(R()*a.length)]:null)([...good,...any]):R()<(e.boss&&e.wrong?Math.max(acc,.88):acc)&&good.length?good[Math.floor(R()*good.length)]:any.length?any[Math.floor(R()*any.length)]:null;if(i==null)continue;
       const c=g.tray[i];let pos=e.boss?e.pos:0;if(!e.boss&&e.kind!='g'&&!e.armor){const q=sols(e.word,e.open).find(x=>x.c==c);pos=q?q.i:e.open.findIndex(Boolean);}
       g.drop(i,e.id,pos);}
   }

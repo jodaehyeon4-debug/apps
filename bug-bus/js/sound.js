@@ -11,7 +11,8 @@ export function init(){
   for(const k of 'abcdefghijklmnopqrstuvwxyz')load('l/'+k);
 }
 export function setVol(){if(!ac)return;gM.gain.value=vol.m*.55;gV.gain.value=vol.v*1.35;gS.gain.value=vol.s*.6;}
-export async function preload(){const r=await fetch('snd/voice.bin');if(!r.ok)throw Error('voice');blob=await r.arrayBuffer();}
+export const ok=()=>!!blob&&!!(window.AudioContext||window.webkitAudioContext);
+export async function preload(on){const r=await fetch('snd/voice.bin');if(!r.ok)throw Error('voice');const n=+r.headers.get('content-length')||1.1e6,rd=r.body.getReader(),a=[];let k=0;for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);k+=value.length;on&&on(Math.min(1,k/n));}const u=new Uint8Array(k);let q=0;for(const p of a){u.set(p,q);q+=p.length;}blob=u.buffer;}
 function load(k){if(buf[k])return buf[k];const v=VOICE[k];if(!v||!blob||!ac)return Promise.resolve(null);
   return buf[k]=new Promise(ok=>ac.decodeAudioData(blob.slice(v[0],v[0]+v[1]),ok,()=>ok(null)));}
 export const warm=l=>l.forEach(load);
