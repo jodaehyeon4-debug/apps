@@ -199,6 +199,19 @@ const Art = (() => {
       line(g, dk(c, .5), r * .09, h => { h.moveTo(x + d + s * r * .56, y - r * .54); h.lineTo(x + d + s * r * .16, y - r * .38); }); }
     const m = p.stun ? .1 : .18 + .12 * Math.abs(Math.sin(t * 7)); g.fillStyle = '#c8433b'; g.beginPath(); g.ellipse(x + d, y + r * .36, r * .36, r * m, 0, 0, TAU); g.fill(); g.fillStyle = '#fbf6e6'; g.fillRect(x + d - r * .2, y + r * (.36 - m), r * .16, r * .1); g.fillRect(x + d + r * .06, y + r * (.36 - m), r * .16, r * .1);
   }
+  function spitter(g, x, y, p = {}) { // 입방정: 땅에서 솟은 입
+    const t = p.t || 0, w = Math.sin(t * 2.4) * 5, o = p.stun ? .1 : p.open || 0, d = p.dir || 1, c = '#c94f5a';
+    line(g, '#3f6a4a', 13, h => { h.moveTo(x, y + 4); h.quadraticCurveTo(x - w * 2, y - 30, x + w, y - 48); });
+    for (const q of [-1, 1]) sheet(g, h => { h.moveTo(x, y - 4); h.quadraticCurveTo(x + q * 24, y - 34, x + q * 46, y - 12); h.quadraticCurveTo(x + q * 24, y - 2, x, y - 4); }, q < 0 ? '#4d8558' : '#6aa06a');
+    g.save(); g.translate(x + w, y - 66); g.scale(d, 1); g.rotate(-.12 - o * .18);
+    sheet(g, blob([[-30, -14], [-12, -30], [12, -28], [34, -12 - o * 12], [30, 8], [12, 24 + o * 8], [-14, 24], [-31, 10]]), dk(c, .12));
+    sheet(g, blob([[-18, 0], [0, -8 - o * 10], [34, -6 - o * 14], [36, 6 + o * 12], [2, 8 + o * 12]]), '#5a1f2c', { a: 0 });
+    if (o > .3) { g.fillStyle = '#fbf6e6'; for (const q of [2, 12, 22]) g.fillRect(q, -7 - o * 11, 7, 7); sheet(g, ell(14, 6 + o * 6, 14, 6), '#ef8d8d', { a: 0, edge: 0 }); }
+    sheet(g, blob([[-20, -4], [-2, -20 - o * 8], [16, -14 - o * 13], [38, -16 - o * 14], [40, -5 - o * 13], [4, -5 - o * 10]]), lt(c, .12), { a: .1 });
+    sheet(g, blob([[-18, 4], [4, 6 + o * 10], [40, 5 + o * 12], [34, 17 + o * 13], [2, 19 + o * 13]]), lt(c, .12), { a: .1 });
+    for (const q of [[-14, -27], [4, -31]]) { if (p.stun) line(g, C.ink, 2.4, h => { h.moveTo(q[0] - 4, q[1] - 4); h.lineTo(q[0] + 4, q[1] + 4); h.moveTo(q[0] + 4, q[1] - 4); h.lineTo(q[0] - 4, q[1] + 4); }); else { sheet(g, ell(q[0], q[1], 8), '#fff7dd', { a: .1 }); g.fillStyle = C.ink; g.beginPath(); g.arc(q[0] + 2.5, q[1] + 1, 3.6, 0, TAU); g.fill(); } }
+    g.restore();
+  }
   function tiger(g, x, y, s, p = {}) { // 민화 호랑이
     const t = p.t || 0, w = p.run ? Math.sin(t * 16) : 0; g.save(); g.translate(x, y); g.scale(s * (p.dir || 1), s);
     const O = '#e59a35', L = '#fbeed2', S = '#33291f';
@@ -298,5 +311,5 @@ const Art = (() => {
   function waves(g, x0, x1, y, h, c, s = 26) { for (let j = 0, yy = y; yy < y + h; j++, yy += s * .5) for (let x = x0 + (j % 2 ? s : 0); x < x1 + s; x += s * 2) { for (let k = 0; k < 3; k++) { g.fillStyle = k % 2 ? lt(c, .28) : mix(c, j % 3 ? '#ffffff' : '#0c2030', .07); g.beginPath(); g.arc(x, yy + s * .55, s * (1 - k * .3), Math.PI, 0); g.fill(); } g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.beginPath(); g.arc(x, yy + s * .55, s, Math.PI, 0); g.stroke(); } }
   function stall(g, x, y, s, a, b) { g.save(); g.translate(x, y); g.scale(s, s); for (const i of [-66, 60]) { g.fillStyle = '#7a5336'; g.fillRect(i, -120, 7, 122); } sheet(g, rr(-72, -44, 146, 46, 3), '#a87446'); for (let i = 0; i < 7; i++) sheet(g, h => { const X = -84 + i * 24; h.moveTo(X + 4, -138); h.lineTo(X + 22, -138); h.lineTo(X + 24, -104); h.arc(X + 12, -104, 12, 0, Math.PI); h.closePath(); }, i % 2 ? a : b, { a: .16 }); const r = rnd(x | 0 || 3); for (let i = 0; i < 6; i++) sheet(g, ell(-54 + i * 21, -50, 10, 9), ['#d9482e', '#e8a93a', '#7db04e', '#f0dfb4'][r() * 4 | 0], { a: .2 }); g.restore(); }
 
-  return { C, rnd, mix, lt, dk, sheet, ell, rr, poly, blob, line, capsule, person, CAST, puff, tiger, horse, frog, tadpole, monkey, magpie, mouse, goblin, jangseung, plane, bucket, cart, boulder, fire, coin, pouch, pine, persimmon, hut, cloud, peak, waves, stall, bigHand, TAU };
+  return { C, rnd, mix, lt, dk, sheet, ell, rr, poly, blob, line, capsule, person, CAST, puff, spitter, tiger, horse, frog, tadpole, monkey, magpie, mouse, goblin, jangseung, plane, bucket, cart, boulder, fire, coin, pouch, pine, persimmon, hut, cloud, peak, waves, stall, bigHand, TAU };
 })();

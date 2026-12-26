@@ -5,7 +5,7 @@ const Scene = (() => {
   const TH = {
     river:  { sky: ['#bfe3dc', '#f2ead0'], sun: '#f6f2e2', far: '#8fbfb8', mid: '#5f9f96', near: '#41806f', earth: '#7d6a55', turf: '#6fa352', turf2: '#8cbd62', rock: '#87908c', cl: '#eef7f3', trees: ['pine', 'hut'] },
     autumn: { sky: ['#f3c88a', '#fbe9c4'], sun: '#e8583a', far: '#dba06c', mid: '#c4703f', near: '#95492f', earth: '#6f4c3c', turf: '#cf8a35', turf2: '#e6ab4c', rock: '#8c6f60', cl: '#fdf3dd', trees: ['persimmon', 'pine', 'persimmon'] },
-    market: { sky: ['#52365e', '#e98a66'], sun: '#ffd98a', far: '#7a4a6c', mid: '#5f3a5c', near: '#45304c', earth: '#5d4a52', turf: '#a5855f', turf2: '#c2a274', rock: '#6d5a66', cl: '#f3b08c', trees: ['stall', 'hut', 'stall', 'tile'] },
+    market: { wall: 1, sky: ['#52365e', '#e98a66'], sun: '#ffd98a', far: '#7a4a6c', mid: '#5f3a5c', near: '#45304c', earth: '#5d4a52', turf: '#a5855f', turf2: '#c2a274', rock: '#6d5a66', cl: '#f3b08c', trees: ['stall', 'hut', 'stall', 'tile'] },
     rice:   { sky: ['#8fcbe0', '#f4eec4'], sun: '#fff6cf', far: '#8fb58a', mid: '#79a05a', near: '#c9a53c', earth: '#6b5a3e', turf: '#b7a23c', turf2: '#d9bf52', rock: '#8c8468', cl: '#ffffff', trees: ['riceb', 'riceb', 'hut', 'pine', 'riceb'] },
     cave:   { sky: ['#1e2140', '#343a63'], sun: null, far: '#3a4070', mid: '#2f3560', near: '#252a4c', earth: '#454a72', turf: '#6a70a4', turf2: '#868cc0', rock: '#3c4168', cl: '#4a5088', trees: ['gem', 'gem', 'stal'] },
     snow:   { sky: ['#a9b8dc', '#f6e3e4'], sun: '#fff', far: '#b9c4e0', mid: '#94a4cc', near: '#7484b0', earth: '#6c7290', turf: '#f3f7fd', turf2: '#ffffff', rock: '#868fb2', cl: '#f7f9ff', trees: ['pines', 'huts', 'pines'] },
@@ -45,6 +45,12 @@ const Scene = (() => {
   /* 땅 */
   function earth(g, s, T, r) {
     const { x, y, w, h } = s, col = s.rock ? T.rock : T.earth, top = []; const n = Math.max(2, Math.round(w / 46));
+    if (s.rock && T.wall) { // 장터의 높은 담: 돌을 쌓고 나무 문틀을 댐
+      A.sheet(g, q => q.rect(x, y, w, h), '#77606a', { sx: 5, sy: 5, a: .32 }); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+      for (let Y = y + h - 34, k = 0; Y > y - 40; Y -= 40, k++) for (let X = x - (k % 2 ? 38 : 0) - 6; X < x + w; X += 76) A.sheet(g, A.rr(X + 3, Y - 36 + r() * 3, 68 + r() * 4, 34, 9), A.mix('#8d7480', r() > .5 ? '#c9a58c' : '#4c3a4c', r() * .32), { a: .2, sy: 3, edge: 1 }); g.restore();
+      A.sheet(g, A.rr(x - 12, y + h - 40, w + 24, 24, 4), '#7a4a34', { sy: 5 }); for (let X = x + 6; X < x + w; X += 48) A.sheet(g, A.ell(X + 12, y + h - 28, 6), '#e8a93a', { a: .15 }); A.sheet(g, A.rr(x - 4, y + h - 16, w + 8, 16, 3), '#5c3626', { a: .2 });
+      for (const Y of [y + h - 250]) { A.sheet(g, h => { h.moveTo(x - 34, Y); h.quadraticCurveTo(x - 6, Y - 12, x + 8, Y - 46); h.lineTo(x + w - 8, Y - 46); h.quadraticCurveTo(x + w + 6, Y - 12, x + w + 34, Y); h.quadraticCurveTo(x + w / 2, Y + 10, x - 34, Y); }, '#3f3550', { sy: 7, a: .3 }); A.line(g, '#5d5074', 3, h => { for (let X = x + 6; X < x + w; X += 22) { h.moveTo(X, Y - 44); h.lineTo(X - 3, Y + 1); } }); for (const X of [x + w * .25, x + w * .75]) { A.line(g, '#2c2438', 2, h => { h.moveTo(X, Y); h.lineTo(X, Y + 20); }); A.sheet(g, A.rr(X - 17, Y + 20, 34, 19, 8), '#d9483a'); A.sheet(g, A.rr(X - 17, Y + 38, 34, 19, 8), '#ffcf6e'); } }
+      return; }
     if (s.rock) { // 천장과 담: 아래쪽이 들쭉날쭉
       const p = [[x, y], [x + w, y], [x + w, y + h]]; for (let i = n; i >= 0; i--) p.push([x + w * i / n, y + h + (i % 2 ? 7 : -1) * (s.flat ? 0 : 1)]); A.sheet(g, A.poly(p), col, { sx: 3, sy: 6, a: .3 });
       for (let i = 0; i < w * h / 6500; i++) { const X = x + 14 + r() * (w - 28), Y = y + 14 + r() * (h - 34), W2 = Math.min(34, w * .2) * (.5 + r()); A.sheet(g, A.rr(X - W2 / 2, Y - 9, W2, 16 + r() * 10, 6), A.mix(col, r() > .5 ? '#ffffff' : '#101828', .1), { a: .12, edge: .8 }); }

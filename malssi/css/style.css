@@ -21,7 +21,7 @@ h1,h2,h3,.ti{font-family:MTitle,serif;font-weight:400;line-height:1.2}
 .title h1{position:absolute;left:4.2%;top:10%;font-size:6.1em;line-height:1.02;color:#fff;text-shadow:.045em .07em 0 #1f3f4d}
 .title h1 b{font-weight:400;color:#ffd968}
 .title .sub{position:absolute;left:4.4%;top:45%;font-size:1.28em;color:#14303a;width:27em;background:rgba(247,246,239,.86);padding:.5em .9em;border-radius:.5em}
-.title .menu{position:absolute;left:4.4%;top:61%;display:flex;flex-direction:column;gap:.75em;align-items:flex-start}
+.title .menu{position:absolute;left:4.4%;top:57.5%;display:flex;flex-direction:column;gap:.75em;align-items:flex-start}
 .title .row{display:flex;gap:.75em}
 /* 놀이 중 */
 .hud{position:absolute;inset:0;pointer-events:none}
@@ -113,3 +113,7 @@ textarea{font:inherit;font-size:1.3em;width:100%;height:3.6em;border:.1em solid 
 @media (prefers-reduced-motion:reduce){.shout{animation-duration:1.15s;animation-name:none}.bt,.card,.seed,.mp{transition:none}}
 
 .learn .gag{display:flex;gap:1em;align-items:center;text-align:left}.learn .gag canvas{width:8.2em;flex:none}
+.rq{position:absolute;left:50%;top:4.7em;transform:translateX(-50%);width:62em;max-width:94%;padding:.6em 1.3em;text-align:center}
+.rq .q{font-size:1.7em;line-height:1.4}.rq.ok{background:#e0f0d6}.rq.no{background:#fbe1dc}.rq b{color:var(--red)}
+.pad .U{right:1.4em;bottom:9.4em;width:6.6em;height:6.6em}.pad .D{right:1.4em;bottom:1.6em;width:6.6em;height:6.6em}
+.ask .res.pc{display:flex;align-items:center;justify-content:center;gap:1.4em;text-align:left}.ask .res.pc canvas{width:8.4em;border-radius:.3em;flex:none}
