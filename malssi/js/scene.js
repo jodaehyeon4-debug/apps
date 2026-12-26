@@ -56,10 +56,12 @@ const Scene = (() => {
       for (let i = 0; i < w * h / 6500; i++) { const X = x + 14 + r() * (w - 28), Y = y + 14 + r() * (h - 34), W2 = Math.min(34, w * .2) * (.5 + r()); A.sheet(g, A.rr(X - W2 / 2, Y - 9, W2, 16 + r() * 10, 6), A.mix(col, r() > .5 ? '#ffffff' : '#101828', .1), { a: .12, edge: .8 }); }
       if (s.top) turf(g, x, y, w, T, r); return;
     }
-    g.fillStyle = 'rgba(16,22,34,.25)'; g.fillRect(x + 5, y + 6, w, h); g.fillStyle = col; g.fillRect(x, y, w, h);
-    for (let k = 0; k < 7; k++) { const Y = y + 52 + k * 62; if (Y > y + h) break; const P = [[x, Y]]; for (let i = 0; i <= n; i++) P.push([x + w * i / n, Y + Math.sin((x + w * i / n) * .012 + k * 2) * 11]); P.push([x + w, y + h], [x, y + h]); A.sheet(g, A.poly(P), A.mix(col, '#101828', .07 * (k + 1)), { a: .16, sy: -4, sx: 0, ec: 'rgba(255,255,255,.13)' }); }
+    /* 옆면은 드러난 만큼만: 붙어 있는 땅과는 이음매가 보이지 않게 */
+    const nb = q => lev.solids.find(o => o !== s && !o.rock && !o.plank && (q > 0 ? Math.abs(o.x - x - w) < 2 : Math.abs(o.x + o.w - x) < 2)), open = o => o ? Math.max(0, Math.min(h, o.y - y)) : h, hr = open(nb(1)), hl = open(nb(-1));
+    if (hr > 0) { g.fillStyle = 'rgba(16,22,34,.25)'; g.fillRect(x + w - 1, y + 6, 6, hr); } g.fillStyle = col; g.fillRect(x, y, w + (hr ? 0 : .6), h);
+    for (let k = Math.ceil((y + 40) / 74); k * 74 < y + h; k++) { const Y = k * 74, P = [[x, Y + Math.sin(x * .012 + k * 2) * 11]], m = Math.max(2, Math.round(w / 24)); for (let i = 1; i <= m; i++) P.push([x + w * i / m, Y + Math.sin((x + w * i / m) * .012 + k * 2) * 11]); P.push([x + w, y + h], [x, y + h]); const j = (k % 5 + 5) % 5; A.sheet(g, A.poly(P), A.mix(col, ['#101828', '#e8c48a', '#101828', '#7a3f2a', '#101828'][j], [.2, .13, .1, .2, .3][j]), { a: .16, sy: -4, sx: 0, edge: 0 }); }
     for (let i = 0; i < w / 90; i++) { const X = x + 20 + r() * (w - 40), Y = y + 45 + r() * Math.min(240, h - 50); A.sheet(g, A.ell(X, Y, 7 + r() * 13, 5 + r() * 7, r()), A.mix(col, '#ffffff', .16), { a: .15 }); }
-    g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1.4; g.strokeRect(x, y, w, h);
+    g.fillStyle = 'rgba(255,255,255,.2)'; if (hl > 0) g.fillRect(x, y, 1.6, hl); g.fillStyle = 'rgba(16,22,34,.16)'; if (hr > 0) g.fillRect(x + w - 7, y, 7, hr);
     turf(g, x, y, w, T, r);
   }
   function turf(g, x, y, w, T, r) {

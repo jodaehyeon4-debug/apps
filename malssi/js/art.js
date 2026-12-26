@@ -47,7 +47,7 @@ const Art = (() => {
         g.fillStyle = C.ink; g.beginPath(); g.ellipse(x, y, 4.1 * k, hh, 0, 0, TAU); g.fill();
         if (b < .5) { g.fillStyle = '#fff'; g.beginPath(); g.arc(x + 1.4, y - 2.3 * k, 1.7, 0, TAU); g.arc(x - 1.3, y + 2.3, .8, 0, TAU); g.fill(); }
       }
-      const by = y - (m === 'wow' ? 14 : 11.5), sl = m === 'sad' ? -2.4 : m === 'angry' ? 2.8 : -.6;
+      const by = y - (m === 'wow' ? 14 : 11.5), sl = m === 'sad' ? 2.4 : m === 'angry' ? -2.8 : .3;
       line(g, p.brow || dk('#5a3b2a', .2), 2.1, h => { h.moveTo(x - 4.5, by - s * sl * .9); h.quadraticCurveTo(x, by - 2, x + 4.5, by + s * sl * .9); });
       if (!p.nocheek) { g.fillStyle = 'rgba(232,120,100,.42)'; g.beginPath(); g.ellipse(cx + s * 17.5, y + 9, 4.6, 3.1, 0, 0, TAU); g.fill(); }
     }
@@ -159,7 +159,9 @@ const Art = (() => {
     sheet(g, blob(HEAD), o.skin);
     if (o.age) line(g, 'rgba(160,90,60,.45)', 1.4, h => { h.moveTo(-20, 12); h.quadraticCurveTo(-17, 15, -18, 19); h.moveTo(25, 12); h.quadraticCurveTo(22, 15, 23, 19); h.moveTo(-5, -20); h.quadraticCurveTo(3, -22, 11, -20); });
     hairFront(g, o); eyes(g, { ...p, brow: o.brow }, 1);
-    if (f.nose > .02) { const k = f.nose; sheet(g, h => { h.moveTo(-4, 9); h.bezierCurveTo(-2, -12 * k, 6 + 14 * k, -44 * k, 9 + 22 * k, 2 - 62 * k); h.bezierCurveTo(14 + 24 * k, -4 - 70 * k, 24 + 22 * k, -2 - 64 * k, 21 + 20 * k, 4 - 50 * k); h.bezierCurveTo(20 + 12 * k, -26 * k, 16, 0, 12, 9); h.quadraticCurveTo(4, 14, -4, 9); }, lt(o.skin, .08)); }
+    if (f.nose > .02) { const k = f.nose, H = 14 + 88 * k, c = lt(o.skin, .08); // 콧대가 말 그대로 산처럼 솟음
+      sheet(g, h => { h.moveTo(-11, 10); h.bezierCurveTo(-9, -8, -3, -H * .55, -2, -H + 8); h.quadraticCurveTo(3, -H - 8, 8, -H + 8); h.bezierCurveTo(9, -H * .55, 15, -8, 17, 10); h.quadraticCurveTo(12, 17, 3, 14); h.quadraticCurveTo(-6, 17, -11, 10); }, c, { sx: 3, sy: 4, a: .3 });
+      sheet(g, h => { h.moveTo(4, -H + 2); h.bezierCurveTo(9, -H * .5, 15, -8, 16, 10); h.quadraticCurveTo(10, 13, 6, 10); h.closePath(); }, dk(o.skin, .12), { a: 0, edge: 0 }); g.fillStyle = '#a8674a'; for (const q of [-2.5, 8.5]) { g.beginPath(); g.ellipse(q, 9.5, 2.6, 1.8, 0, 0, TAU); g.fill(); } }
     else { g.fillStyle = 'rgba(206,120,92,.75)'; g.beginPath(); g.ellipse(4, 7.5, 2.6, 1.8, 0, 0, TAU); g.fill(); }
     if (o.beard) sheet(g, blob([[-20, 12], [-10, 10], [3, 13], [16, 10], [25, 12], [20, 30], [3, 48], [-14, 30]]), o.beard, { a: .16 });
     if (f.mouth > .02) { const k = f.mouth; sheet(g, blob([[-19 * k + 3, 13], [3, 10], [19 * k + 3, 13], [27 * k + 3, 14 + 26 * k], [3, 16 + 29 * k], [-27 * k + 3, 14 + 26 * k]]), '#4c5258'); g.fillStyle = '#6d757c'; g.beginPath(); g.ellipse(3, 16 + 3 * k, 10 * k, 2.4 * k, 0, 0, TAU); g.fill(); line(g, '#2e3338', 2.4, h => { h.moveTo(3 - 11 * k, 13 + 12 * k); h.quadraticCurveTo(3, 10 + 12 * k, 3 + 11 * k, 13 + 12 * k); }); }
@@ -183,7 +185,7 @@ const Art = (() => {
     guard:  { name: '문지기', hair: K, style: 'topknot', skin: '#e4af86', top: '#274a72', vest: '#b8382f', bottom: '#e7dfc7', hat: 'gat', scale: 1.16 },
     sis:    { name: '줄타기 언니', hair: '#2a2024', style: 'braid', skin: '#f2c5a0', top: '#4a6fa8', bottom: '#f0d27a', tie: C.red, scale: 1.08 },
     boy:    { name: '돌이', hair: '#33261d', style: 'boy', skin: '#edb98f', top: '#8fb86a', bottom: '#e7dfc7', tie: '#355', scale: .94 },
-    miner:  { name: '숯 굽는 아저씨', hair: K, style: 'topknot', skin: '#cf9468', top: '#6d5a4c', bottom: '#4a4440', hat: 'band', hatc: '#c9b48a', scale: 1.12 },
+    miner:  { name: '굴 파는 아저씨', hair: K, style: 'topknot', skin: '#cf9468', top: '#6d5a4c', bottom: '#4a4440', hat: 'band', hatc: '#c9b48a', scale: 1.12 },
     granny: { name: '방앗간 할머니', hair: '#dcdcd8', style: 'bun', skin: '#f0c8a6', top: '#8d6aa0', bottom: '#5b5f86', skirt: 1, age: 1, brow: '#b9b9b5', tie: C.gold, scale: 1.02 },
     tellF:  { name: '이야기꾼', hair: '#8c8c8c', style: 'topknot', skin: '#ecbf97', top: '#c47a3a', bottom: '#e7dfc7', beard: '#c9c9c7', age: 1, brow: '#8a8a8a', scale: 1.08 },
   };
@@ -234,7 +236,7 @@ const Art = (() => {
   }
   function horse(g, x, y, s, p = {}) { // 발 없는 말. pretty면 고운 말
     const t = p.t || 0, P = p.pretty, B = P ? '#f3e8da' : '#5a4d78', M = P ? '#c4574b' : '#2f2845', w = Math.sin(t * (p.run ? 13 : 3)) * (p.run ? 1 : .25);
-    g.save(); g.translate(x, y + (P ? 0 : -14 + Math.sin(t * 3) * 6)); g.scale(s * (p.dir || 1), s);
+    g.save(); g.translate(x, y + (P ? 0 : p.stun ? 26 : -14 + Math.sin(t * 3) * 6)); g.scale(s * (p.dir || 1), s); if (p.stun) g.rotate(Math.sin(t * 5) * .03 + .05);
     line(g, M, 13, h => { h.moveTo(-74, -90); h.bezierCurveTo(-112, -98, -104, -52 + w * 14, -134, -48 + w * 20); }); line(g, lt(M, .15), 6, h => { h.moveTo(-76, -88); h.bezierCurveTo(-106, -84, -96, -42 + w * 14, -118, -34 + w * 18); });
     for (const [lx, q, b] of [[-52, w, 1], [40, -w, 1], [-36, -w, 0], [56, w, 0]]) { const c = b ? dk(B, .15) : B; capsule(g, lx, -58, lx + q * 20, -32, 19, c);
       if (P) { capsule(g, lx + q * 20, -32, lx + q * 28, -8, 13, c); sheet(g, rr(lx + q * 28 - 9, -9, 20, 10, 4), '#4a3a30'); }
@@ -244,7 +246,7 @@ const Art = (() => {
     for (let i = 0; i < 6; i++) sheet(g, ell(48 + i * 4.5 - w * 4, -92 - i * 15, 14, 9, -.9), i % 2 ? M : lt(M, .12), { a: .15 });
     sheet(g, blob([[64, -176], [92, -184], [124, -160], [148, -138], [138, -122], [112, -126], [84, -138]]), B);
     sheet(g, poly([[72, -176], [74, -202], [88, -180]]), B); sheet(g, blob([[126, -146], [148, -140], [140, -122], [122, -128]]), lt(B, .25), { a: 0 });
-    g.fillStyle = '#fbf6e6'; g.beginPath(); g.ellipse(100, -161, 8.5, 8, 0, 0, TAU); g.fill(); g.fillStyle = P ? C.ink : '#c8433b'; g.beginPath(); g.arc(102, -160, 4.6, 0, TAU); g.fill(); if (!P) line(g, M, 5, h => { h.moveTo(88, -174); h.lineTo(110, -166); });
+    g.fillStyle = '#fbf6e6'; g.beginPath(); g.ellipse(100, -161, 8.5, 8, 0, 0, TAU); g.fill(); if (p.stun) line(g, C.ink, 3, h => { h.moveTo(96, -165); h.lineTo(104, -157); h.moveTo(104, -165); h.lineTo(96, -157); }); else { g.fillStyle = P ? C.ink : '#c8433b'; g.beginPath(); g.arc(102, -160, 4.6, 0, TAU); g.fill(); } if (!P) line(g, M, 5, h => { h.moveTo(88, -174); h.lineTo(110, -166); });
     line(g, P ? '#a04a3f' : '#c8433b', 3, h => { h.moveTo(140, -127); h.quadraticCurveTo(128, -122 + (p.talk || 0) * 8, 118, -131); });
     if (P) { sheet(g, blob([[-30, -110], [24, -108], [30, -78], [-30, -76]]), C.red); sheet(g, rr(-24, -86, 46, 7, 3), C.gold); sheet(g, ell(-1, -97, 6), C.gold); for (let i = 0; i < 4; i++) sheet(g, ell(60 + i * 5, -88 - i * 18, 5), [C.gold, '#f4a6a0'][i % 2]); }
     g.restore();
