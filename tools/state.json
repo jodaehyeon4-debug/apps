@@ -44,8 +44,9 @@
   "korean-war-1950": {
    "autoThumb": true,
    "shotAt": 1798165745274,
-   "sha": "c0cd400cb28c4d07eb463821ddcf54954771bf2b",
-   "title": "한국전쟁 1950"
+   "sha": "d823abff7d8ff9ae0cbb8a0d4324f7ff2aea0b65",
+   "title": "한국전쟁 1950",
+   "intro": "한반도 전역에서 네 세력이 맞붙는 웹 3D 실시간 전략 게임. 역사 작전, 컴퓨터와 자유 전투, 방 코드로 2대2 함께 하기."
   },
   "last-one-out": {
    "autoThumb": true,
@@ -158,7 +159,7 @@
    "shot": "need"
   },
   "angle": {
-   "sha": "3f16e2d219e3cf72432946cb8e0d240dd3790d39",
+   "sha": "f24b8b8b5d7dd2d036b7dc51cb1d98ab70f16fe2",
    "title": "안개 바다 등대지기",
    "intro": "각도로 등대 빛과 대포를 겨누어 안개 속 배를 구하고 바다 괴물을 막는 4학년 수학 액션 게임. 어림하기, 각도기, 예각과 둔각, 삼각형과 사각형의 각을 싸우면서 익혀요.",
    "autoThumb": true,
@@ -246,7 +247,7 @@
    "shotAt": 1798178232402
   },
   "last-train": {
-   "sha": "a78a73d511e292e02f2d643c5079d21778bbf819",
+   "sha": "59376a431b325a974a6f9d8c2c7a1471b8808aa8",
    "title": "막차",
    "intro": "한밤의 기차역에서 막차를 떠나보내는 넓은 방탈출. 혼자서도, 여덟 명까지 함께도.",
    "autoThumb": true,

@@ -448,7 +448,7 @@
       "repo": "korean-war-1950",
       "url": "https://jodaehyeon4-debug.github.io/korean-war-1950/",
       "thumb": "thumbs/korean-war-1950.jpg",
-      "updated": "2026-12-25"
+      "updated": "2026-12-26"
     },
     {
       "id": "last-one-out",
@@ -579,7 +579,7 @@
       ],
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/angle/",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "thumb": "thumbs/angle.jpg"
     },
     {
@@ -747,7 +747,7 @@
       "status": "dev",
       "repo": "last-train",
       "url": "https://jodaehyeon4-debug.github.io/last-train/",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "thumb": "thumbs/last-train.jpg"
     },
     {
