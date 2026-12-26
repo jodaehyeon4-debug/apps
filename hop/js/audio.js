@@ -27,4 +27,4 @@ export class Audio2 {
   hurry(on) { const r = on ? 1.09 : 1; if (this.rate === r || !this.cur) return; this.rate = r; this.cur.s.playbackRate.linearRampToValueAtTime(r, C.currentTime + .25); }
   duck(on) { if (!MU || this.dk === on) return; this.dk = on; MU.gain.setTargetAtTime(st.m * .62 * (on ? .5 : 1), C.currentTime, .15); }
 }
-const BUF = new Map(), LEN = { lobby: 66.206897, board1: 62.950820, board2: 75.294118, brain: 60, boss: 53.333333, game1: 46.829268 };
+const BUF = new Map(), LEN = { lobby: 66.206897, board1: 62.950820, board2: 75.294118, brain: 60, boss: 53.333333, game1: 46.829268, sneak: 71.111111, game2: 50.526316, final: 68.571429 };
