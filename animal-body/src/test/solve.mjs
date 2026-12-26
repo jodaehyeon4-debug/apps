@@ -12,7 +12,7 @@ for(let k=0;k<L.way.length;k++){const[gx,gy]=L.way[k];const last=k==L.way.length
     const opts=[...acts.map(a=>[a,-1]),...w.bodies.filter(b=>b!=w.p.body).map(b=>[{},b])];
     for(const[a,b]of opts){const c=clone(w);if(b>=0)c.swap(b);const hits=c.hits;let ok=true,win=false;const N=b>=0?2:7;for(let f=0;f<N;f++){c.step(a,1/60);if(c.hits>hits){ok=false;break}for(const e of c.ev)if(e.t=='cage'){{const g=L.grants[e.e.a];c.free(e.e,g===BAN?null:g)}}c.ev=[];if(c.done||(!last&&Math.abs(c.p.x-gx-.5)<1.3&&Math.abs(c.p.y-gy)<1.3&&(c.p.ground||c.p.water||c.p.climb||c.p.tunnel||L.theme=='cave'))){win=true;break}}
       if(!ok)continue;const p=c.p;const key=[Math.round(p.x*2.5),Math.round(p.y*2.5),Math.round(p.vx/4),Math.round(p.vy/5),p.body,p.flaps,c.chase?Math.round((p.x-c.chase.pos)/2)+Math.round((p.y-c.chase.pos)/2):0,L.ents.some(e=>e.k=='lift'&&Math.abs(e.x-p.x)<6)?Math.floor(c.time*2)%10:0].join();
-      if(seen.has(key))continue;seen.add(key);c.par=w;c.a=a;c.sw=b;c.f=w.f+N;if(win){found=c;break}push(c,H(c)*(1)+c.f*.004+Math.max(p.heat,p.cold,1-p.air)*2)}
+      if(seen.has(key))continue;seen.add(key);c.par=w;c.a=a;c.sw=b;c.f=w.f+N;if(win){found=c;break}push(c,H(c)*(1)+c.f*.004+Math.max(p.heat,p.cold,1-p.air)*2+(c.chase?Math.max(0,7.5-((c.chase.d.ax=='y'?p.y:p.x)-c.chase.pos))*3:0))}
     if(found)break}
   if(!found){console.log(`판${n} 표지 ${k} (${gx},${gy}) 못 감. 탐색 ${it}`);process.exit(1)}
   const bs=new Set();for(let c=found;c;c=c.par)bs.add(c.p.body);frames+=found.f;cur=found;cur.par=null;console.log(`판${n} ${k} (${gx},${gy}) ${(found.f/60).toFixed(1)}초 몸[${[...bs]}] 탐색${it}`)}

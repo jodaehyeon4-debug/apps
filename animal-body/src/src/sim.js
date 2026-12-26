@@ -6,7 +6,7 @@ export const BODY=[
  {id:1,key:'빨판 발',run:6,jump:17.4,swim:3.8,air:12,push:.9,climb:4.4},
  {id:2,key:'물갈퀴 발',run:5.6,jump:14.6,swim:7,air:18,push:.22,float:1},
  {id:3,key:'삽 발',run:5,jump:13.8,swim:2.2,air:9,push:1,dig:1},
- {id:4,key:'넓은 발과 큰 귀',run:7.8,jump:15.8,swim:2.2,air:9,push:1,sand:1},
+ {id:4,key:'큰 귀와 털 난 발',run:7.8,jump:15.8,swim:2.2,air:9,push:1,sand:1},
  {id:5,key:'두꺼운 털',run:6,jump:14.2,swim:3.4,air:14,push:.6,warm:1,grip:1},
  {id:6,key:'지느러미와 아가미',run:2.2,jump:9,swim:8,air:1e9,push:.3,fish:1},
  {id:7,key:'얇은 막 날개',run:5.6,jump:14,swim:1.6,air:7,push:1,flaps:5,flapV:9.2,fall:7},
@@ -27,7 +27,7 @@ export class World{
   swap(id){const p=this.p;if(id===p.body||!this.bodies.includes(id)||this.done)return;p.body=id;p.climb=0;p.dash=0;p.act=0;p.actCd=0;p.flaps=Math.min(p.flaps,BODY[id].flaps||0);if(!p.ground&&BODY[id].flaps)p.flaps=Math.max(p.flaps,1);this.emit('swap',{id})}
   hurt(n=1,why='',kx=0){const p=this.p;if(p.inv>0||this.done||this.god)return;p.hp-=n;p.inv=p.easy?2.4:1.3;p.stun=.22;p.dash=0;p.vx=kx*7;p.vy=p.water?2:8;p.climb=0;this.hits++;this.emit('hurt',{why});if(p.hp<=0)this.die(why)}
   die(why){const p=this.p;this.deaths++;this.emit('die',{why});p.hp=5;this.toCp()}
-  toCp(){const p=this.p;p.x=this.cp[0];p.y=this.cp[1];p.vx=p.vy=0;p.inv=1.5;p.air=1;p.heat=p.cold=0;p.dash=0;p.stun=0;p.safe=[...this.cp];if(this.chase&&!this.chase.end){this.chase.pos=this.chase.d.from;this.chase.wait=1.2}if(this.boss)this.boss.reset?.(this)}
+  toCp(){const p=this.p;p.x=this.cp[0];p.y=this.cp[1];p.vx=p.vy=0;p.inv=1.5;p.air=1;p.heat=p.cold=0;p.dash=0;p.stun=0;p.safe=[...this.cp];if(this.chase&&!this.chase.end){this.chase.pos=this.chase.d.from;this.chase.wait=.9;this.chase.hold=1}if(this.boss)this.boss.reset?.(this)}
   fall(){const p=this.p;p.hp--;this.hits++;this.emit('hurt',{why:'fall'});if(p.hp<=0){this.die('fall');return}if(this.chase&&!this.chase.end){this.toCp();return}p.x=p.safe[0];p.y=p.safe[1]+.05;p.vx=p.vy=0;p.inv=1.5;p.dash=0;p.air=1}
   step(I,dt){
     const p=this.p,b=BODY[p.body],pr=this.prev;this.time+=dt;
@@ -60,8 +60,10 @@ export class World{
       const ac=p.ground?(onIce?1.6:14):9;let tx=ix*run;if(cur&&!p.ground&&b.push>.5)tx+=cur.fx*b.push;if(wind&&b.flaps)tx+=wind.fx||0;else if(wind)tx+=(wind.fx||0)*(b.warm?.25:.8);
       p.vx+=(tx-p.vx)*Math.min(1,dt*(ix||p.ground?ac:4));
       // 벽 타기
-      p.climb=0;if(b.climb&&!p.ground&&ix&&p.stun<=0){const X=p.x+ix*(p.w/2+.08);const a=this.tile(X,p.y+.1),c=this.tile(X,p.y+p.h*.7);const ok=t=>SOLID[t]&&t!='I'&&t!='i';if(ok(a)||ok(c)){p.climb=ix;g=0;p.vy+=((iy<0?-5:b.climb)-p.vy)*Math.min(1,dt*16);
-          if(p.buf>0){p.vx=-ix*7.5;p.vy=14.5;p.climb=0;p.stun=.13;p.buf=0;p.face=-ix;this.emit('jump')}}}
+      // 땅에 서 있어도 두 칸 넘는 벽을 밀면 바로 올라간다
+      const grab=t=>SOLID[t]&&t!='I'&&t!='i',wx=p.x+ix*(p.w/2+.08),tall=grab(this.tile(wx,p.y+.1))&&grab(this.tile(wx,p.y+1.1));
+      p.climb=0;if(b.climb&&(!p.ground||tall)&&ix&&p.stun<=0){const X=p.x+ix*(p.w/2+.08);const a=this.tile(X,p.y+.1),c=this.tile(X,p.y+p.h*.7);const ok=t=>SOLID[t]&&t!='I'&&t!='i';if(ok(a)||ok(c)){p.climb=ix;g=0;p.vy+=((iy<0?-5:b.climb)-p.vy)*Math.min(1,dt*16);
+          if(p.buf>0&&this.solid(p.x,p.y-.7)){p.vy=b.jump;p.buf=0;this.emit('jump')}else if(p.buf>0){p.vx=-ix*7.5;p.vy=14.5;p.climb=0;p.stun=.13;p.buf=0;p.face=-ix;this.emit('jump')}}}
       if(p.ground){p.chain=0;p.coyote=.1;p.flaps=b.flaps||0}
       if(p.buf>0&&p.coyote>0){p.vy=b.jump*(onSand?.62:1);p.coyote=0;p.buf=0;p.ground=false;p.squash=-.25;this.emit('jump')}
       else if(jp&&!p.climb&&p.flaps>0&&p.coyote<=0){p.vy=b.flapV;p.flaps--;p.buf=0;this.emit('flap')}
@@ -125,7 +127,7 @@ export class World{
         case'shot':{e.life-=dt;e.x+=e.vx*dt;if(e.life<=0||this.solid(e.x,e.y)){e.on=false;this.emit('puff',{x:e.x,y:e.y})}else if(p.inv<=0&&Math.abs(dx)<.55&&Math.abs(dy)<.65){if(p.dash>0)this.pop(e);else{e.on=false;this.hurt(1,'shot',Math.sign(e.vx))}}break}
         case'door':if(Math.abs(dx)<.9&&p.y>=e.y-.3&&p.y<e.y+2.2&&!this.done){this.done=true;this.emit('door',{x:e.x,y:e.y})}break;
         default:if(e.foe)this.foe(e,dt)}}}
-  foe(e,dt){const p=this.p;if(Math.abs(e.x-p.x)>18)return;if(e.stun>0)e.stun-=dt;
+  foe(e,dt){const p=this.p;if(this.chase?.hold)return;if(Math.abs(e.x-p.x)>18)return;if(e.stun>0)e.stun-=dt;
     if(e.k=='cube'||e.k=='spike'){const s=e.k=='cube'?1.7:1.3;const nx=e.x+e.dir*s*dt;const front=nx+e.dir*.45;if(this.solid(front,e.y+.4)||!(this.solid(front,e.y-.3)||this.tile(front,e.y-.3)=='='))e.dir*=-1;else e.x=nx;if(!this.solid(e.x,e.y-.05)&&this.tile(e.x,e.y-.05)!='='&&this.tile(e.x,e.y-.05)!='~'){e.vy-=30*dt;e.y+=e.vy*dt;if(this.solid(e.x,e.y)){e.y=Math.floor(e.y)+1;e.vy=0}if(e.y<-4)e.on=false}}
     else if(e.k=='hopper'){e.rest=(e.rest??.6+e.x0%1)-dt;const f=e.vy===0;if(f){e.dir=p.x>e.x?1:-1;if(e.rest<=0&&Math.abs(p.x-e.x)<10){e.vy=11.5;e.rest=1.15}}if(e.vy!==0){e.vy-=30*dt;const nx=e.x+e.dir*3*dt;if(!this.solid(nx+e.dir*.4,e.y+.4)&&Math.abs(nx-e.x0)<4)e.x=nx;e.y+=e.vy*dt;if(e.vy<0&&(this.solid(e.x,e.y)||this.tile(e.x,e.y)=='=')){e.y=Math.floor(e.y)+1;e.vy=0;this.emit('hop',{x:e.x,y:e.y})}if(e.y<-4)e.on=false}}
     else if(e.k=='cannon'){e.dir=p.x>e.x?1:-1;e.cd=(e.cd??1.4)-dt;if(e.cd<=0&&Math.abs(p.x-e.x)<13&&Math.abs(p.y-e.y)<5){e.cd=2.8;e.kick=1;this.ents.push({k:'shot',foe:1,tmp:1,x:e.x+e.dir*.9,y:e.y+.5,x0:e.x,y0:e.y,vx:e.dir*5.2,vy:0,life:3.2,t:0,on:true,dir:e.dir,i:800});this.emit('fire',{x:e.x+e.dir,y:e.y+.5})}e.kick=Math.max(0,(e.kick||0)-dt*3)}
@@ -137,6 +139,8 @@ export class World{
   chaseStep(dt){const c=this.chase,p=this.p;
     if(!c){for(const d of this.L.chases||[])if(!d.used&&!this.cdone?.includes(d)&&p.x>=d.at[0]&&p.x<d.at[0]+3&&p.y>=d.at[1]-1&&p.y<d.at[1]+5){this.chase={d,pos:d.from,wait:1.4,end:0};this.cp=[...d.cp];this.emit('chase',{d})}return}
     if(c.end)return;const v=c.d.ax=='y'?p.y:p.x;if(v>=c.d.to){c.end=1;(this.cdone??=[]).push(c.d);this.chase=null;this.emit('escaped',{d:c.d,pos:c.pos});return}
+    // 붙잡힌 뒤에는 다시 출발할 때까지 기다려 준다
+    if(c.hold){if(p.x>=c.d.at[0]&&Math.abs(p.vx)+Math.abs(p.vy)>1&&Math.hypot(p.x-this.cp[0],p.y-this.cp[1])>.8)c.hold=0;else return}
     if(c.wait>0){c.wait-=dt;return}
     c.pos+=c.d.v*(p.easy?.78:1)*dt;const gap=v-c.pos;if(gap>c.d.max)c.pos=v-c.d.max;if(gap<(c.d.ax=='y'?.6:1)){this.emit('caught',{});p.hp--;this.hits++;if(p.hp<=0){this.die('press');return}this.emit('hurt',{why:'press'});this.toCp()}}
   free(e,grant){e.on=false;this.freed.push(e.a);this.emit('free',{x:e.x,y:e.y,a:e.a});if(grant!=null&&!this.bodies.includes(grant)){this.bodies.push(grant);this.swap(grant)}for(let i=0;i<5;i++)this.berries++}
@@ -148,11 +152,13 @@ export function makeBoss(w0){const F=4;
     start(w,n){this.phase=n;this.t=0;this.fists=[];this.fistT=2.4;const W=w.W;
       for(let y=F;y<w.H;y++)for(let x=1;x<W-1;x++)if(w.g[y][x]!='.')w.set(x,y,'.');w.zones=[];w.ents=w.ents.filter(e=>!e.foe);
       if(n==1){for(let y=F;y<13;y++)for(let x=1;x<W-1;x++)w.set(x,y,'~');for(let i=0;i<3;i++)w.ents.push({k:'urchin',foe:1,x:8+i*6,y:7+i%2*3,x0:8+i*6,y0:7+i%2*3,ax:1.5,ay:1.8,t:i*2,dir:1,on:true,sp:1,vx:0,vy:0,i:900+i})}
-      if(n==2){for(let y=F;y<12;y++)for(let x=12;x<17;x++)w.set(x,y,'#');for(const[x,y]of[[11,8],[17,10]])w.set(x,y,'x')}
+      if(n==2){this.clearOf(w,14.5,3.4);for(let y=F;y<12;y++)for(let x=12;x<17;x++)w.set(x,y,'#');w.set(17,9,'x')}
       if(n==3){w.zones.push({k:'dark',x0:0,y0:0,x1:W,y1:w.H})}
       if(n==4){w.zones.push({k:'cold',x0:0,y0:0,x1:W,y1:w.H});this.ice(w)}
       w.boss=this;w.emit('phase',{n})},
-    ice(w){const X=14;this.x=X+.5;this.y=F;for(let y=F;y<F+5;y++)for(const x of[X-3,X-2,X+2,X+3])w.set(x,y,'i');for(let x=X-3;x<=X+3;x++)w.set(x,F+4,'i');this.iceT=0},
+    // 돌이나 얼음이 생길 자리에 서 있으면 옆으로 비켜 준다
+    clearOf(w,x,r){const p=w.p;if(Math.abs(p.x-x)<r){p.x=x+(p.x<x?-1:1)*(r+.8);p.y=F+.02;p.vx=p.vy=0;p.dash=0;p.inv=Math.max(p.inv,1)}},
+    ice(w){const X=14;this.clearOf(w,X+.5,4);this.x=X+.5;this.y=F;for(let y=F;y<F+5;y++)for(const x of[X-3,X-2,X+2,X+3])w.set(x,y,'i');for(let x=X-3;x<=X+3;x++)w.set(x,F+4,'i');this.iceT=0},
     vulnerable(w){if(this.inv>0||this.intro>0||this.hp<=0)return false;if(this.phase==3)return w.reveal>0&&Math.hypot(w.revealAt[0]-this.x,w.revealAt[1]-this.y)<13;return true},
     box(){return[this.x-1.15,this.y+.2,this.x+1.15,this.y+2.9]},
     struck(w,x0,y0,x1,y1){const[a,c,d,e]=this.box();if(x1<a||x0>d||y1<c||y0>e)return false;return this.hit(w)},
@@ -162,7 +168,7 @@ export function makeBoss(w0){const F=4;
     step(w,dt){const p=w.p;this.t+=dt;this.inv=Math.max(0,this.inv-dt);if(w.done)return;
       if(this.intro>0){this.intro-=dt;if(this.intro<=0)this.start(w,1);return}
       if(this.next>0){this.next-=dt;if(this.next<=0){this.next=0;this.start(w,this.phase+1)}return}
-      if(this.refreeze>0){this.refreeze-=dt;if(this.refreeze<=0){this.refreeze=0;if(Math.abs(p.x-this.x)<4.5){p.x=this.x+Math.sign(p.x-this.x||1)*5}this.ice(w)}}
+      if(this.refreeze>0){this.refreeze-=dt;if(this.refreeze<=0){this.refreeze=0;this.ice(w)}}
       const W=w.W;
       if(this.phase==1){this.x=W/2+Math.sin(this.t*.55)*8.5;this.y=6.6+Math.sin(this.t*1.1)*2.6;this.dir=Math.cos(this.t*.55)>0?1:-1}
       if(this.phase==2){this.x=14.5;this.y+=(12-this.y)*Math.min(1,dt*4);this.dir=Math.sign(p.x-this.x)||1}

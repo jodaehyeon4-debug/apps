@@ -4,10 +4,11 @@ t=set("".join(open(f,encoding="utf8").read() for f in ["src/main.js","src/data.j
 from fontTools.ttLib import TTFont
 from fontTools import subset
 sig="".join(sorted(t));m="build/.fonts.txt"
-if os.path.exists(m) and open(m).read()==sig and os.path.exists("dist/fonts/body.woff2"): raise SystemExit
-for name,pat in(("jua","node_modules/@fontsource/jua/files/jua-%s-400-normal.woff2"),("body","node_modules/@fontsource/ibm-plex-sans-kr/files/ibm-plex-sans-kr-%s-500-normal.woff2")):
+if os.path.exists(m) and open(m).read()==sig and os.path.exists("dist/fonts/bold.woff2"): raise SystemExit
+B="node_modules/@fontsource/ibm-plex-sans-kr/files/ibm-plex-sans-kr-%s-"
+for name,pat in(("title","/mnt/project-files/anti-slop/fonts/bagel-fat-one%s.woff2"),("body",B+"500-normal.woff2"),("bold",B+"700-normal.woff2")):
     parts=[];left=set(map(ord,t))
-    for i in list(range(0,125))+["latin","korean"]:
+    for i in list(range(0,125))+["latin","korean","","-latin"]:
         f=pat%i
         if not os.path.exists(f):continue
         ft=TTFont(f);have=set(ft.getBestCmap())&left
