@@ -25,7 +25,7 @@
   "myeongnyang": {
    "autoThumb": true,
    "shotAt": 1798165745274,
-   "sha": "f2ea6947c0060f033deb47449d0d70895ef95d96",
+   "sha": "e972dc9bb736fac0c9b747367a8463cf907a535a",
    "title": "명량 1597"
   },
   "tangpyeong": {
@@ -79,12 +79,12 @@
   "party": {
    "autoThumb": true,
    "shotAt": 1798165745274,
-   "sha": "31e5100e0cab0290da192e2d6042428eb58ab93d",
+   "sha": "baa93e731b5d0b5986aebd201cfa30948b5a290b",
    "title": "와글와글 파티섬",
    "intro": "2명부터 14명까지 함께 하는 한국어 웹 파티 보드게임입니다. 모두가 한꺼번에 주사위를 굴려 섬을 돌고, 한 번 굴릴 때마다 미니게임을 합니다. 미니게임은 46가지이고, 모두 14명이 한 번에 할 수 있습니다. 컴퓨터 친구가 있어서 혼자서도 됩니다."
   },
   "history-judgement": {
-   "sha": "94fd125869c4b349b224afeabf88cc8c66ec9da8",
+   "sha": "8f804cd5e8658a78629202029186e98e2a81f3f5",
    "title": "역사재판",
    "intro": "초등 5학년 역사 수업용 법정 추리 웹게임. 역전재판을 참고한 오리지널 게임으로, 사료를 증거로 역사 인물의 증언을 따지고 판결문을 씁니다."
   },
@@ -154,9 +154,8 @@
    "sha": "40ac0a4562aab3aa37ae318b987907a2289ea89f",
    "title": "에너지 실험실",
    "intro": "공을 떨어뜨리고, 나무를 태우고, 발전기를 돌리며 에너지와 날씨를 배우는 3D 실험실. 실험 21개.",
-   "shotSha": "ca6e077f43b391067311f4e1cd53b104f642b9e8",
-   "shotAt": 1798166841537,
-   "shot": "need"
+   "shotSha": "40ac0a4562aab3aa37ae318b987907a2289ea89f",
+   "shotAt": 1798244330987
   },
   "angle": {
    "sha": "f24b8b8b5d7dd2d036b7dc51cb1d98ab70f16fe2",
