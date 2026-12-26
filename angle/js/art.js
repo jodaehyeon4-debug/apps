@@ -1,11 +1,11 @@
-// 배, 등대, 괴물, 각도기 그림
+// 배, 등대, 섬, 괴물, 각도기 그림
 export const D = Math.PI / 180, TAU = Math.PI * 2;
 export const pt = (a, r, x = 0, y = 0) => [x + Math.cos(a * D) * r, y - Math.sin(a * D) * r];
 export const rad = (c, x, y, r, ...s) => { const g = c.createRadialGradient(x, y, 0, x, y, r); s.forEach((v, i) => g.addColorStop(i / (s.length - 1), v)); return g; };
 
 export const SHIPS = ['고깃배', '우편선', '돛단배', '연락선', '통통배', '귤배', '예인선', '병원선'];
 /* 그림판: img/*.webp 한 장에 여러 칸. [칸 너비, 칸 높이, 가로 칸 수] */
-const SH = { blob: [240, 240, 7], hop: [240, 240, 7], twin: [240, 240, 7], turtle: [280, 230, 6], arm: [200, 270, 6], whale: [540, 360, 6], octo: [460, 420, 6], fish: [230, 230, 8], ship: [300, 270, 4], light: [400, 600, 1], gem: [110, 110, 1] };
+const SH = { blob: [240, 240, 7], hop: [240, 240, 7], twin: [240, 240, 7], turtle: [280, 230, 6], arm: [200, 270, 6], whale: [540, 360, 6], octo: [460, 420, 6], fish: [230, 230, 8], ship: [300, 270, 4], light: [400, 600, 1], gem: [110, 110, 1], island: [1460, 390, 1], reef: [340, 200, 3], cannon: [300, 120, 1], stone: [512, 512, 1] };
 export const IMG = {}; export const ready = Promise.all(Object.keys(SH).map(n => new Promise(ok => { const i = IMG[n] = new Image(); i.onload = i.onerror = ok; i.src = `img/${n}.webp`; })));
 function cell(c, n, f, x, y, w) { const [W, H, C] = SH[n], i = IMG[n]; if (!i.naturalWidth) return; const h = w * H / W; c.drawImage(i, f % C * W, Math.floor(f / C) * H, W, H, x - w / 2, y - h / 2, w, h); }
 const fr6 = (t, sp = 7, s = 0) => Math.floor(t * sp + s) % 6;
@@ -21,6 +21,10 @@ export function ship(c, k, x, y, o = {}) {
   if (lit < 1) c.drawImage(night(k), -w / 2, cy - h / 2, w, h); if (lit > 0) { c.globalAlpha = a * lit; cell(c, 'ship', k, 0, cy, w); }
   c.restore();
 }
+/* 섬: 등대 그림(u = 29 * s)과 같은 배율로 찍은 것 */
+export function island(c, s = 1, t = 0) { const u = 29 * s; for (const [x, y, k, f] of [[-15.5, 5.6, .9, 0], [16.6, 4.6, 1, 1], [-18.6, 7.4, 1.1, 2]]) { wake(c, x * u, y * u + .9 * u, 2.6 * u * k, .5 * u, t + f * .7); cell(c, 'reef', f, x * u, y * u, 8 * u * k); } cell(c, 'island', 0, 0, 4.37 * u, 25.55 * u); }
+export function cannon(c, a, back = 0) { c.save(); c.rotate(-a * D); if (Math.cos(a * D) < 0) c.scale(1, -1); cell(c, 'cannon', 0, 33 - back * 12, 0, 62); c.restore(); }
+let stone; export function rock(c, k = 1) { if (!IMG.stone.naturalWidth) return '#5f7a7b'; stone ||= c.createPattern(IMG.stone, 'repeat'); stone.setTransform?.(new DOMMatrix().scale(k)); return stone; }
 export function lighthouse(c, x, y, s = 1, t = 0, on = 1) { // (x,y)가 등불, 곧 각의 꼭짓점
   const u = 29 * s, h = 6.4 * u, w = h * 2 / 3; c.save(); c.translate(x, y); if (!on) c.filter = 'brightness(.45) saturate(.6)'; cell(c, 'light', 0, 0, 1.67 * u, w); c.filter = 'none';
   if (on) { c.globalCompositeOperation = 'lighter'; const r = (62 + Math.sin(t * 5) * 3) * s; c.fillStyle = rad(c, 0, 0, r, 'rgba(255,225,150,.7)', 'rgba(255,180,80,.17)', 'rgba(255,160,60,0)'); c.beginPath(); c.arc(0, 0, r * 1.05, 0, TAU); c.fill(); }
@@ -35,9 +39,9 @@ export function turtle(c, x, y, r, t, s) { // 갑옷거북: 맞는 곳은 등의
 }
 export const JAWS = [25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 90, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155];
 export function fish(c, x, y, o) { // 입쩍이: 벌린 입이 각
-  const { jaw, rot, r = 60, t, front } = o, mid = rot + jaw / 2, left = Math.cos(mid * D) < 0; c.save(); c.translate(x, y);
+  const { jaw, rot, r = 60, t, front, dim } = o, mid = rot + jaw / 2, left = Math.cos(mid * D) < 0; c.save(); c.translate(x, y);
   c.fillStyle = 'rgba(2,10,18,.4)'; c.beginPath(); c.ellipse(0, r * .9, r * .95, r * .2, 0, 0, TAU); c.fill();
-  c.save(); c.rotate(-mid * D); if (left) c.scale(1, -1); cell(c, 'fish', JAWS.indexOf(jaw), 0, 0, r * 2.9 / .9 * (1 + Math.sin(t * 6) * .012)); c.restore();
+  c.save(); c.rotate(-mid * D); if (left) c.scale(1, -1); if (dim) c.globalAlpha *= .62; cell(c, 'fish', JAWS.indexOf(jaw), 0, 0, r * 2.9 / .9 * (1 + Math.sin(t * 6) * .012)); c.restore();
   c.strokeStyle = front ? '#ffe08a' : 'rgba(214,239,230,.85)'; c.lineWidth = front ? 6 : 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(...pt(rot, r)); c.lineTo(0, 0); c.lineTo(...pt(rot + jaw, r)); c.stroke(); c.restore();
 }
 export function octo(c, x, y, r, t, open, hurt) { const X = x + (hurt > 0 ? Math.sin(t * 60) * 8 * hurt : 0); wake(c, x, y + r * .95, r * 1.7, r * .5, t, '255,190,200'); cell(c, 'octo', fr6(t, 5) + (open ? 6 : 0), X, y + Math.sin(t * 1.3) * 3, r * 5 / 1.1); }
@@ -60,6 +64,7 @@ function proSprite() {
 export function protractor(c, x, y, rot, a = 1, s = 1) { pro ||= proSprite(); c.save(); c.globalAlpha = a; c.translate(x, y); c.rotate(-rot * D); c.scale(s, s); c.drawImage(pro, -PR - 20, -PR - 14, PR * 2 + 40, PR + 70); c.restore(); }
 export const resetPro = () => { pro = null; };
 
-export function pill(c, x, y, txt, o = {}) { const { size = 24, bg = 'rgba(6,28,36,.86)', fg = '#fff3d6', bd = 'rgba(255,214,128,.7)' } = o; c.font = `700 ${size}px Plex, sans-serif`; const w = Math.max(size * 1.5, c.measureText(txt).width + size * .8), h = size * 1.5; c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - h / 2, w, h, h / 2) : c.rect(x - w / 2, y - h / 2, w, h); c.fillStyle = bg; c.fill(); if (bd) { c.strokeStyle = bd; c.lineWidth = 2; c.stroke(); } c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, x, y + size * .04); }
+let ui = 1; export const setUI = k => { const o = ui; ui = k; return o; };
+export function pill(c, x, y, txt, o = {}) { let { size = 24, bg = 'rgba(6,28,36,.86)', fg = '#fff3d6', bd = 'rgba(255,214,128,.7)' } = o; size *= ui; c.font = `700 ${size}px Plex, sans-serif`; const w = Math.max(size * 1.5, c.measureText(txt).width + size * .8), h = size * 1.5; c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - h / 2, w, h, h / 2) : c.rect(x - w / 2, y - h / 2, w, h); c.fillStyle = bg; c.fill(); if (bd) { c.strokeStyle = bd; c.lineWidth = 2; c.stroke(); } c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, x, y + size * .04); }
 export function wedge(c, x, y, r, a0, a1, fill, stroke, lw = 3) { c.beginPath(); c.moveTo(x, y); c.arc(x, y, r, -a0 * D, -a1 * D, a1 > a0); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.beginPath(); c.arc(x, y, r, -a0 * D, -a1 * D, a1 > a0); c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); } }
 

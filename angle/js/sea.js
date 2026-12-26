@@ -5,8 +5,8 @@ float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*n(p);p=p*2.03+17.;a*=.5;}return s;}
 void main(){vec2 w=(gl_FragCoord.xy-uCam.xy)/uCam.z;w.y=-w.y;float H=-1.;
-for(int i=0;i<8;i++){vec4 I=uIsl[i];if(I.z<=0.)continue;vec2 d=(w-I.xy)/I.z;d.y*=1.18;float r=length(d);H=max(H,1.-r+(fb(w*.012+I.w)-.5)*1.05+(fb(w*.045+I.w)-.5)*.3);}
-float tr=0.;if(H>.26){vec2 c=w*.075;vec2 ic=floor(c);float m=9.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=ic+vec2(x,y);vec2 o=vec2(h(g),h(g+7.7))*.8+.1;m=min(m,length(c-g-o)+h(g+3.)*.25);}tr=clamp(1.-m*1.25,0.,1.)*smoothstep(.26,.4,H)*step(.38,fb(w*.02+3.));}
+for(int i=0;i<8;i++){vec4 I=uIsl[i];if(I.z<=0.)continue;vec2 d=(w-I.xy)/I.z;d.y*=3.1;float r=length(d);H=max(H,1.-r+(fb(w*.012+I.w)-.5)*.34+(fb(w*.045+I.w)-.5)*.2);}
+H=min(H,-.012);float tr=0.;
 gl_FragColor=vec4(clamp(H*.5+.5,0.,1.),tr,fb(w*.09),1.);}`;
 const FS = `precision highp float;uniform vec2 uRes;uniform vec3 uCam;uniform float uT,uFog,uStorm,uRed,uBolt;uniform sampler2D uN,uTer;
 uniform vec4 uB[8];uniform vec4 uP[8];
@@ -29,9 +29,9 @@ vec3 moon=normalize(vec3(-.45,-.6,.62));
 float md=max(dot(nn,moon),0.);
 vec3 col=mix(sea*(.55+md*.9),ld*(.12+md*.62),land);
 float glint=pow(max(dot(nn,normalize(moon+vec3(0,0,1.))),0.),90.)*(1.-land);
-col+=vec3(.55,.75,.8)*glint*.34*smoothstep(.45,.75,b.z);
-float sh=-H;float fo=smoothstep(.16,.0,sh)*step(0.,sh)*smoothstep(.42,.62,.5+.5*sin(sh*60.+uT*1.1+b.z*7.)*.55+(c.z-.5)*.9);
-col+=vec3(.42,.6,.58)*fo*.34;
+col+=vec3(.55,.75,.8)*glint*.6*smoothstep(.45,.75,b.z);
+float sh=-H;float fo=smoothstep(.075,.0,sh)*step(0.,sh)*smoothstep(.42,.62,.5+.5*sin(sh*60.+uT*1.1+b.z*7.)*.55+(c.z-.5)*.9);
+col+=vec3(.42,.6,.58)*fo*.3;
 float wc=smoothstep(.7-uStorm*.05,.86,b.z*.6+c.z*.45)*(1.-land);col+=vec3(.4,.55,.56)*wc*(.12+uStorm*.2);
 vec3 lit=vec3(0.),vol=vec3(0.);
 for(int i=0;i<8;i++){vec4 B=uB[i],P=uP[i];if(P.y<=0.)continue;vec2 d=w-B.xy;float r=length(d);vec2 dir=vec2(cos(B.z),-sin(B.z));float al=dot(d,dir),pe=abs(d.x*dir.y-d.y*dir.x);
