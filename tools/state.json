@@ -25,13 +25,13 @@
   "myeongnyang": {
    "autoThumb": true,
    "shotAt": 1798165745274,
-   "sha": "e972dc9bb736fac0c9b747367a8463cf907a535a",
+   "sha": "99fa54bdf043bc2c75b4e109521e536b3e37912d",
    "title": "명량 1597"
   },
   "tangpyeong": {
    "autoThumb": true,
    "shotAt": 1798165745274,
-   "sha": "83fdad7a1ea527700d1db6553ce6c522459dd653",
+   "sha": "d7de2f3d8b91a92c4d9cfe0247b628789eb76814",
    "title": "탕평: 살아남기"
   },
   "korea-atlas": {
@@ -44,14 +44,14 @@
   "korean-war-1950": {
    "autoThumb": true,
    "shotAt": 1798165745274,
-   "sha": "d823abff7d8ff9ae0cbb8a0d4324f7ff2aea0b65",
+   "sha": "716ad49df70a72b539bcc5ee6987103fc51b435c",
    "title": "한국전쟁 1950",
    "intro": "한반도 전역에서 네 세력이 맞붙는 웹 3D 실시간 전략 게임. 역사 작전, 컴퓨터와 자유 전투, 방 코드로 2대2 함께 하기."
   },
   "last-one-out": {
    "autoThumb": true,
    "shotAt": 1798165745274,
-   "sha": "7a7a0d8785f140e11f14e78e30a8942df8adaf9f",
+   "sha": "d1b092aef36ad0eeda26f016a61bf6cc1eecb416",
    "title": "LAST ONE OUT",
    "intro": "불이 꺼진 마을 캔들웰을 다시 잇는 도트 액션 RPG입니다. 모두 여덟 장이고, 웹 브라우저에서 바로 합니다."
   },
@@ -65,7 +65,7 @@
   "typing": {
    "autoThumb": true,
    "shotAt": 1798249097559,
-   "sha": "ef5817b7033577bb2c52111691d804f366a9f08f",
+   "sha": "2c65cea7e3ff06450bf406ed42129e4f540f170a",
    "title": "타다닥! 키보드 파이터즈",
    "intro": "초등학생이 낱말, 노랫말, 긴 글을 치며 즐기는 한글 타자 게임입니다. 리듬 러너, 노래 무대, 보스 레이드, 타자 격투 네 가지가 있고, 내 타수가 주마다 얼마나 늘었는지 그래프로 볼 수 있습니다.",
    "shotSha": "f324aa3aee90ab994e0207457026dd3595bea112"
@@ -95,7 +95,7 @@
    "intro": "초등 5학년 역사 의사결정 게임 - 왕BTI, 내가 왕이라면 나는 어떤 왕일까?"
   },
   "select": {
-   "sha": "e3839091cea9ee7e9b5e18e9520a19f7918830e1",
+   "sha": "ecc550de54ddfa26e159872b436a1ad65d3e528e",
    "title": "선택: 마음이 머무는 갈래",
    "intro": "트롤리 딜레마와 철학사 딜레마를 다루는 도트 웹게임입니다. 어린이판과 어른판이 있습니다. 주인공 '지우'는 학교(어른판은 회사)에서 누구의 잘못도 아닌 갈등을 겪습니다. 그러다 낡은 게임 속 선로 위에서 선택을 거듭하며 \"내가 한 선택이 결국 나였다\"는 것을 알아 갑니다."
   },
