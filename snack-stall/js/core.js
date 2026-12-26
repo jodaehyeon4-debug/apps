@@ -7,9 +7,9 @@ export const IK = Object.keys(ING);
 // fill 든든함, sweet 달콤함(3이 으뜸), temp 1 따뜻함 -1 시원함
 export const DISH = {
   onigiri: { n: '주먹밥', p: 800, use: ['rice', 'gim'], fill: 3, sweet: 0, temp: 0, how: 'press' },
-  tteok: { n: '딸기떡', p: 1200, use: ['rice', 'berry'], fill: 2, sweet: 3, temp: 0, how: 'press' },
+  tteok: { n: '딸기떡', p: 1200, use: ['rice', 'berry'], fill: 2, sweet: 3, temp: 0, how: 'drop' },
   berrymilk: { n: '딸기우유', p: 1100, use: ['berry', 'milk'], fill: 1, sweet: 3, temp: -1, how: 'pour' },
-  latte: { n: '고구마라떼', p: 1100, use: ['potato', 'milk'], fill: 1, sweet: 3, temp: 1, how: 'pour' },
+  latte: { n: '고구마라떼', p: 1100, use: ['potato', 'milk'], fill: 1, sweet: 3, temp: 1, how: 'heat' },
   goguma: { n: '군고구마', p: 700, use: ['potato'], fill: 2, sweet: 2, temp: 1, how: 'oven' },
 };
 export const DK = Object.keys(DISH);
@@ -26,13 +26,13 @@ const C = (n, w, b, no) => Array.from({ length: n }, () => ({ w: w.split(' '), b
 export const DAYS = [
   { t: '첫째 날', wx: 'sun', wn: '맑음', ing: ['rice', 'gim', 'berry'], dish: ['onigiri', 'tteok'], pool: [C(5, 'fill', 1000), C(3, 'sweet', 1500)], len: 74, pat: 36, slots: 3, rival: 5000, mag: 0,
     clue: [[16, '오늘 우리 반 다섯 명이 소풍을 가. 많이 걸으니까 든든한 걸 사 줄 거야.'], [0, '소풍 가는 애들 용돈은 1,000원이래.'], [7, '떡 좋아하는 이웃 셋이 온다던데. 달콤한 걸 찾을 거야.']] },
-  { t: '둘째 날', wx: 'rain', wn: '비, 추움', ing: IK, dish: DK, pool: [C(4, 'warm', 1200), C(2, 'warm cheap', 800), C(1, 'warm', 1200, 'milk'), C(2, 'sweet', 1500), C(1, 'fill', 900)], len: 92, pat: 34, slots: 3, rival: 7000, mag: 1,
+  { t: '둘째 날', wx: 'rain', wn: '비, 추움', ing: IK, dish: DK, pool: [C(4, 'warm', 1200), C(2, 'warm cheap', 800), C(1, 'warm', 1200, 'milk'), C(2, 'sweet', 1500), C(1, 'fill', 900)], len: 92, pat: 34, slots: 3, rival: 7000, mag: 1, sp: [1, 0],
     clue: [[5, '하루 종일 비가 와. 손이 시려서 다들 따뜻한 것부터 찾을걸.'], [17, '우유를 못 먹는 손님도 있어. 고구마만 구워도 좋아해.'], [1, '비 오는 날에도 달콤한 걸 찾는 손님은 두 명쯤 있더라.']] },
-  { t: '셋째 날', wx: 'sun', wn: '바람', ing: IK, dish: DK, price: { berry: 600 }, stock: { berry: 3 }, road: 1, pool: [C(3, 'fill', 1000), C(3, 'sweet', 1300), C(2, 'warm sweet', 1200), C(2, 'warm cheap', 900), C(1, 'cool', 1500)], len: 98, pat: 31, slots: 4, rival: 7500, mag: 1,
+  { t: '셋째 날', wx: 'sun', wn: '바람', ing: IK, dish: DK, price: { berry: 600 }, stock: { berry: 3 }, road: 1, pool: [C(3, 'fill', 1000), C(3, 'sweet', 1300), C(2, 'warm sweet', 1200), C(2, 'warm cheap', 900), C(1, 'cool', 1500)], len: 98, pat: 31, slots: 4, rival: 7500, mag: 1, sp: [1, 1],
     clue: [[11, '산길이 막혀서 딸기가 거의 안 들어왔어. 값도 두 배야.'], [7, '달콤한 게 꼭 딸기여야 하는 건 아니지. 고구마라떼도 달잖아.'], [16, '오늘 체육 대회야. 든든한 걸 찾는 애가 셋은 돼.']] },
-  { t: '넷째 날', wx: 'sun', wn: '볕이 뜨거움', ing: IK, dish: DK, price: { berry: 200 }, pool: [C(4, 'cool', 1300), C(3, 'potato', 1200), C(3, 'fill', 1000), C(2, 'sweet', 1500, 'milk')], len: 102, pat: 29, slots: 4, rival: 11000, mag: 2,
+  { t: '넷째 날', wx: 'sun', wn: '볕이 뜨거움', ing: IK, dish: DK, price: { berry: 200 }, pool: [C(4, 'cool', 1300), C(3, 'potato', 1200), C(3, 'fill', 1000), C(2, 'sweet', 1500, 'milk')], len: 102, pat: 29, slots: 4, rival: 11000, mag: 2, sp: [1, 2], sale: 1,
     clue: [[4, '볕이 뜨거워서 시원한 걸 찾는 손님이 많겠어.'], [18, '딸기 마을 사람 셋이 놀러 와. 자기 마을에 없는 고구마를 먹고 싶대.'], [11, '길을 고쳤어! 딸기가 듬뿍 들어와서 오늘은 값이 싸.']] },
-  { t: '큰 장날', wx: 'sun', wn: '맑음', ing: IK, dish: DK, pool: [C(4, 'fill', 1000), C(2, 'cheap', 800), C(3, 'sweet', 1500), C(2, 'warm sweet', 1200), C(2, 'cool', 1400), C(2, 'warm', 1200)], len: 118, pat: 27, slots: 4, rival: 14500, mag: 2,
+  { t: '큰 장날', wx: 'sun', wn: '맑음', ing: IK, dish: DK, pool: [C(4, 'fill', 1000), C(2, 'cheap', 800), C(3, 'sweet', 1500), C(2, 'warm sweet', 1200), C(2, 'cool', 1400), C(2, 'warm', 1200)], len: 118, pat: 27, slots: 4, rival: 14500, mag: 2, sp: [2, 2], sale: 1,
     clue: [[8, '온 마을이 다 와. 찾는 것도 저마다 달라!'], [13, '전부 다 만들 재료는 수레에 안 들어가. 무엇을 뺄지 정해야 해.'], [23, '오늘은 내가 이긴다. 한눈팔면 네 손님은 다 우리 가게로 온다!']] },
 ];
 // 끝없는 장날에 돌아가며 생기는 일
@@ -47,15 +47,15 @@ export function dayOf(i, seed = 1) {
   if (i < 5) return DAYS[i];
   const r = rng(seed * 131 + i * 977), e = EV[r() * EV.length | 0], n = Math.min(18, 11 + (i - 5)), big = Math.round(n * .45), pool = [C(big, ...SPEC[e.big])], etc = Object.keys(SPEC).filter(k => k != e.big);
   for (let k = big; k < n; k++) pool.push(C(1, ...SPEC[etc[r() * etc.length | 0]]));
-  return { t: `장사 ${i + 1}일째`, wx: e.wx, wn: e.wn, ing: IK, dish: DK, price: e.price, stock: e.stock, pool, len: 60 + n * 3.6, pat: Math.max(15, 27 - (i - 4) * 1.1), slots: 4, rival: 13000 + (i - 5) * 1200, mag: 2, endless: 1, clue: [[8, e.s], [11, e.s2 || '재료 값은 어제와 비슷해.'], [23, `손님을 세 번 뺏기면 네 장사는 끝이다! 오늘 손님은 ${n}명이야.`]] };
+  return { t: `장사 ${i + 1}일째`, wx: e.wx, wn: e.wn, ing: IK, dish: DK, price: e.price, stock: e.stock, pool, len: 60 + n * 3.6, pat: Math.max(15, 27 - (i - 4) * 1.1), slots: 4, sp: [2, 2], sale: 1, rival: 13000 + (i - 5) * 1200, mag: 2, endless: 1, clue: [[8, e.s], [11, e.s2 || '재료 값은 어제와 비슷해.'], [23, `손님을 세 번 뺏기면 네 장사는 끝이다! 오늘 손님은 ${n}명이야.`]] };
 }
 // 가게 물건: ad 광고 문구, tr 써 본 이웃의 말, tag 이 물건이 잘 맞는 기준
 export const GOODS = {
   vinyl: { n: '비닐 천막', p: 600, ad: '비가 와도 끄떡없어요!', tr: '싸긴 한데 비를 한 번 맞으니까 찢어졌어. 비가 오다 말면 괜찮고.', tag: '값' },
   canvas: { n: '천 천막', p: 1800, ad: '손으로 꿰맨 두꺼운 천', tr: '비를 여러 번 맞아도 멀쩡해. 지금도 쓰고 있어.', tag: '튼튼함' },
   pretty: { n: '딸기 무늬 천막', p: 3600, ad: '모두가 돌아보는 예쁜 천막', tr: '튼튼하고, 예쁘다고 덤을 주는 손님도 있어. 대신 재료 살 돈이 빠듯해지더라.', tag: '모양' },
-  mould: { n: '주먹밥 틀', p: 900, ad: '꾹 한 번이면 완성!', tr: '주먹밥이랑 딸기떡을 정말 한 번에 만들어. 음료에는 못 써.', tag: '쓸모' },
-  mixer: { n: '자동 믹서', p: 1600, ad: '음료 가게의 필수품', tr: '딸기우유랑 라떼가 눈금에 딱 맞게 나와. 음료를 안 팔면 쓸 일이 없어.', tag: '쓸모' },
+  mould: { n: '주먹밥 틀', p: 900, ad: '꾹 한 번이면 완성!', tr: '주먹밥은 꾹 한 번이면 되고, 딸기떡은 딸기가 가운데에 딱 멈춰. 음료에는 못 써.', tag: '쓸모' },
+  mixer: { n: '자동 믹서', p: 1600, ad: '음료 가게의 필수품', tr: '딸기우유랑 라떼가 한 번 눌러서 딱 맞게 나와. 음료를 안 팔면 쓸 일이 없어.', tag: '쓸모' },
   brazier2: { n: '두 칸 화로', p: 1200, ad: '두 개씩 구워요', tr: '고구마 두 개를 같이 구우니까 추운 날에 편해.', tag: '쓸모' },
   chair: { n: '기다림 의자', p: 1200, ad: '앉으면 마음도 느긋', tr: '앉아서 기다리니까 손님이 훨씬 오래 기다려 줘.', tag: '쓸모' },
   flyer: { n: '전단지 한 묶음', p: 700, ad: '손님이 두 배로 늘어요!', tr: '두 배는 무슨, 다음 날 손님이 두 명 더 왔어. 하루 쓰면 끝이야.', tag: '값', once: 1 },
@@ -88,10 +88,12 @@ export class Day {
     let q = shuffle(D.pool.flat().map(c => ({ ...c })), r); const tent = o.canvas || o.pretty;
     let more = (o.flyer ? 2 : 0) + (o.bell ? 1 : 0); while (more-- > 0) q.push({ ...q[r() * D.pool.flat().length | 0] });
     this.noTent = 0; if (D.wx == 'rain' && !tent && !o.vinyl) { const n = Math.ceil(q.length * .6); this.noTent = q.length - n; q = q.slice(0, n); }
+    const sp = D.sp || [0, 0], ix = shuffle(q.map((_, i) => i).slice(1), r); ix.slice(0, sp[0]).forEach(i => q[i].rush = 1); ix.slice(sp[0], sp[0] + sp[1]).forEach(i => { q[i].two = 1; q[i].left = 2; });
+    if (S.day == 0 && !S.log.length) { const i = q.findIndex(c => c.w[0] == 'fill'); [q[0], q[i]] = [q[i], q[0]]; }
     const who = shuffle(Array.from({ length: 23 }, (_, i) => i), r), gap = D.len / q.length; q.forEach((c, i) => { c.v = who[i % 23]; c.at = i ? 1 + gap * (i - .3 + r() * .5) : .6; c.id = i; });
     this.extra = 0; this.came = 0; this.q = q; this.total = q.length; this.t = 0; this.pat = D.pat * (o.chair ? 1.4 : 1) * (S.relax ? 2.2 : 1); this.slots = Array(D.slots).fill(null); this.tray = []; this.oven = Array(o.brazier2 ? 2 : 1).fill(null);
     this.extra += this.noTent * 600; this.sales = 0; this.tips = 0; this.combo = 0; this.best = 0; this.sold = {}; this.hearts = [0, 0, 0, 0]; this.miss = [];  this.stolen = 0; this.burnt = 0; this.over = false; this.rip = D.wx == 'rain' && o.vinyl && !tent ? D.len * .62 : 0;
-    this.mag = null; this.mags = o.scare ? [] : Array.from({ length: D.mag }, (_, i) => D.len * (.25 + .4 * i + r() * .2));
+    this.saleAt = D.sale ? D.len * (.35 + r() * .2) : 0; this.sale = 0; this.sampled = 0; this.asked = 0; this.mag = null; this.mags = o.scare ? [] : Array.from({ length: D.mag }, (_, i) => D.len * (.25 + .4 * i + r() * .2));
   }
   // 감투네도 손님을 받을 때마다 조금씩 번다
   get rival() { return Math.round(this.D.rival * Math.min(1, this.came / Math.max(1, this.total - (this.torn || 0))) / 50) * 50 + this.extra; }
@@ -103,19 +105,22 @@ export class Day {
   ovenState(o) { return !o ? '' : o.t < 7 ? 'raw' : o.t < (this.S.relax ? 30 : 16) ? 'done' : 'burnt'; }
   take(i) { const o = this.oven[i], s = this.ovenState(o); if (s == 'burnt') { this.oven[i] = null; this.burnt++; return 'burnt'; } if (s == 'done') { if (this.full) return 'full'; this.oven[i] = null; this.tray.push({ k: 'goguma', q: o.t < 11 ? 1 : 0 }); return 'done'; } return s; }
   serve(ti, si) {
-    const it = this.tray[ti], c = this.slots[si]; if (!it || !c || c.out) return null; const r = rate(it.k, c); if (!r.h) { c.p = Math.max(1, c.p - this.pat * .12); this.combo = 0; return { ...r, c }; }
-    this.tray.splice(ti, 1); const fast = c.p / this.pat > .55; this.combo = r.h == 3 ? this.combo + 1 : 0; this.best = Math.max(this.best, this.combo);
-    const o = this.S.own; let tip = 0; if (r.h == 3) tip = (it.q ? 100 : 0) + (fast ? 50 : 0) + Math.min(5, this.combo - 1) * 50 + (o.sign ? 50 : 0) + (o.pretty ? 50 : 0);
-    const pay = DISH[it.k].p; this.sales += pay; this.tips += tip; this.hearts[r.h]++; this.sold[it.k] = (this.sold[it.k] || 0) + 1; this.S.met[c.v] = 1; this.leave(si, 'ok'); return { ...r, c, pay, tip, combo: this.combo, k: it.k };
+    const it = this.tray[ti], c = this.slots[si]; if (!it || !c || c.out) return null; const r = rate(it.k, c); if (!r.h) { c.p = Math.max(1, c.p - c.m * .12); this.combo = 0; return { ...r, c }; }
+    this.tray.splice(ti, 1); const fast = c.p / c.m > .55; this.combo = r.h == 3 ? this.combo + 1 : 0; this.best = Math.max(this.best, this.combo);
+    const o = this.S.own; let tip = 0; if (r.h == 3) tip = (it.q ? 100 : 0) + (fast ? 50 : 0) + Math.min(5, this.combo - 1) * 50 + (o.sign ? 50 : 0) + (o.pretty ? 50 : 0); if (c.rush && r.h >= 2) tip += 300;
+    const pay = DISH[it.k].p; this.sales += pay; this.tips += tip; this.hearts[r.h]++; this.sold[it.k] = (this.sold[it.k] || 0) + 1; this.S.met[c.v] = 1; const more = c.two && --c.left > 0; if (more) c.p = Math.max(c.p, c.m * .8); else this.leave(si, 'ok'); return { ...r, c, pay, tip, combo: this.combo, k: it.k, more };
   }
-  lose(si, why) { const c = this.slots[si]; if (!c || c.out) return; this.miss.push({ v: c.v, w: c.w, why }); this.extra += Math.min(c.b, 1000); if (why == 'late') this.combo = 0; this.leave(si, why); this.on('lost', { c, si, why }); }
+  lose(si, why) { const c = this.slots[si]; if (!c || c.out) return; this.miss.push({ v: c.v, w: c.w, no: c.no, b: c.b, why }); this.extra += Math.min(c.b, 1000); if (why == 'late') this.combo = 0; this.leave(si, why); this.on('lost', { c, si, why }); }
   leave(si, how) { const c = this.slots[si]; c.out = how; c.ot = 1.5; }
+  // 감투네 반값 행사: 간식 하나를 시식으로 내놓으면 끝난다
+  sample(ti) { if (this.sale <= 0 || !this.tray[ti]) return false; this.tray.splice(ti, 1); this.sale = 0; this.sampled++; this.slots.forEach(c => { if (c && !c.out) c.p = Math.min(c.m, c.p + c.m * .3); }); return true; }
   update(dt) {
-    if (this.over) return; this.t += dt; const wait = this.slots.some(c => c && !c.out);
+    if (this.over) return; if (this.frozen) { if (!this.slots.some(Boolean) && this.q.length) { const c = this.q.shift(); this.came++; c.p = c.m = this.pat; this.slots[0] = c; this.on('come', { c, si: 0 }); } this.oven.forEach(o => { if (o) o.t += dt; }); this.slots.forEach((c, i) => { if (c?.out && (c.ot -= dt) <= 0) { this.slots[i] = null; this.on('gone', { si: i }); this.frozen = 0; } }); return; } this.t += dt;
+    if (this.saleAt && this.t > this.saleAt && this.slots.some(c => c && !c.out)) { this.saleAt = 0; this.sale = 12; this.on('sale', {}); } if (this.sale > 0) { this.sale -= dt; if (this.sale <= 0) this.on('saleend', {}); } const wait = this.slots.some(c => c && !c.out);
     if (this.rip && this.t > this.rip) { this.rip = 0; const n = Math.ceil(this.q.length * .5); this.torn = n; this.q.splice(this.q.length - n, n).forEach(c => this.extra += 600); this.on('rip', { n }); }
     if (!wait && this.q.length && this.q[0].at > this.t + .8) { const d = this.q[0].at - this.t - .8; this.q.forEach(c => c.at -= d); }
-    if (this.q.length && this.q[0].at <= this.t) { const f = this.slots.map((c, i) => c ? -1 : i).filter(i => i >= 0); if (f.length) { const c = this.q.shift(), si = f[0]; this.came++; c.p = this.pat; this.slots[si] = c; this.on('come', { c, si }); } }
-    this.slots.forEach((c, i) => { if (!c) return; if (c.out) { c.ot -= dt; if (c.ot <= 0) { this.slots[i] = null; this.on('gone', { si: i }); } return; } c.p -= dt; if (c.p <= 0) this.lose(i, 'late'); });
+    if (this.q.length && this.q[0].at <= this.t) { const f = this.slots.map((c, i) => c ? -1 : i).filter(i => i >= 0); if (f.length) { const c = this.q.shift(), si = f[0]; this.came++; c.p = c.m = this.pat * (c.rush ? .6 : 1); this.slots[si] = c; this.on('come', { c, si }); } }
+    this.slots.forEach((c, i) => { if (!c) return; if (c.out) { c.ot -= dt; if (c.ot <= 0) { this.slots[i] = null; this.on('gone', { si: i }); } return; } c.p -= dt * (this.sale > 0 ? 1.9 : 1); if (c.p <= 0) this.lose(i, 'late'); });
     this.oven.forEach((o, i) => { if (!o) return; const a = this.ovenState(o); o.t += dt; const b = this.ovenState(o); if (a != b) this.on('oven', { i, s: b }); });
     if (this.mags.length && this.t > this.mags[0]) { this.mags.shift(); const k = ['berry', 'potato', 'rice'].find(k => this.S.stock[k] > 0); if (k) { this.mag = { k, t: 6 }; this.on('mag', this.mag); } }
     if (this.mag) { this.mag.t -= dt; if (this.mag.t <= 0) { const k = this.mag.k; if (this.S.stock[k] > 0) { this.S.stock[k]--; this.stolen++; } this.mag = null; this.on('steal', { k }); } }
@@ -134,3 +139,12 @@ export class Day {
 export function offers(S) {
   if (S.day < 4) return SHOPS[S.day].filter(k => !S.own[k]); const r = rng(S.seed + S.day * 31), a = shuffle(Object.keys(GOODS).filter(k => !S.own[k] && !(k == 'vinyl' && (S.own.canvas || S.own.pretty)) && !(k == 'canvas' && S.own.pretty)), r); return a.slice(0, 4);
 }
+
+// 칭호: 닷새를 마치면 해낸 것을 모은다
+export const TITLES = [
+  ['full', '닷새 모두 이긴 가게', '감투네를 다섯 번 이기기', (S, L) => L.filter(l => l.win).length == 5], ['clean', '버리지 않는 가게', '재료와 간식을 하나도 안 버린 날 네 번', (S, L) => L.filter(l => l.star[2]).length >= 4],
+  ['combo', '번개손', '열두 번 연달아 딱 맞게 주기', (S, L) => L.some(l => l.best >= 12)], ['kind', '아무도 안 돌려보내는 가게', '놓친 손님 없는 날 세 번', (S, L) => L.filter(l => !l.miss.length).length >= 3],
+  ['ask', '꼼꼼한 소비자', '물건 이야기를 여덟 번 묻기', S => (S.asks || 0) >= 8], ['maker', '생산자의 친구', '재료 다섯 가지가 온 길을 모두 보기', S => S.jobs.length >= 5],
+  ['thrift', '알뜰한 주인', '저녁 가게에서 두 번 넘게 돈을 아끼기', (S, L) => L.filter(l => l.crit && !l.buy).length >= 2], ['rich', '큰손', '닷새 동안 20,000원 모으기', S => (S.total || 0) >= 20000],
+];
+export const titlesOf = S => { const L = S.log.slice(0, 5).filter(Boolean); return TITLES.filter(t => t[3](S, L)).map(t => t[0]); };
