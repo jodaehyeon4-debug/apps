@@ -2,7 +2,7 @@
 import { LANDS } from './words.js'; import { $, h, img, btn } from './ui.js'; import { say, hush, koVoice, fx } from './audio.js'; import { soundMove } from './writer.js'; import { isHan } from './hangul.js';
 const ES = ['shoot', 'wall', 'bite', 'freeze', 'lob', 'spread', 'push', 'dash', 'heal', 'pierce'], IS = ['robot', 'brick', 'croc', 'ice', 'peach', 'kite', 'slide', 'taxi', 'angel', 'feather'];
 const enc = l => btoa(String.fromCharCode(...new TextEncoder().encode(l.join(',')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), clean = t => [...new Set(t.split(/[\s,]+/).filter(w => w && w.length <= 6 && [...w].every(isHan)))].slice(0, 10);
-export function ownWords() { const m = location.hash.match(/^#w=([\w-]+)/); if (!m) return null; try { const l = clean(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); return l.length ? l.map((w, i) => ({ id: 'u' + i, w, p: null, i: IS[i], e: ES[i], custom: 1 })) : null; } catch { return null; } }
+export function ownWords() { const m = location.hash.match(/^#w=([\w-]+)/); if (!m) return null; try { const l = clean(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); return l.length ? l.map((w, i) => ({ id: 'u' + i, w, p: null, i: 'memo', e: ES[i], custom: 1 })) : null; } catch { return null; } }
 let tab = 0, land = 0, kind = 's', list = '';
 export function teacher(show, home) {
   hush(); const w = h('div', 'tch'), t = h('div', 'tabs'), re = () => teacher(show, home); ['교실에서 불러 주기', '급수표와 공책 인쇄', '우리 반 낱말로 놀기'].forEach((n, i) => t.append(btn(n, () => { tab = i; re(); }, i === tab ? 'on' : '')));

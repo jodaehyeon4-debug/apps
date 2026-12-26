@@ -1,3 +1,4 @@
+import { FORMS } from './forms.js'; import { sound } from './hangul.js';
 // 낱말 60개. w 글자, p 표준 발음, s 들려주는 문장(낱말은 그대로 들어감), i 그림, e 싸움 능력, h 힌트(글, 들려줄 말), x 소리가 같거나 비슷한 다른 낱말
 export const LANDS = [
   { id: 'play', n: '놀이터', rule: '받침이 이사 가요', say: '받침 뒤에 ㅇ이 오면, 받침이 ㅇ 자리로 옮겨 가서 소리 나요. 쓸 때는 받침을 제자리에 써요.', w: [
@@ -72,5 +73,6 @@ export const LANDS = [
     { w: '설날', p: '설랄', s: '설날에 세배를 해요', i: 'pouch', e: 'heal', h: ['설 + 날', '설. 날. 설랄'] },
     { w: '해돋이', p: '해도지', s: '바다에서 해돋이를 봐요', i: 'sunrise', e: 'beam', h: ['해 + 돋다 → 해돋이', '해가 돋따. 해도지'] }],
     sent: [['설날에 같이 놀아요', '설라레 가치 노라요'], ['우표를 같이 붙여요', '우표를 가치 부처요']] }];
-LANDS.forEach((l, a) => l.w.forEach((o, b) => { o.id = a * 10 + b; o.land = a; }));
+// forms: 원래 낱말과 변신 낱말 두 개. k는 목소리 번호(기록은 모두 원래 낱말 id에 쌓인다)
+LANDS.forEach((l, a) => l.w.forEach((o, b) => { o.id = a * 10 + b; o.land = a; o.k = String(o.id); o.forms = [o, ...FORMS[o.w].map(([w, s, h, i, x], n) => ({ w, s, h: [h], x, p: sound(w), i: i || o.i, e: o.e, id: o.id, land: a, k: o.id + 'ab'[n], base: o }))]; }));
 export const WORDS = LANDS.flatMap(l => l.w), byW = Object.fromEntries(WORDS.map(o => [o.w, o]));

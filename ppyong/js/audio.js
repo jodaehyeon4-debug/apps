@@ -6,8 +6,9 @@ export function vol() { if (sfx) sfx.gain.value = S.set.sfx ? .5 : 0; if (voice)
 export function music(n) { if (n === bgmName) return; bgmName = n; if (!n) { bgm.pause(); return; } bgm.src = `assets/bgm/${n}.mp3`; if (S.set.bgm) bgm.play().catch(() => { }); }
 const duck = on => { if (S.set.bgm) bgm.volume = on ? .07 : .22; };
 document.addEventListener('visibilitychange', () => { if (document.hidden) bgm.pause(); else if (bgmName && S.set.bgm && C) bgm.play().catch(() => { }); });
+// v0~v5 곳마다, v0x~v5x 변신 낱말, vn 이야기
 export const loadPack = a => packs[a] ||= fetch(`assets/v/v${a}.bin`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => { const n = new DataView(b).getUint32(0, true); return { ix: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), b, o: 4 + n }; }).catch(() => { packs[a] = null; return null; });
-const landOf = k => /^[qr]/.test(k) ? +k[1] : +k.slice(1) / 10 | 0;
+const landOf = k => k[0] === 'n' || k[0] === 'e' ? 'n' : /^[qr]/.test(k) ? +k[1] : (parseInt(k.slice(1)) / 10 | 0) + (/[ab]$/.test(k) ? 'x' : '');
 async function clip(k) { if (bufs[k]) return bufs[k]; const p = await loadPack(landOf(k)); if (!p || !p.ix[k] || !C) return null; const [o, n] = p.ix[k]; try { return bufs[k] = await C.decodeAudioData(p.b.slice(p.o + o, p.o + o + n)); } catch { return null; } }
 const stopVoice = () => { try { cur?.stop(); } catch { } cur = null; };
 export function hush() { tok++; stopVoice(); duck(false); window.speechSynthesis?.cancel(); }

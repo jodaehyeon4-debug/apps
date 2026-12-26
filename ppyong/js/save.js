@@ -1,5 +1,5 @@
 // 이 기기에만 남는 기록(이름은 묻지 않는다)
-const K = 'ppyong1', D = () => ({ star: {}, w: {}, prank: {}, set: { bgm: true, sfx: true, lv: 1 }, best: 0, pen: 0, deck: [], seen: {} });
+const K = 'ppyong1', D = () => ({ star: {}, w: {}, prank: {}, set: { bgm: true, sfx: true, lv: 1 }, best: 0, pen: 0, deck: [], seen: {}, forms: {}, intro: 0, end: 0 });
 let raw = null; try { raw = JSON.parse(localStorage.getItem(K)); } catch { }
 export const S = Object.assign(D(), raw || {}); S.set = { ...D().set, ...S.set };
 export const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch { } };

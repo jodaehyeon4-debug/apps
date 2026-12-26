@@ -18,8 +18,9 @@ const cells = t => [...t.replace(/ /g, '')];
 export function openWriter(o) {
   const w = o.word, text = w ? w.w : o.sent[0], T = cells(text), pad = new Pad(T.length); W = { o, pad, T, miss: 0, hint: false, busy: false, text };
   box.innerHTML = ''; box.className = 'on ' + (w ? T.length < 4 ? 'short' : '' : 'long'); document.body.classList.add('writing');
+  if (w?.base && !o.title) o.title = '변신 낱말';
   const L = h('div', 'w-paper'), R = h('div', 'w-keys'), head = h('div', 'w-head'), said = w ? w.s ? w.s.split(w.w) : null : null;
-  const listen = W.listen = () => w ? w.custom ? say({ say: w.w }, .5, { say: w.w, rate: .7 }) : say('w' + w.id, .35, 's' + w.id) : say(o.sent[2]);
+  const listen = W.listen = () => w ? w.custom ? say({ say: w.w }, .5, { say: w.w, rate: .7 }) : say('w' + w.k, .35, 's' + w.k) : say(o.sent[2]);
   const b1 = h('button', 'b snd', `${img('speaker')}<span>다시 듣기</span>`); b1.onclick = listen;
   const b2 = h('button', 'b hint', `${img('glass')}<span>힌트</span>`); b2.onclick = () => { if (W.busy) return; W.hint = true; showHint(); };
   const x = h('button', 'b w-x', '그만'); x.onclick = () => close(true); head.append(b1, ...(w?.h || !w ? [b2] : []), x);
@@ -36,19 +37,19 @@ function press(j) { if (!W || W.busy) return; if (W.pad.put(j)) { fx('key'); if 
 function back() { if (!W || W.busy) return; W.pad.back(); fx('tap'); draw(); }
 const shake = e => { e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); };
 function note(html, c = '') { W.msg.className = 'w-msg on ' + c; W.msg.innerHTML = html; }
-async function showHint() { const { o } = W, w = o.word; if (!w) { W.guide = true; note('흐린 글자를 보고 써 봐요.'); draw(); return W.listen(); } if (!w.h) { W.guide = true; draw(); return; } note(`${img('glass')} <b>${w.h[0]}</b>`, 'h'); await say('h' + w.id); }
+async function showHint() { const { o } = W, w = o.word; if (!w) { W.guide = true; note('흐린 글자를 보고 써 봐요.'); draw(); return W.listen(); } if (!w.h) { W.guide = true; draw(); return; } note(`${img('glass')} <b>${w.h[0]}</b>`, 'h'); await say('h' + w.k); }
 async function check() {
   if (!W || W.busy) return; const me = W, { pad, T, o } = W, w = o.word; if (!pad.full()) { shake(W.grid); note('빈칸을 모두 채워요.'); return; }
   const got = pad.text(), want = T.join(''), r = w && !w.custom ? rec(w.id) : { ok: 0, first: 0, miss: 0 };
   if (got === want) {
-    W.busy = true; const g = W.miss === 0 && !W.hint ? 3 : W.miss < 2 ? 2 : 1; r.ok++; if (g === 3) r.first++; save(); hush(); fx(g === 3 ? 'good' : 'ok'); me.grid.classList.add('win'); [...me.grid.querySelectorAll('.sq')].forEach((e, i) => e.style.animationDelay = i * 50 + 'ms'); note(g === 3 ? '<b>한 번에 맞혔어요!</b>' : '<b>맞았어요!</b>', 'g'); await wait(o.mode === 'drill' ? 900 : 620); if (W !== me) return; close(false); o.done?.(g); return;
+    W.busy = true; const g = W.miss === 0 && !W.hint ? 3 : W.miss < 2 ? 2 : 1; r.ok++; if (g === 3) r.first++; save(); hush(); fx(g === 3 ? 'good' : 'ok'); me.grid.classList.add('win'); [...me.grid.querySelectorAll('.sq')].forEach((e, i) => e.style.animationDelay = i * 50 + 'ms'); note(g === 3 ? '<b>한 번에 맞혔어요!</b>' : '<b>맞았어요!</b>', 'g'); await wait(o.mode === 'drill' ? 900 : 620); if (W !== me) return; if (o.letters) o.letters([...me.grid.querySelectorAll('.sq')].map((e, i) => { const r = e.getBoundingClientRect(); return { t: T[i], x: r.left + r.width / 2, y: r.top + r.height / 2, s: r.width }; })); close(false); o.done?.(g); return;
   }
   W.busy = true; W.miss++; r.miss++; save(); fx('bad'); const same = [...got].map((c, i) => c === T[i]), sq = [...W.grid.querySelectorAll('.sq')]; sq.forEach((e, i) => { if (!same[i]) { e.classList.add('no'); shake(e); } });
   const x = w?.x?.[got], full = w ? got : null, snd = w ? sound(got) : '', like = w && snd === w.p; let html;
   if (x) { if (x[0]) S.prank[got] = 1; save(); html = `${x[0] ? img(x[0]) : ''}<span><b>'${got}'</b>${x[0] ? josa(got) + ' 나왔어요! ' : ' 말고 다른 낱말이에요. '}${x[1]}</span>`; o.wrong?.(got, x[0]); } else if (like) { html = `${img('dizzy')}<span>소리는 <b>[${snd}]</b>로 똑같아요. 그런데 글자가 달라요.</span>`; o.wrong?.(got, 'boom'); } else html = w ? `${img('dizzy')}<span>'${full}'라고 썼어요. 소리를 다시 잘 들어 봐요.</span>` : `${img('dizzy')}<span>빨간 칸을 고쳐요.</span>`;
   note(html, 'x' + (x && x[0] ? ' big' : '')); await wait(x ? 3400 : like ? 2300 : 1900); if (W !== me) return;
   sq.forEach(e => e.classList.remove('no')); same.forEach((s, i) => { pad.lock[i] = s; if (!s) pad.c[i] = ['', '', '']; }); pad.k = Math.max(0, same.indexOf(false));
-  if (W.miss >= 2) { if (w && !w.custom) { W.guide = true; const m = soundMove(w.w, w.p, { speak: () => say('h' + w.id) }); W.msg.className = 'w-msg on m'; W.msg.innerHTML = ''; W.msg.append(m); } else { W.guide = true; W.listen(); } W.busy = false; draw(); return; }
+  if (W.miss >= 2) { if (w && !w.custom) { W.guide = true; const m = soundMove(w.w, w.p, { speak: () => say('h' + w.k) }); W.msg.className = 'w-msg on m'; W.msg.innerHTML = ''; W.msg.append(m); } else { W.guide = true; W.listen(); } W.busy = false; draw(); return; }
   W.busy = false; draw(); if (w?.h) showHint(); else W.listen();
 }
 const josa = t => split(t.at(-1))[2] ? '이' : '가';

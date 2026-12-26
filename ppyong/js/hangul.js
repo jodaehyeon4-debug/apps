@@ -57,7 +57,7 @@ export function sound(word) {
     if (nx[0] === 'ㅎ') { const d = F2i[f], m = d ? d[1] : f, e = ASP[END[m] || m]; if (e && m !== 'ㅎ') { a[2] = d ? d[0] : ''; nx[0] = nx[1] === 'ㅣ' && (m === 'ㄷ' || m === 'ㅈ') || m === 'ㅈ' ? 'ㅊ' : e; continue; } }
     if ('ㅎㄶㅀ'.includes(f)) { const r = f === 'ㄶ' ? 'ㄴ' : f === 'ㅀ' ? 'ㄹ' : ''; if (ASP[nx[0]]) { a[2] = r; nx[0] = ASP[nx[0]]; continue; } if (nx[0] === 'ㅅ') { a[2] = r; nx[0] = 'ㅆ'; continue; } }
     let e = END[f] || f; if (f === 'ㄼ' && a[0] === 'ㅂ' && a[1] === 'ㅏ') e = 'ㅂ'; if (f === 'ㄺ' && verb && nx[0] === 'ㄱ') e = 'ㄹ';
-    if ('ㄱㄷㅂ'.includes(e) || verb && 'ㄵㄼㄾㄻ'.includes(f)) nx[0] = TENSE[nx[0]] || nx[0];
+    if ('ㄱㄷㅂ'.includes(e) || f === 'ㄵ' || verb && 'ㄼㄾㄻ'.includes(f)) nx[0] = TENSE[nx[0]] || nx[0];
     if (nx[0] === 'ㄴ' || nx[0] === 'ㅁ') e = NAS[e] || e;
     if (nx[0] === 'ㄹ' && NAS[e]) { e = NAS[e]; nx[0] = 'ㄴ'; }
     if (e === 'ㄴ' && nx[0] === 'ㄹ') e = 'ㄹ'; if (e === 'ㄹ' && nx[0] === 'ㄴ') nx[0] = 'ㄹ';
