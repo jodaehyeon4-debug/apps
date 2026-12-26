@@ -12,7 +12,7 @@ export function wake() {
   music = ac.createGain(); music.gain.value = .5; music.connect(master);
   const n = noise(4), f = ac.createBiquadFilter(), g = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain();
   n.loop = true; f.type = 'lowpass'; f.frequency.value = 420; g.gain.value = .07; l.frequency.value = .11; lg.gain.value = .035; l.connect(lg); lg.connect(g.gain); n.connect(f); f.connect(g); g.connect(master); n.start(); l.start();
-  timer = setInterval(tick, 60); next = ac.currentTime + .1;
+  loadVoice(); timer = setInterval(tick, 60); next = ac.currentTime + .1;
 }
 document.addEventListener('visibilitychange', () => { if (!ac) return; document.hidden ? ac.suspend() : ac.resume(); });
 function noise(sec) { const b = ac.createBuffer(1, ac.sampleRate * sec, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = ac.createBufferSource(); s.buffer = b; return s; }
@@ -49,6 +49,20 @@ export function sfx(k, x = 0) {
     radio: () => { hiss(t, .12, .08, 2400, 2000, 4); tone(988, t + .08, .09, .07, 'square'); tone(1318, t + .18, .12, .07, 'square'); },
     win: () => [0, 4, 7, 12, 7, 12, 16].forEach((n, i) => tone(NOTE(60 + n), t + i * .12, .7, .15, 'triangle')),
     lose: () => [0, -2, -5, -9].forEach((n, i) => tone(NOTE(57 + n), t + i * .22, .7, .16, 'triangle')),
+    thunder: () => { hiss(t + .12, .3, .5, 2400, 300, .5); hiss(t + .25, 2.2, .5, 240, 60, .6); },
     slow: () => tone(700, t, .5, .1, 'sine', 230),
   })[k]?.();
 }
+
+/* 무전 목소리: 한 파일을 잘라 씀 */
+let clips, buf, queue = 0; const HIGH = ['연락선', '우편선', '귤배', '병원선'];
+async function loadVoice() { if (clips) return; clips = {}; try { const [j, a] = await Promise.all([fetch('audio/radio.json').then(r => r.json()), fetch('audio/radio.mp3').then(r => r.arrayBuffer())]); buf = await ac.decodeAudioData(a); clips = j; } catch (e) { clips = {}; } }
+export function voice(name, a) {
+  if (!ac || !on) return; if (!buf) { loadVoice(); return; }
+  const t = Math.max(ac.currentTime + .28, queue); if (t > ac.currentTime + 3.2) return;
+  const list = name === '등대지기' ? ['keeper'] : [name, (HIGH.includes(name) ? 'F2_' : 'M2_') + a]; let at = t;
+  const hp = ac.createBiquadFilter(), lp2 = ac.createBiquadFilter(), g = ac.createGain(); hp.type = 'highpass'; hp.frequency.value = 380; lp2.type = 'lowpass'; lp2.frequency.value = 3600; g.gain.value = 1.5; hp.connect(lp2); lp2.connect(g); g.connect(master);
+  for (const k of list) { const c = clips[k]; if (!c) continue; const s = ac.createBufferSource(); s.buffer = buf; s.connect(hp); s.start(at, c[0], c[1]); at += c[1] + .04; }
+  music.gain.setTargetAtTime(.22, t, .1); music.gain.setTargetAtTime(.5, at, .3); hiss(at, .1, .07, 2400, 2000, 4); queue = at + .15;
+}
+export const preload = () => ac && loadVoice();

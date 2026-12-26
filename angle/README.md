@@ -4,5 +4,6 @@
 
 - 아홉 밤 이야기(한 밤 3~5분), 끝없는 밤, 같은 번호로 겨루는 우리 반 대결, 선생님 칠판이 있습니다.
 - 빌드가 없습니다. `index.html`을 웹 서버로 열면 됩니다. 기록은 브라우저의 localStorage에만 남습니다.
-- 밤 구성과 글은 `js/data.js`, 진행은 `js/main.js`, 바다는 `js/sea.js`, 그림은 `js/art.js`, 소리는 `js/sound.js`입니다.
+- 밤 구성과 글은 `js/data.js`, 진행은 `js/main.js`, 바다는 `js/sea.js`, 그림은 `js/art.js`(괴물·배·등대는 Blender로 찍은 `img/`), 처음 나오는 시범은 `js/demo.js`, 소리는 `js/sound.js`입니다.
 - 글꼴(Hahmlet, IBM Plex Sans KR, SIL OFL 1.1)은 쓰인 글자만 담았습니다. 새 글자를 쓰면 다시 만들어야 합니다.
+- 무전 목소리(`audio/`)는 Supertonic 3로 만들었습니다.

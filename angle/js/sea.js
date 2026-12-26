@@ -8,7 +8,7 @@ void main(){vec2 w=(gl_FragCoord.xy-uCam.xy)/uCam.z;w.y=-w.y;float H=-1.;
 for(int i=0;i<8;i++){vec4 I=uIsl[i];if(I.z<=0.)continue;vec2 d=(w-I.xy)/I.z;d.y*=1.18;float r=length(d);H=max(H,1.-r+(fb(w*.012+I.w)-.5)*1.05+(fb(w*.045+I.w)-.5)*.3);}
 float tr=0.;if(H>.26){vec2 c=w*.075;vec2 ic=floor(c);float m=9.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=ic+vec2(x,y);vec2 o=vec2(h(g),h(g+7.7))*.8+.1;m=min(m,length(c-g-o)+h(g+3.)*.25);}tr=clamp(1.-m*1.25,0.,1.)*smoothstep(.26,.4,H)*step(.38,fb(w*.02+3.));}
 gl_FragColor=vec4(clamp(H*.5+.5,0.,1.),tr,fb(w*.09),1.);}`;
-const FS = `precision highp float;uniform vec2 uRes;uniform vec3 uCam;uniform float uT,uFog,uStorm,uRed;uniform sampler2D uN,uTer;
+const FS = `precision highp float;uniform vec2 uRes;uniform vec3 uCam;uniform float uT,uFog,uStorm,uRed,uBolt;uniform sampler2D uN,uTer;
 uniform vec4 uB[8];uniform vec4 uP[8];
 vec4 N(vec2 p){return texture2D(uN,p);}
 void main(){vec2 uv=gl_FragCoord.xy/uRes;vec2 w=(gl_FragCoord.xy-uCam.xy)/uCam.z;w.y=-w.y;
@@ -47,7 +47,7 @@ float fog=smoothstep(.36,.78,f1*.62+f2*.48)*uFog;
 vec3 fc=mix(vec3(.13,.21,.245),vec3(.24,.11,.16),uRed);
 col=mix(col,fc,fog*.62);
 col+=vol*(.10+fog*.55);
-vec2 q=uv-.5;col*=1.-dot(q,q)*.95;
+col+=(base*.55+vec3(.05,.08,.1))*uBolt*vec3(.8,.93,1.);vec2 q=uv-.5;col*=1.-dot(q,q)*.95;
 col=col/(1.+col*.32);col=pow(col*1.28,vec3(.88));
 col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/200.;
 gl_FragColor=vec4(col,1.);}`;
@@ -119,7 +119,7 @@ export class Sea {
     }
     const u = this.main.u; g.useProgram(this.main.p); this.camU(u);
     g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, this.nt); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, this.tt);
-    g.uniform1i(u.uN, 0); g.uniform1i(u.uTer, 1); g.uniform1f(u.uT, t % 3000); g.uniform1f(u.uFog, this.fog); g.uniform1f(u.uStorm, this.storm); g.uniform1f(u.uRed, this.red);
+    g.uniform1i(u.uN, 0); g.uniform1i(u.uTer, 1); g.uniform1f(u.uT, t % 3000); g.uniform1f(u.uFog, this.fog); g.uniform1f(u.uStorm, this.storm); g.uniform1f(u.uRed, this.red); g.uniform1f(u.uBolt, this.bolt || 0);
     const B = new Float32Array(32), P = new Float32Array(32);
     this.beams.slice(0, 8).forEach((b, i) => { B.set([b.x, b.y, b.a * Math.PI / 180, b.hw * Math.PI / 180], i * 4); P.set([b.len || 900, b.i, b.warm === undefined ? 1 : b.warm, b.glow === undefined ? 1 : b.glow], i * 4); });
     g.uniform4fv(u.uB, B); g.uniform4fv(u.uP, P); g.drawArrays(g.TRIANGLES, 0, 3);

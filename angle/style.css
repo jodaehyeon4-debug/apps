@@ -52,3 +52,10 @@ body.nopanel #stage{right:0}body.nopanel #panel,body.noplay #stage{display:none}
 #radio{position:static;flex:1;flex-wrap:nowrap;justify-content:flex-start;gap:7px;min-width:0}.call{display:flex;align-items:baseline;gap:6px;padding:3px 9px 7px;border-left-width:4px;white-space:nowrap}.call b{font-size:24px}#wave{white-space:nowrap}
 @media(max-width:1100px){.call span{display:none}}
 @media(orientation:portrait){#radio{position:absolute;left:0;right:0;top:50px}.call b{font-size:20px}}
+
+.demo{position:static;width:100%;height:auto;aspect-ratio:580/280;border-radius:6px;margin:4px 0 12px;background:#0f3d48}.card:has(.demo){padding:20px 26px}
+.call b{font-size:31px}.call span{font-size:15px}
+#log{margin-top:auto;border-top:1px solid rgba(214,239,230,.18);padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}#log:empty{display:none}#log h3{grid-column:span 2;font:700 14px Plex;color:#9cc7c4}#log div{display:grid;grid-template-columns:60px 1fr;column-gap:6px;align-items:center;font-weight:700;line-height:1.15}#log svg{grid-row:span 2}#log small{font-weight:500;font-size:12.5px;color:#a9cfcb}
+#log div:nth-of-type(n+3){display:none}.roomy #log div{display:grid}.tight #log{display:none}
+@media(max-height:700px){#panel:not(.roomy) #log{display:none}}
+@media(orientation:portrait){.call b{font-size:23px}#panel:not(.roomy) #log{display:none}#log{grid-template-columns:repeat(3,1fr)}#log h3{display:none}}
