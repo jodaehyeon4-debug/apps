@@ -3,8 +3,8 @@ from supertonic import TTS
 L=json.load(open('lines.json'));part,of=int(sys.argv[1]),int(sys.argv[2]);only=sys.argv[3].split(',') if len(sys.argv)>3 else None
 t=TTS(model_dir='/tmp/tts',auto_download=False,intra_op_num_threads=1,inter_op_num_threads=1);V={v:t.get_voice_style(voice_name=v) for v in ['F2','F1','F4','M2','M3']}
 def who(k):
-    if k[:2]=='tg':return ['M2']
-    if k[:2]=='gb':return ['M3']
+    if k[:2] in('tg','tw') and k!='twin':return ['M2']
+    if k[:2] in('gb','gw'):return ['M3']
     if re.match(r'sp\d+$|p[1-6]$|under$|over$|bye$|br\d+$|rest$|br_no$|rush$',k):return ['F1','F4']
     return ['F2']
 J=[(k,v) for k in L if not only or k in only for v in who(k)]

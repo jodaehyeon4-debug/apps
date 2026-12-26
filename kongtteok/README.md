@@ -8,13 +8,14 @@
 - 설정(톱니)에서 '모든 밤 열기'를 켜면 진도에 맞는 밤을 바로 고르고, '느긋하게'를 켜면 시간에 쫓기지 않습니다. 맞힌 수와 틀린 수의 기록도 설정에 있습니다.
 - 1~3일은 5까지, 4~6일은 7까지, 7~9일은 9까지, 10~12일은 10, 13~15일은 10보다 큰 수입니다.
 - 가지 그림(가르기 그림)에 빈칸 두 개가 있는 손님은 떡 하나를 아무렇게나 둘로 갈라 따로 주면 됩니다. 같은 수를 여러 가지로 가를 수 있다는 것을 이야기하기 좋습니다. 판이 끝나면 '오늘 만든 떡'에 그날의 모으기와 가르기가 나오고, 누르면 읽어 줍니다.
+- 1~3일에는 붙이거나 자를 때마다 가지 그림과 수가 나옵니다. 4일부터는 떡에 수를 써 주지 않아서 스스로 세어야 하고, 손님이 맞다고 하면 그때 어떻게 만들었는지 보여 줍니다. 톡 누르면 세어 줍니다.
 - 첫 화면의 '놀이터'는 큰 화면으로 보여 주며 이야기할 때 씁니다.
 
 ## 파일
-- `js/dough.js` 떡의 움직임과 그림(셰이더), `js/scene.js` 달밤 무대, `js/game.js` 붙이기·자르기와 네 가지 판, `js/levels.js` 열다섯 밤의 숫자, `js/ui.js` 말풍선과 가지 그림, `js/sound.js` 소리, `js/main.js` 화면들
+- `js/dough.js` 떡의 움직임과 그림(셰이더), `js/scene.js` 달밤 무대, `js/art.js` 붓으로 그린 산·풀밭·나뭇결·단청·한지, `js/game.js` 붙이기·자르기와 네 가지 판, `js/levels.js` 열다섯 밤의 숫자, `js/ui.js` 말풍선과 가지 그림, `js/sound.js` 소리, `js/main.js` 화면들
 - `js/clay.js`, `js/chars.js`, `js/friends.js`, `js/gfx.js`, `assets/friends/`는 `party/`에서 가져온 동물 친구들입니다.
 - `assets/voice/` 읽어 주는 말(`tools/lines.py`에 문장, `tools/gen.py`로 만듦), `assets/bgm/` 배경음악(`tools/songs.py`)
 - 주소에 `?lo`를 붙이면 낮은 화질입니다.
 
 ## 쓴 것
-three.js(MIT), 주아체(OFL), Supertonic 3 음성 합성(OpenRAIL), FluidR3 GM 악기(MIT, © Frank Wen). 라이선스는 `vendor/`에 있습니다.
+three.js(MIT), 연성체와 고운돋움(OFL), Supertonic 3 음성 합성(OpenRAIL), FluidR3 GM 악기(MIT, © Frank Wen). 라이선스는 `vendor/`에 있습니다.
