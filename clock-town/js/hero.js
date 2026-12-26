@@ -2,7 +2,7 @@
 import { T, merge, mesh, mat, box, cyl, sph, cone, tor } from './gfx.js'; import { Char } from './chars.js'; import { gearGeo } from './town.js';
 const PI = Math.PI, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)); export const turn = (a, b, k) => { const d = ((b - a + PI * 5) % (PI * 2)) - PI; return a + d * Math.min(1, k); };
 export class Hero {
-  constructor(sc, look, { x = 0, z = 0, sp = 6, jump = 8, s = 1, hp = 5 } = {}) { this.c = new Char(look.c, look.h, { me: true, color: '#ffc21f' }); this.c.arrow.visible = false; this.c.g.scale.setScalar(s); sc.add(this.c.g); Object.assign(this, { x, y: 0, z, vy: 0, sp, jump, s, hp, max: hp, inv: 0, kx: 0, kz: 0, ry: 0, an: 0, air: 0, lock: 0, safe: [x, z], mv: 0, slow: 1, ap: 0, coy: 0, buf: 0 }); }
+  constructor(sc, look, { x = 0, z = 0, sp = 6, jump = 8, s = 1, hp = 5 } = {}) { this.c = new Char(look.c, look.h, { me: true, color: '#d9a03c' }); this.c.arrow.visible = false; this.c.g.scale.setScalar(s); sc.add(this.c.g); Object.assign(this, { x, y: 0, z, vy: 0, sp, jump, s, hp, max: hp, inv: 0, kx: 0, kz: 0, ry: 0, an: 0, air: 0, lock: 0, safe: [x, z], mv: 0, slow: 1, ap: 0, coy: 0, buf: 0 }); }
   // w: { floor(x,z,y), solid(p) }, i: { x, z, ap }. 물에 빠지면 'splash'를 돌려준다
   step(dt, i, w, fx) {
     let ev = 0; this.inv = Math.max(0, this.inv - dt); this.buf -= dt; this.coy -= dt; if (i.ap != this.ap) { this.ap = i.ap; this.buf = .12; } const f0 = w.floor(this.x, this.z, this.y), lock = this.lock; let ix = lock ? 0 : i.x, iz = lock ? 0 : i.z; const v = this.sp * this.slow; this.mv = Math.hypot(ix, iz);
@@ -29,7 +29,7 @@ export class Mice {
   }
 }
 // 주울 것: 동전(작은 태엽)과 황금 톱니
-const cg = () => gearGeo(.27, 8, .1, '#ffb52e', '#ffe98a'), gg = () => gearGeo(.62, 10, .24, '#ffc21f', '#fff0a0');
+const cg = () => gearGeo(.27, 8, .1, '#ffb52e', '#ffe98a'), gg = () => gearGeo(.62, 10, .24, '#d9a03c', '#f6e0a4');
 export class Items {
   constructor(sc) { this.sc = sc; this.L = []; this.cg = cg(); this.gg = gg(); }
   add(k, x, y, z, o = {}) { const g = new T.Group(), m = new T.Mesh(k == 'gear' ? this.gg : this.cg, mat); m.castShadow = true; g.add(m); if (k == 'gear') { const h = new T.Mesh(new T.CylinderGeometry(.7, .95, 7, 24, 1, true), beam()); h.position.y = 3; g.add(h); } g.position.set(x, y, z); this.sc.add(g); const q = { k, g, m, x, y, z, a: 0, ...o }; this.L.push(q); return q; }

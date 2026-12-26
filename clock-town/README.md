@@ -35,4 +35,12 @@
 - 주소에 `?stop`을 붙이면 그리기를 멈추고 콘솔에서 `GAME.step(초)`로 한 장씩 넘깁니다.
 
 ## 쓴 것
-three.js r180(MIT), 주아체(OFL). 라이선스는 `vendor/`에 있습니다. 배경음악은 `test/music/bgm.py`의 악보로 만들었고, 악기 소리는 FluidR3 GM SoundFont(© 2000-2002, 2008 Frank Wen, MIT)입니다. 캐릭터와 마을은 새로 만든 것입니다.
+three.js r180(MIT), 함렛체(OFL, 화면 글씨), 송명체(OFL, 첫 화면 제목 글자의 외곽선). 라이선스는 `vendor/`에 있습니다. 배경음악은 `test/music/bgm.py`의 악보로 만들었고, 악기 소리는 FluidR3 GM SoundFont(© 2000-2002, 2008 Frank Wen, MIT)입니다. 캐릭터와 마을은 새로 만든 것입니다.
+
+## 그림체
+
+오래된 시계방처럼 놋쇠, 짙은 청록 에나멜, 시계판 종이 세 가지 바탕색에 벽돌색 하나만 강조로 씁니다. 새 화면이나 물건을 넣을 때도 `css/style.css` 맨 위의 색만 씁니다.
+
+- 색 보정은 `js/gfx.js`의 `graded`가 그리는 단계 안에서 합니다. 후처리 단계가 없어 느린 기기에서도 됩니다.
+- 놋쇠는 `brass()`, 살이 있는 톱니는 `cog()`, 대결의 시계 속 배경은 `works()`입니다. 나무 잎은 `leafG`가 한 장씩 붙입니다.
+- 땅에 닿은 그늘은 `js/town.js`의 `shadeGround`와 `contact`가 칠합니다.

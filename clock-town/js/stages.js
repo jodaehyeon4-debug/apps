@@ -1,5 +1,5 @@
 // 여섯 날의 이야기와 문제. 숫자는 자정부터 센 분
-import { say, sayBefore, sayDur, H12, M, J, mod } from './time.js';
+import { say, sayBefore, sayDur, H12, M, J, mod, ye } from './time.js';
 const R = (a, b, s = 1) => a + s * Math.floor(Math.random() * ((b - a) / s + 1)), T = (h, m = 0) => h * 60 + m;
 // 마을에서 벌어지는 일: 일찍 왔을 때, 늦게 왔을 때, 맞았을 때
 export const EV = {
@@ -17,7 +17,7 @@ export const EV = {
 const G = 14, C = 24; // 다온, 까미
 const S = (g, who, t, text, o = {}) => ({ g, who, t, text, ...o });
 export const DAYS = [
-  { d: '월요일', skill: 'm5', n: '5분씩 읽기', c: '#ff8a5c' }, { d: '화요일', skill: 'm1', n: '1분까지 읽기', c: '#f2b52e' }, { d: '수요일', skill: 'before', n: '몇 시 몇 분 전', c: '#5dbb63' }, { d: '목요일', skill: 'dur', n: '걸린 시간', c: '#3aa9d8' }, { d: '금요일', skill: 'ap', n: '오전과 오후', c: '#6b7fe0' }, { d: '토요일', skill: 'cal', n: '달력과 마지막 대결', c: '#b06bd0' },
+  { d: '월요일', skill: 'm5', n: '5분씩 읽기', c: '#8f4a32' }, { d: '화요일', skill: 'm1', n: '1분까지 읽기', c: '#94702c' }, { d: '수요일', skill: 'before', n: '몇 시 몇 분 전', c: '#5b6a35' }, { d: '목요일', skill: 'dur', n: '걸린 시간', c: '#2f625d' }, { d: '금요일', skill: 'ap', n: '오전과 오후', c: '#38546c' }, { d: '토요일', skill: 'cal', n: '달력과 마지막 대결', c: '#6d4250' },
 ];
 export const STAGES = [
   { id: '1-1', k: 'town', name: '멈춘 마을', start: T(7), snap: 5, learn: '긴바늘이 숫자 1에 가면 5분, 2에 가면 10분, 3에 가면 15분이에요.',
@@ -29,10 +29,10 @@ export const STAGES = [
     intro: [[G, '오늘은 까미가 톱니를 더 꼭꼭 숨겼어.'], [G, '이제 1분까지 맞춰야 해. 작은 눈금 한 칸이 1분이야.']],
     steps: [S('school', 13, T(8, 52), '콩이는 8시 52분에 학교 앞에 나와. 콩이가 톱니를 주웠대.'), S('pads', 5, T(9, 8), '연잎은 9시 8분에 물 위로 떠올라. 가운데 섬에 톱니가 있어.'), S('balloon', 15, T(10, 27), '풍선은 10시 27분에 풀밭에 내려앉아.'), S('flower', 2, T(11, 43), '큰 꽃은 11시 43분에 활짝 펴. 빵집 지붕 위에 톱니가 보여.')],
     chase: [T(13, 34), T(14, 6), T(15, 58)], outro: [[C, '까악! 1분도 안 틀리다니!'], [G, '시계판으로 도망갔어. 가자!']] },
-  { id: '2-2', k: 'arena', name: '초침을 뛰어넘어라', hour: 14, skill: 'm1', cycles: 3, calls: [2, 3, 3], sec: 9.5, mice: 2, spin: 34, learn: '4시 8분은 긴바늘이 숫자 1에서 작은 눈금 3칸을 더 간 곳이에요.', intro: [[C, '오늘은 초침도 돌릴 거야. 초침이 한 바퀴 돌면 1분이지!'], [G, '초침이 오면 뛰어넘어!']], outro: [[C, '칫, 내일은 거꾸로 말해 줄 거야.']] },
+  { id: '2-2', k: 'arena', name: '초침을 뛰어넘어라', hour: 14, skill: 'm1', cycles: 3, calls: [2, 3, 3], sec: 9.5, mice: 2, spin: 34, learn: '4시 8분은 긴바늘이 숫자 1에서 작은 눈금 3칸을 더 간 곳이에요.', intro: [[C, '진짜 초침은 한 바퀴 도는 데 1분이 걸려. 내 초침은 훨씬 빨라!'], [G, '초침이 오면 뛰어넘어!']], outro: [[C, '칫, 내일은 거꾸로 말해 줄 거야.']] },
   { id: '3-1', k: 'town', name: '거꾸로 말하는 까미', start: T(8), snap: 5, learn: '9시 10분 전은 9시가 되기 10분 전, 그러니까 8시 50분이에요. 짧은바늘은 아직 9에 닿지 않았어요.',
     intro: [[G, '까미가 말을 바꿔 놨어. 8시 50분을 9시 10분 전이라고 하더라.'], [G, '9시가 되려면 10분이 남았다는 뜻이야. 12에서 거꾸로 세어 봐.']],
-    steps: [S('bus', 11, T(8, 50), '버스는 9시 10분 전에 떠날 준비를 해.', { before: 1 }), S('bread', 7, T(10, 55), '빵은 11시 5분 전에 다 구워져. 포근이가 빵을 기다리다 잠들었어.', { before: 1 }), S('bridge', 16, T(11, 45), '다리는 12시 15분 전에 내려와.', { before: 1 }), S('pads', 18, T(13, 50), '연잎은 2시 10분 전에 떠올라.', { before: 1 })],
+    steps: [S('bus', 11, T(8, 50), '버스는 9시 10분 전이 되면 떠날 준비를 해.', { before: 1 }), S('bread', 7, T(10, 55), '빵은 11시 5분 전이 되면 다 구워져. 포근이가 빵을 기다리다 잠들었어.', { before: 1 }), S('bridge', 16, T(11, 45), '다리는 12시 15분 전이 되면 내려와.', { before: 1 }), S('pads', 18, T(13, 50), '연잎은 2시 10분 전이 되면 떠올라.', { before: 1 })],
     chase: [T(14, 55), T(15, 40), T(16, 50)], before: 1, outro: [[C, '까악! 어떻게 알아들은 거야?']] },
   { id: '3-2', k: 'arena', name: '몇 분 전 대결', hour: 17.4, skill: 'before', cycles: 3, calls: [2, 3, 3], sec: 10, mice: 3, spin: 0, tricks: [['nums']], learn: '몇 분 전은 긴바늘을 12에서 거꾸로 세요. 5분 전은 11, 10분 전은 10에 있어요.', intro: [[C, '12시 5분 전! 1시 10분 전! 헷갈리지?'], [C, '숫자도 몇 개 가져갈게. 자리를 외워 뒀으려나?']], outro: [[C, '하나도 안 헷갈리네…. 내일은 시간을 재 볼 거야.']] },
   { id: '4-1', k: 'town', name: '빵이 다 구워질 때', start: T(9), snap: 5, learn: '긴바늘이 한 바퀴를 돌면 60분, 1시간이에요. 1시간 20분은 한 바퀴를 돌고 숫자 4까지 더 간 만큼이에요.',
@@ -51,7 +51,7 @@ export const STAGES = [
 // 한 번 깬 판을 다시 하면 시각을 새로 뽑는다. 말 속의 시각도 함께 바꾼다
 export function vary(st) {
   if (st.k != 'town') return st; const h0 = t => Math.floor(t / 60) * 60, nt = t => { let n, i = 0; do n = h0(t) + (st.before || st.id == '3-1' ? R(7, 11) * 5 : st.snap == 1 ? R(1, 59) : R(1, 11) * 5); while ((n == t || st.snap == 1 && n % 5 == 0) && ++i < 60); return n; };
-  const steps = st.steps.map(s => { if (s.from != null) { if (s.dur >= 90) return s; const d = s.dur + (R(0, 1) ? 1 : -1) * R(1, 2) * 5, f = s.from + (st.ap ? 0 : R(-2, 2) * 5); return s.text.includes(sayDur(s.dur)) ? { ...s, from: f, dur: d, text: s.text.replace(sayDur(s.dur), sayDur(d)) } : s; } const t = nt(s.t), w = s.before ? sayBefore : say; return { ...s, t, text: s.text.replace(w(s.t), w(t)) }; });
+  let pv = 0; const steps = st.steps.map(s => { if (s.from != null) { if (s.dur >= 90) { pv = s.from + s.dur; return s; } const d = s.dur + (R(0, 1) ? 1 : -1) * R(1, 2) * 5, f = Math.max(pv, s.from + (st.ap ? 0 : R(-2, 2) * 5)); pv = f + d; return s.text.includes(sayDur(s.dur)) ? { ...s, from: f, dur: d, text: s.text.replace(sayDur(s.dur), sayDur(d)) } : s; } const t = nt(s.t); pv = t; const w = s.before ? sayBefore : say; return { ...s, t, text: s.text.replace(w(s.t), w(t)) }; });
   return { ...st, steps, chase: st.chase?.map(nt), chaseDur: st.chaseDur?.map((_, i) => [R(4, 7), R(8, 11), R(13, 17)][i] * 5) };
 }
 // 시계판에서 부를 문제. {t, text, before, from, dur, ap}
@@ -63,6 +63,7 @@ function one(k) {
   if (k == 'm5') { const t = T(R(1, 12), R(1, 11) * 5); return { t, text: say(t), k }; } if (k == 'm1') { let t = T(R(1, 12), R(1, 59)); if (t % 5 == 0) t += R(1, 4); return { t, text: say(t), k }; }
   if (k == 'before') { const m = R(1, 5) * 5, h = R(1, 12), t = T(h) - m; return { t: mod(t, 1440), text: sayBefore(t), before: 1, k }; }
   if (k == 'dur') { const f = T(R(1, 11), R(1, 11) * 5), d = R(2, 14) * 5; return { t: f + d, from: f, dur: d, text: `${say(f)}에서 ${sayDur(d)} 뒤`, k }; }
+  if (Math.random() < .5) { const f = T(R(9, 11), R(1, 11) * 5), d = (Math.ceil((T(12) - f) / 60) + R(0, 2)) * 60; return { t: f + d, from: f, dur: d, ap: 1, text: `${say(f, 1)}에서 ${sayDur(d)} 뒤`, k }; }
   const f = T(R(9, 11), R(0, 11) * 5), d = T(12) - f + R(1, 11) * 5; return { t: f + d, from: f, dur: d, ap: 1, text: `${say(f, 1)}에서 ${sayDur(d)} 뒤`, k };
 }
 // 긴바늘을 밀어서 맞출 문제: 지금 시각과 가깝게
@@ -73,7 +74,7 @@ export function askPush(skill) {
 }
 // 어디로 갔어야 하는지
 export function tell(q, hand) {
-  const m = M(q.t), h = H12(q.t), pre = q.before || q.dur ? `${q.text}${q.before ? `${J0(q.text)}` : '는'} ${say(q.t, q.ap)}. ` : ''; if (hand == 'h') return pre + (m ? `짧은바늘은 ${h}${J(h, '과', '와')} ${h % 12 + 1} 사이에 있어요.` : `짧은바늘은 ${h}에 있어요.`);
+  const m = M(q.t), h = H12(q.t), pre = q.before || q.dur ? `${q.text}${q.before ? `${J0(q.text)}` : '는'} ${ye(say(q.t, q.ap))}. ` : ''; if (hand == 'h') return pre + (m ? `짧은바늘은 ${h}${J(h, '과', '와')} ${h % 12 + 1} 사이에 있어요.` : `짧은바늘은 ${h}에 있어요.`);
   return pre + (m % 5 ? `${m}분은 숫자 ${(m / 5 | 0) || 12}에서 ${m % 5}칸 더 간 곳이에요.` : m ? `${m}분은 숫자 ${m / 5}에 있어요.` : '정각은 숫자 12에 있어요.');
 }
 const J0 = () => '은';
@@ -85,7 +86,7 @@ export function askCal(first, last, i) {
     case 'next': d = R(1, last - 7); return { set: [d + 7], text: `${d}일에서 1주일 뒤`, why: `1주일은 7일이라서 바로 아래 칸, ${d + 7}일이에요.` }; case 'prev': d = R(8, last); return { set: [d - 7], text: `${d}일에서 1주일 전`, why: `1주일 전은 바로 위 칸, ${d - 7}일이에요.` };
     case 'n2': d = R(1, last - 14); return { set: [d + 14], text: `${d}일에서 2주일 뒤`, why: `2주일은 14일이라서 두 칸 아래, ${d + 14}일이에요.` }; case 'col': w = R(1, 6); return { set: col(w), text: `${WD[w]}요일이면 어디든!`, why: `${WD[w]}요일은 세로로 한 줄이에요. 7일마다 돌아와요.` };
     case 'nth': w = R(0, 6); d = R(2, 4); return { set: [col(w)[d - 1]], text: `${['', '첫', '둘', '셋', '넷'][d]}째 ${WD[w]}요일`, why: `${WD[w]}요일 줄에서 위부터 세면 ${col(w)[d - 1]}일이에요.` }; case 'len': d = R(1, 4); return { set: [d * 7], text: `${d}주일은 며칠? 그 숫자로!`, why: `1주일이 7일이니까 ${d}주일은 ${d * 7}일이에요.` };
-    case 'mod': d = R(8, 13); return { set: [d - 7], text: `${d}일은 1주일하고 며칠 더?`, why: `${d}일은 7일하고 ${d - 7}일 더예요.` }; case 'year': return Math.random() < .5 ? { set: [12], text: '1년은 몇 개월? 그 숫자로!', why: '1년은 12개월이에요.' } : { set: [24], text: '하루는 몇 시간? 그 숫자로!', why: '하루는 24시간이에요.' };
+    case 'mod': d = R(8, 13); return { set: [d - 7], text: `${d}일은 1주일하고 며칠 더? 그 숫자로!`, why: `${d}일은 7일하고 ${d - 7}일 더예요.` }; case 'year': return Math.random() < .5 ? { set: [12], text: '1년은 몇 개월? 그 숫자로!', why: '1년은 12개월이에요.' } : { set: [24], text: '하루는 몇 시간? 그 숫자로!', why: '하루는 24시간이에요.' };
     case 'last': return { set: [last], text: '이번 달의 마지막 날', why: `이번 달은 ${last}일까지 있어요.` }; default: d = R(1, last - 6); w = R(2, 6); return { set: [d + w], text: `${d}일에서 ${w}일 뒤`, why: `${d}일에서 ${w}칸을 세면 ${d + w}일이에요.` };
   }
 }
