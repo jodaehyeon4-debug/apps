@@ -554,7 +554,7 @@
     {
       "id": "energy",
       "title": "에너지 실험실",
-      "desc": "공을 떨어뜨리고, 나무를 태우고, 발전기를 돌리며 에너지와 날씨를 배우는 3D 실험실. 실험 21개가 있어요.",
+      "desc": "공을 떨어뜨리고, 나무를 태우고, 발전기를 돌리며 에너지와 날씨를 배우는 3D 실험실. 실험 21개.",
       "subjects": [
         "과학"
       ],
@@ -565,7 +565,7 @@
       "status": "dev",
       "url": "https://jodaehyeon4-debug.github.io/apps/energy/",
       "thumb": "thumbs/energy.jpg",
-      "updated": "2026-12-25"
+      "updated": "2026-12-26"
     },
     {
       "id": "angle",
