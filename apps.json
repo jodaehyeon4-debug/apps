@@ -10,7 +10,12 @@
     "ignorePaths": [
       "apps/wallpaper",
       "apps/ecocity"
-    ]
+    ],
+    "gate": {
+      "salt": "44140e536d4a78625fbacd49f58c5ec0",
+      "iter": 1000000,
+      "check": 847
+    }
   },
   "subjects": [
     "사회",
@@ -378,7 +383,8 @@
       "url": "https://jodaehyeon4-debug.github.io/baseball-gm/",
       "thumb": "thumbs/baseball-gm.jpg",
       "repo": "baseball-gm",
-      "updated": "2026-12-26"
+      "updated": "2026-12-26",
+      "pass": true
     },
     {
       "id": "vibestage",
@@ -416,7 +422,8 @@
       "repo": "slow-island",
       "url": "https://jodaehyeon4-debug.github.io/apps/slow-island/",
       "thumb": "thumbs/slow-island.jpg",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "pass": false
     },
     {
       "id": "korea-atlas",
@@ -531,7 +538,8 @@
       "repo": "deokgwa-farm",
       "url": "https://jodaehyeon4-debug.github.io/deokgwa-farm/",
       "thumb": "thumbs/deokgwa-farm.jpg",
-      "updated": "2026-12-26"
+      "updated": "2026-12-26",
+      "pass": false
     },
     {
       "id": "party",
@@ -549,7 +557,8 @@
       "status": "live",
       "url": "https://jodaehyeon4-debug.github.io/apps/party/",
       "thumb": "thumbs/party.jpg",
-      "updated": "2026-12-26"
+      "updated": "2026-12-26",
+      "pass": false
     },
     {
       "id": "energy",

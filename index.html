@@ -34,6 +34,7 @@ h1 .drawer{width:34px;height:34px;flex:none}
 .btn:hover{border-color:#cdbfa8}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.primary:hover{background:#c85a33;border-color:#c85a33}
+.btn[hidden]{display:none}
 .ico{display:block;flex:none}
 
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -87,6 +88,12 @@ dialog h3{margin:0 0 4px}
 dialog .qr{margin:16px auto;width:240px;height:240px}
 dialog .qr img,dialog .qr svg{width:100%;height:100%}
 dialog .link{font-size:13px;color:var(--muted);word-break:break-all;margin-bottom:14px}
+.thumb .lk{position:absolute;inset:0;display:grid;place-items:center;background:rgba(43,38,34,.5);color:#fff}
+.card.locked .thumb img{filter:saturate(.5)}
+#pwForm{margin-top:14px}
+#pwInput{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-size:20px;text-align:center;letter-spacing:.2em;color:var(--ink)}
+#pwInput:focus{outline:3px solid var(--accent);outline-offset:2px}
+#pwMsg{min-height:1.5em;margin:8px 0 10px;font-size:14px;color:#b23c17}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:650;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:20}
 .toast.on{opacity:1;transform:translateX(-50%)}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px;border-top:1px solid var(--line)}
@@ -162,6 +169,7 @@ body.fit .share-row{order:2;margin-left:auto}
       <p class="sub" id="subtitle"></p>
     </div>
     <div class="share-row">
+      <button class="btn" id="relock" hidden>다시 잠그기</button>
       <button class="btn" id="shareHub"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.5 9.5l3-3"/><path d="M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1"/><path d="M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1"/></svg> 이 페이지 공유</button>
       <button class="btn primary" id="qrHub">QR 띄우기</button>
     </div>
@@ -189,6 +197,18 @@ body.fit .share-row{order:2;margin-left:auto}
     <button class="btn" id="qrCopy">링크 복사</button>
     <button class="btn primary" id="qrClose">닫기</button>
   </div>
+</dialog>
+<dialog id="pwDlg" aria-labelledby="pwTitle">
+  <h3 id="pwTitle"></h3>
+  <div style="font-size:14px;color:var(--muted)">비밀번호를 넣으면 열려요.</div>
+  <form id="pwForm" autocomplete="off">
+    <input id="pwInput" type="password" inputmode="numeric" autocomplete="off" aria-label="비밀번호" aria-describedby="pwMsg">
+    <p id="pwMsg" role="alert"></p>
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="btn" type="button" id="pwClose">닫기</button>
+      <button class="btn primary" id="pwOk">열기</button>
+    </div>
+  </form>
 </dialog>
 <div class="toast" id="toast"></div>
 
@@ -230,6 +250,46 @@ $('#shareHub').onclick = async () => {
 };
 $('#qrHub').onclick = () => showQR(DATA.site.title || document.title, hubUrl());
 
+/* ---------- 비밀번호 ----------
+   어른만 하는 게임과 과목이 '쉬는 시간'뿐인 게임은 저절로 잠긴다. 카드에 "pass": true/false가 있으면 그것을 따른다.
+   apps.json에는 비밀번호 대신 되돌릴 수 없는 짧은 확인값만 둔다. 한 번 풀면 이 탭을 닫을 때까지 풀려 있다. */
+const OPEN_KEY = 'drawer-open';
+let opened = false; try { opened = sessionStorage.getItem(OPEN_KEY) === '1'; } catch {}
+const needsPass = a => typeof a.pass === 'boolean' ? a.pass
+  : (a.grades||[]).join() === '어른' || (a.subjects||[]).join() === '쉬는 시간';
+const isLocked = a => !opened && !!a.url && needsPass(a);
+const LOCK = '<svg viewBox="0 0 24 24" width="30" height="30" role="img" aria-label="잠김" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+async function checkPass(pw){
+  const g = DATA.site.gate; if (!g) return false;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const salt = Uint8Array.from(g.salt.match(/../g), h => parseInt(h, 16));
+  const b = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: g.iter }, key, 256));
+  return ((b[0] << 8 | b[1]) >> 4) === g.check;
+}
+function setOpened(on){
+  opened = on; try { on ? sessionStorage.setItem(OPEN_KEY, '1') : sessionStorage.removeItem(OPEN_KEY); } catch {}
+  $('#relock').hidden = !on; render();
+}
+let pwApp = null;
+function askPass(a){
+  pwApp = a; $('#pwTitle').textContent = a.title; $('#pwInput').value = ''; $('#pwMsg').textContent = '';
+  $('#pwDlg').showModal(); $('#pwInput').focus();
+}
+$('#pwForm').onsubmit = async e => {
+  e.preventDefault();
+  const pw = $('#pwInput').value.trim(), a = pwApp; if (!pw || $('#pwOk').disabled) return;
+  $('#pwOk').disabled = true; $('#pwMsg').textContent = '';
+  const ok = await checkPass(pw).catch(() => false);
+  $('#pwOk').disabled = false;
+  if (!$('#pwDlg').open || pwApp !== a) return;
+  if (!ok){ $('#pwMsg').textContent = '비밀번호가 달라요.'; $('#pwInput').select(); return; }
+  $('#pwDlg').close(); setOpened(true); toast('잠금을 풀었어요');
+  window.open(a.url, '_blank', 'noopener');
+};
+$('#pwClose').onclick = () => $('#pwDlg').close();
+$('#pwDlg').addEventListener('click', e => { if (e.target.id === 'pwDlg') $('#pwDlg').close(); });
+$('#relock').onclick = () => { setOpened(false); toast('다시 잠갔어요'); };
+
 function gradeLabel(g){ return typeof g === 'number' ? g + '학년' : g; }
 function gradeText(gs){
   const nums = gs.filter(g => typeof g === 'number').sort((a,b)=>a-b);
@@ -264,15 +324,15 @@ function matches(a){
 }
 function card(a){
   const st = STATUS[a.status] || STATUS.plan;
-  const hasUrl = !!a.url;
+  const lock = isLocked(a), hasUrl = !!a.url && !lock;
   const tags = [...(a.subjects||[]), ...gradeText(a.grades||[])].map(t=>`<span class="tag">${esc(t)}</span>`).join('');
-  const links = (a.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.label)} ↗</a>`).join('');
+  const links = (lock ? [] : a.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.label)} ↗</a>`).join('');
   const thumb = a.thumb ? `<img src="${esc(a.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : `<div class="ph">${esc((a.title||'?').slice(0,2))}</div>`;
-  const openBtn = hasUrl
+  const openBtn = lock ? `<button class="btn primary" data-act="pass">비밀번호 넣기</button>` : hasUrl
     ? `<a class="btn primary" href="${esc(a.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">바로 열기 ↗</a>`
     : `<button class="btn" disabled>${a.status==='plan' ? '준비 중' : '주소 등록 전'}</button>`;
-  return `<article class="card ${st.cls}" id="app-${esc(a.id)}" data-id="${esc(a.id)}" tabindex="0">
-    <div class="thumb">${thumb}</div>
+  return `<article class="card ${st.cls}${lock ? ' locked' : ''}" id="app-${esc(a.id)}" data-id="${esc(a.id)}" tabindex="0">
+    <div class="thumb">${thumb}${lock ? `<div class="lk">${LOCK}</div>` : ''}</div>
     <div class="body"><div class="hrow"><h3>${esc(a.title)}</h3><span class="pill ${st.cls}">${st.short}</span></div><p>${esc(a.desc)}</p><div class="tags">${tags}</div></div>
     ${links ? `<div class="extra">${links}</div>` : ''}
     <div class="actions">${openBtn}
@@ -282,12 +342,13 @@ function card(a){
 function miniCard(a){
   const st = STATUS[a.status] || STATUS.plan;
   const sc = SUBJECT_COLORS[(a.subjects||[])[0]] || '#999';
+  const lock = isLocked(a);
   const who = [...(a.subjects||[]), ...gradeText(a.grades||[])].join(' · ');
   const thumb = a.thumb ? `<img src="${esc(a.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : `<div class="ph">${esc((a.title||'?').slice(0,2))}</div>`;
-  const btns = a.url ? `<button class="ib" data-act="copy" title="링크 복사" aria-label="링크 복사"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.5 9.5l3-3"/><path d="M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1"/><path d="M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1"/></svg></button><button class="ib" data-act="qr" title="QR" aria-label="QR">QR</button>` : '';
-  const extra = (a.links||[]).map(l=>`<a class="ib" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.label)}" aria-label="${esc(l.label)}" onclick="event.stopPropagation()"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 3.5h4.5A1.5 1.5 0 0 1 8 5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg></a>`).join('');
-  return `<article class="card mini ${st.cls}" style="--sc:${sc}" id="app-${esc(a.id)}" data-id="${esc(a.id)}" tabindex="0" title="${esc(a.title)}: ${esc(a.desc)}${a._pushed && ago(a._pushed) ? ` (${ago(a._pushed)})` : ''}">
-    <div class="thumb">${thumb}</div>
+  const btns = a.url && !lock ? `<button class="ib" data-act="copy" title="링크 복사" aria-label="링크 복사"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.5 9.5l3-3"/><path d="M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1"/><path d="M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1"/></svg></button><button class="ib" data-act="qr" title="QR" aria-label="QR">QR</button>` : '';
+  const extra = (lock ? [] : a.links||[]).map(l=>`<a class="ib" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.label)}" aria-label="${esc(l.label)}" onclick="event.stopPropagation()"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 3.5h4.5A1.5 1.5 0 0 1 8 5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg></a>`).join('');
+  return `<article class="card mini ${st.cls}${lock ? ' locked' : ''}" style="--sc:${sc}" id="app-${esc(a.id)}" data-id="${esc(a.id)}" tabindex="0" title="${esc(a.title)}: ${esc(a.desc)}${a._pushed && ago(a._pushed) ? ` (${ago(a._pushed)})` : ''}">
+    <div class="thumb">${thumb}${lock ? `<div class="lk">${LOCK}</div>` : ''}</div>
     <div class="info"><div class="hrow"><h3>${esc(a.title)}</h3>${a.status === 'live' ? '' : `<span class="pill ${st.cls}">${st.short}</span>`}</div>${FIT.desc ? `<p>${esc(a.desc)}</p>` : ''}
       <div class="meta"><span class="sd"></span><span class="who">${esc(who)}</span>${extra}${btns}</div></div></article>`;
 }
@@ -356,6 +417,7 @@ $('#q').addEventListener('input', e => { state.q = e.target.value.trim(); render
 $('#main').addEventListener('click', e => {
   const c = e.target.closest('.card'); if (!c) return;
   const a = DATA.apps.find(x => x.id === c.dataset.id); if (!a) return;
+  if (isLocked(a)) return askPass(a);
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (act === 'copy') return copy(appShareUrl(a));
   if (act === 'qr') return showQR(a.title, appShareUrl(a));
@@ -446,6 +508,7 @@ function focusDeepLink(){
   catch { $('#main').innerHTML = '<p class="empty">앱 목록(apps.json)을 불러오지 못했어요.</p>'; return; }
   if (DATA.site.title){ $('#title').textContent = DATA.site.title; document.title = DATA.site.title; }
   $('#subtitle').textContent = DATA.site.subtitle || '';
+  $('#relock').hidden = !opened;
   DATA.apps.forEach(a => { if (a.updated) a._pushed = a.updated; });
   render(); focusDeepLink();
   sync();

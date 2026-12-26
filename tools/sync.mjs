@@ -89,7 +89,7 @@ const locate = c => {
   let path = rest.join('/').replace(/index\.html$/, '').replace(/\/$/, '');
   return path.endsWith('.html') ? null : { repo, path };
 };
-const hubPart = h => Object.fromEntries(['desc', 'subjects', 'grades', 'status'].filter(k => h[k] !== undefined).map(k => [k, h[k]]));
+const hubPart = h => Object.fromEntries(['desc', 'subjects', 'grades', 'status', 'pass'].filter(k => h[k] !== undefined).map(k => [k, h[k]]));
 async function lastCommit(repo, branch, path) {
   const c = await api(`/repos/${user}/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=1${path ? '&path=' + encodeURIComponent(path) : ''}`);
   return c?.[0] ? { sha: c[0].sha, date: c[0].commit.committer.date } : null;
@@ -192,7 +192,7 @@ for (const r of repos) {
     while (data.apps.some(c => c.id === id)) id += '-2';
     const card = { id, title: cardTitle(app.title) || path || r.name, desc: shorten(app.intro || r.description || '새로 올라온 앱이에요.'),
       subjects: guessSubjects(app.text), grades: guessGrades(app.text), status: 'dev', ...(path ? {} : { repo: r.name }), url };
-    if (app.hub) for (const k of ['title', 'desc', 'subjects', 'grades', 'status', 'hide']) if (app.hub[k] !== undefined) card[k] = app.hub[k];
+    if (app.hub) for (const k of ['title', 'desc', 'subjects', 'grades', 'status', 'hide', 'pass']) if (app.hub[k] !== undefined) card[k] = app.hub[k];
     data.apps.push(card); have.add(key);
     state.cards[id] = { sha: commit.sha, title: app.title, intro: app.intro, ...(app.hub && { hub: hubPart(app.hub) }), autoThumb: true, shot: 'need' }; fresh.add(id);
     notes.push(`새 카드: ${card.title}`);
