@@ -89,6 +89,7 @@ const locate = c => {
   let path = rest.join('/').replace(/index\.html$/, '').replace(/\/$/, '');
   return path.endsWith('.html') ? null : { repo, path };
 };
+const hubPart = h => Object.fromEntries(['desc', 'subjects', 'grades', 'status'].filter(k => h[k] !== undefined).map(k => [k, h[k]]));
 async function lastCommit(repo, branch, path) {
   const c = await api(`/repos/${user}/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=1${path ? '&path=' + encodeURIComponent(path) : ''}`);
   return c?.[0] ? { sha: c[0].sha, date: c[0].commit.committer.date } : null;
@@ -193,7 +194,7 @@ for (const r of repos) {
       subjects: guessSubjects(app.text), grades: guessGrades(app.text), status: 'dev', ...(path ? {} : { repo: r.name }), url };
     if (app.hub) for (const k of ['title', 'desc', 'subjects', 'grades', 'status', 'hide']) if (app.hub[k] !== undefined) card[k] = app.hub[k];
     data.apps.push(card); have.add(key);
-    state.cards[id] = { sha: commit.sha, title: app.title, intro: app.intro, autoThumb: true, shot: 'need' }; fresh.add(id);
+    state.cards[id] = { sha: commit.sha, title: app.title, intro: app.intro, ...(app.hub && { hub: hubPart(app.hub) }), autoThumb: true, shot: 'need' }; fresh.add(id);
     notes.push(`새 카드: ${card.title}`);
   }
 }
@@ -219,6 +220,14 @@ for (const c of data.apps) {
   }
   if (s.intro && app.intro && similar(s.intro, app.intro) < .5) {
     notes.push(`소개 바뀜: ${c.title}`); c.desc = shorten(app.intro); s.shot = 'need';
+  }
+  if (app.hub) { // hub.json에서 바뀐 항목만 카드에 옮긴다 (손으로 다듬은 나머지는 그대로)
+    const hub = hubPart(app.hub);
+    const moved = s.hub ? Object.keys(hub).filter(k => JSON.stringify(hub[k]) !== JSON.stringify(s.hub[k])) : [];
+    for (const k of moved) c[k] = hub[k];
+    if (moved.length) notes.push(`hub.json 바뀜: ${c.title}`);
+    if (moved.includes('desc')) s.shot = 'need';
+    s.hub = hub;
   }
   s.sha = commit.sha; if (app.title) s.title = app.title; if (app.intro) s.intro = app.intro;
 }
