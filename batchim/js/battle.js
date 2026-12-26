@@ -1,13 +1,15 @@
 // 싸움 규칙. 화면과 소리를 모르고, 일어난 일을 events에 쌓기만 한다(시험에서 그대로 돌림).
-import { WORDS, BASES, MONS, STAGES, BOSSES, compose, homophones } from './data.js';
+import { WORDS, REAL, MONS, STAGES, BOSSES, SOUND, compose } from './data.js';
 
 export const X_STONE = 268, X_LEAK = 330, X_SPAWN = 1340, X_MAX = 1210;
-const TRAY = 7;
+const TRAY = 9;
 
 export function endless(chOpen) {
   const pool = STAGES.filter((s) => s.ch <= chOpen);
-  const words = [...new Set(pool.flatMap((s) => s.words))];
-  return { i: -1, ch: chOpen, no: 0, endless: true, words, mons: { m1: 3, m2: 1, m3: 1, m4: 1, m5: 1, m6: 1 }, count: Infinity, gap: 6.6, want: { L: 1, P: 4 }, tray: [...new Set(pool.flatMap((s) => [...s.tray]))].join(''), lanes: 3 };
+  // 받침 아홉 개를 골라 그것으로 만들 수 있는 낱말만 낸다. 그래서 놀 때마다 다르다.
+  const js = [...new Set(pool.flatMap((s) => [...s.tray]))]; while (js.length > TRAY) js.splice(Math.floor(Math.random() * js.length), 1);
+  const words = [...new Set(pool.flatMap((s) => s.words))].filter((w) => js.includes(WORDS[w].jong));
+  return { i: -1, ch: chOpen, no: 0, endless: true, words, mons: { m1: 3, m2: 1, m3: 1, m4: 1, m5: 1, m6: 1 }, count: Infinity, gap: 6.6, want: { L: 1, P: 4 }, tray: js.join(''), lanes: 3 };
 }
 
 export class Battle {
@@ -17,13 +19,13 @@ export class Battle {
     this.up = { heart: 0, club: 0, slow: 0, pillow: 0, ...opt.up };
     this.speed = opt.speed || 1; // 거북이 .7, 토끼 1, 치타 1.4
     this.assist = opt.assist || 0; // 지고 다시 할 때마다 1씩 오른다
+    this.mute = opt.mute; // 목소리를 껐으면 소리로 묻지 않는다
     this.weak = opt.weak || {}; // 받침마다 최근에 틀린 정도
     this.t = 0; this.heartMax = 5 + this.up.heart; this.hearts = this.heartMax; this.pillow = this.up.pillow;
     this.gauge = 0; this.combo = 0; this.best = 0; this.coins = 0; this.happy = 0; this.lost = 0;
-    this.mons = []; this.id = 0; this.ev = []; this.log = []; this.wrong = 0; this.heat = 0; this.over = null; this.stun = 0;
+    this.mons = []; this.id = 0; this.ev = []; this.log = []; this.wrong = 0; this.right = 0; this.heat = 0; this.over = null; this.stun = 0;
     this.lanes = [0, 1, 2].map((i) => ({ i, on: stage.lanes === 3 || (stage.lanes === 1 ? i === 1 : i !== 0), base: null, at: 0, lock: 0, wall: null, target: null, slow: 0, ice: 0, flip: 0 }));
-    const all = [...stage.tray];
-    this.tray = this.shuffle(all).slice(0, TRAY).sort((a, b) => a < b ? -1 : 1).map((j) => ({ j, cd: 0, slime: 0 }));
+    this.tray = [...new Set(stage.tray)].sort((a, b) => a < b ? -1 : 1).map((j) => ({ j, cd: 0, slime: 0 }));
     this.spawned = 0; this.next = 1.2; this.count = stage.endless || stage.boss ? Infinity : Math.round(stage.count * (stage.i === 0 ? 1.25 : 1.6)); this.rush = this.plan(); this.last = []; this.trickT = 11; this.trickN = 0;
     this.goldAt = stage.boss || (stage.i < 2 && !stage.endless) ? -1 : stage.endless ? 12 : Math.round(this.count * 0.62);
     if (stage.boss) this.spawnBoss();
@@ -42,7 +44,7 @@ export class Battle {
   emit(type, d = {}) { this.ev.push({ type, ...d }); }
   v0() {
     const T = (this.s.i === 0 ? 40 : 34) - this.s.ch * 1.9 + (this.s.boss ? 2 : 0) - (this.s.endless ? Math.min(12, this.t / 30) : 0);
-    return ((X_SPAWN - X_LEAK) / T) * this.speed * (1 - 0.07 * this.up.slow) * Math.pow(0.86, Math.min(4, this.assist)) * (1 + 0.55 * this.hot());
+    return ((X_SPAWN - X_LEAK) / T) * this.speed * (this.s.endless ? 1 + Math.max(0, this.t - 200) / 500 : 1) * (1 - 0.07 * this.up.slow) * Math.pow(0.86, Math.min(4, this.assist)) * (1 + 0.55 * this.hot());
   }
   // 척척 맞히면 달아올라 먹깨비가 더 빨리, 더 많이 온다. 틀리거나 놓치면 식는다.
   hot() { return this.assist ? this.heat * 0.4 : this.heat; }
@@ -56,7 +58,8 @@ export class Battle {
   }
   want(kind) {
     const w = this.word(); let mode = MONS[kind].ear ? 'S' : this.pick(this.s.want);
-    if (mode === 'S' && homophones(w).length) mode = 'P';
+    // 판에 소리가 같은 받침이 또 있으면 소리만으로는 가릴 수 없으니 그림을 보여 준다.
+    if (mode === 'S' && (this.mute || this.tray.some((t) => t.j !== WORDS[w].jong && SOUND[t.j] === SOUND[WORDS[w].jong]))) mode = 'P';
     return { w, mode, tries: 0, hint: false };
   }
   spawn(kind, lane) {
@@ -81,21 +84,11 @@ export class Battle {
       const f = this.front(l.i);
       let t = this.mons.find((m) => m.id === l.target && !m.out && m.lane === l.i);
       if (!t || (f && f !== t && f.x < t.x - 70)) t = f;
+      if (this.boss && this.boss.lane === l.i && !this.boss.out && (this.boss.charge > 0 || this.boss.dash > 0)) t = this.boss; // 돌진하려는 대장부터 먹일 수 있게
       if ((t && t.id) !== l.target) { l.target = t ? t.id : null; if (t) { t.tt = 0; this.emit('target', { m: t }); } }
       if (l.lock > 0) continue;
       const w = t ? WORDS[t.wants[0].w] : l.base ? null : WORDS[this.s.words[Math.floor(this.rnd() * this.s.words.length)]];
       if (w && w.base !== l.base) { l.base = w.base; l.at = w.at; l.flip = 0.3; this.emit('base', { lane: l.i }); }
-    }
-    this.needs();
-  }
-  need() { return this.lanes.filter((l) => l.on && l.target).map((l) => { const m = this.mons.find((k) => k.id === l.target); return m && m.wants[0] ? WORDS[m.wants[0].w].jong : null; }).filter(Boolean); }
-  needs() {
-    const need = this.need();
-    for (const j of need) {
-      if (this.tray.some((t) => t.j === j)) continue;
-      const free = this.tray.filter((t) => !need.includes(t.j));
-      if (!free.length) continue;
-      const k = free[Math.floor(this.rnd() * free.length)]; k.j = j; k.slime = 0; k.cd = 0.3; this.emit('tile', { k: this.tray.indexOf(k) });
     }
   }
   wipe(k) { const t = this.tray[k]; if (t && t.slime > 0) { t.slime--; this.emit('wipe', { k, left: t.slime }); return true; } return false; }
@@ -127,11 +120,11 @@ export class Battle {
     const m = this.mons.find((x) => x.id === l.target), want = m && !m.out ? m.wants[0] : null;
     const exact = !!want && want.w === word;
     if (want) {
-      this.log.push({ w: want.w, j: WORDS[want.w].jong, got: j, ok: exact, first: want.tries === 0 && !want.hint, mode: want.mode });
-      if (!exact) { want.tries++; this.wrong++; this.warm(-0.12); }
+      this.log.push({ w: want.w, j: WORDS[want.w].jong, got: j, ok: exact && !want.hint, made: exact, first: want.tries === 0, mode: want.mode });
+      if (!exact) { want.tries++; this.wrong++; this.warm(-0.12); if (this.s.i !== 0) { m.x = Math.max(this.leakX(l) + 90, m.x - this.step1()); m.lunge = 0.35; } } else this.right++;
     }
-    t.cd = 0.45; l.word = word; l.lock = W ? 0.95 : 0.9;
-    const r = { lane, word, valid: !!W, exact, jong: j, base: l.base, at: l.at, m };
+    t.cd = exact || !want ? 0.45 : 1.8; l.word = word; l.lock = W ? 0.95 : 0.9;
+    const r = { lane, word, valid: !!W, real: REAL.has(word), exact, want: want && want.w, jong: j, base: l.base, at: l.at, m };
     if (!W) { this.combo = 0; this.emit('miss', r); return r; }
     if (exact) {
       this.combo++; this.best = Math.max(this.best, this.combo);
@@ -140,6 +133,7 @@ export class Battle {
       if (!want.hint && !want.tries) this.warm(m.x > 960 ? 0.13 : m.x > 820 ? 0.05 : 0);
       r.combo = this.combo; r.quick = quick;
     }
+    if (want && !exact) { this.combo = 0; this.emit('other', r); return r; } // 낱말은 맞지만 먹고 싶은 것이 아니다
     this.emit('cast', r);
     if (exact) this.sate(m, word);
     this.effect(lane, W.kind, exact ? m : null, word);
@@ -175,6 +169,9 @@ export class Battle {
     else if (kind === 'tool') go(here.slice(0, 3), (m, p) => { m.push += 110 * p; });
     else if (kind === 'heal') { if (this.hearts < this.heartMax && done) { this.hearts++; this.emit('heal', { lane }); } else this.gauge = Math.min(100, this.gauge + 6); }
   }
+  // 틀리면 먹깨비가 성큼 다가온다. 도움이 커질수록 덜 다가온다.
+  step1() { return 85 / (1 + this.assist); }
+  leakX(l) { return X_LEAK + 34 * ((l.base || '무').length - 1); }
   smash() {
     if (this.gauge < 100 || this.over) return false;
     this.gauge = 0; this.emit('smash');
@@ -193,7 +190,8 @@ export class Battle {
   end(r) {
     if (this.over) return;
     this.over = r; const lost = this.heartMax - this.hearts;
-    this.stars = r === 'win' ? (lost <= 0 ? 3 : lost <= 2 ? 2 : 1) : 0;
+    this.acc = this.right / (this.right + this.wrong || 1); // 별은 하트와 맞힌 비율을 함께 본다
+    this.stars = r === 'win' ? (lost <= 0 && this.acc >= 0.8 ? 3 : lost <= 2 && this.acc >= 0.55 ? 2 : 1) : 0;
     this.crown = this.stars === 3 && !this.wrong; // 하트도 안 잃고 한 번도 안 틀렸을 때
     this.emit('end', { r });
   }
@@ -219,14 +217,14 @@ export class Battle {
     } else if (this.spawned < this.count && this.next <= 0) {
       this.spawnMinion(); this.spawned++;
       if (this.spawned === this.goldAt) { this.spawn('m7'); if (s.endless) this.goldAt += 14; }
-      const g = s.gap * (s.endless ? Math.max(0.55, 1 - this.t / 500) : 1) * (1 + 0.12 * this.assist) / this.speed;
+      const g = s.gap * (s.endless ? Math.max(0.3, 1 - this.t / 500) : 1) * (1 + 0.12 * this.assist) / this.speed;
       this.next = g * (0.85 + this.rnd() * 0.3);
       const r = this.rush.find((q) => this.spawned >= q[0] && this.spawned <= q[0] + q[1]);
       if (r) { if (this.spawned === r[0]) { this.next = 4.5; this.emit('rush', { last: r[0] + r[1] >= this.count }); } else if (this.spawned < r[0] + r[1]) this.next = 1.1 + 0.5 * this.assist; }
     }
     for (const m of this.mons) {
       if (m.out) { m.outT += dt; continue; }
-      m.age += dt; m.tt += dt; if (m.hop > 0) m.hop -= dt; if (m.chew > 0) m.chew -= dt;
+      m.age += dt; m.tt += dt; if (m.hop > 0) m.hop -= dt; if (m.lunge > 0) m.lunge -= dt; if (m.chew > 0) m.chew -= dt;
       const l = this.lanes[m.lane];
       if (m.push > 0) { const d = Math.min(m.push, 620 * dt); m.push -= d; m.x = Math.min(m.x + d, Math.max(m.x, X_MAX)); continue; }
       if (m.stop > 0) { m.stop -= dt; continue; }
@@ -239,7 +237,7 @@ export class Battle {
       m.x = nx;
       const w = m.wants[0];
       if (l.target === m.id && !w.hint && (m.tt * this.speed > this.hintAfter() || w.tries >= 2)) { w.hint = true; this.emit('hint', { m }); }
-      if (m.x <= X_LEAK) this.leak(m);
+      if (m.x <= this.leakX(l)) this.leak(m);
       if (this.over) return;
     }
     this.mons = this.mons.filter((m) => !m.out || m.outT < 1.6);

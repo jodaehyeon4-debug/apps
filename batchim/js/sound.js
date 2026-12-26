@@ -86,7 +86,7 @@ const FX = {
   lose: (t) => { [67, 64, 60, 55].forEach((n, i) => tone(N(n), t + i * 0.2, 0.45, { g: 0.16, type: 'triangle' })); },
   coin: (t) => { tone(N(88), t, 0.08, { g: 0.1, type: 'square' }); tone(N(93), t + 0.07, 0.25, { g: 0.1, type: 'square' }); },
 };
-export function fx(n, a) { if (ac && ac.state === 'running') FX[n](ac.currentTime + 0.005, a); }
+export function fx(n, a) { if (ac && ac.state === 'running' && S.fx) FX[n](ac.currentTime + 0.005, a); }
 
 // ── 음악: 자진모리(한 마디 열두 칸)와 오음 음계. 숫자는 으뜸음에서 센 반음, .은 쉼.
 const SONG = {

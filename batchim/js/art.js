@@ -1,5 +1,5 @@
 // 그림 불러오기와 글자 그리기
-import { COLOR, compose } from './data.js';
+import { ACC, compose } from './data.js';
 export const FONT = 'Jua, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
 let map = {}; const img = {}; export const bgs = {};
 const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -9,6 +9,8 @@ export async function loadArt(step) {
   await Promise.all([...names.map(async (n) => { img[n] = await load(`assets/${n}.webp`); step(); }), document.fonts.load(`40px Jua`, '받침').then(step)]);
 }
 export async function loadBg(n) { return (bgs[n] ||= await load(`assets/${n}.webp`)); }
+// 제 모양 그대로 오려 낸 그림 주소. h는 높이
+export function cutURL(n, h = 160) { const m = map[n], c = document.createElement('canvas'); c.height = Math.min(h, m[4]); c.width = Math.round((c.height * m[3]) / m[4]); c.getContext('2d').drawImage(img[m[0]], m[1], m[2], m[3], m[4], 0, 0, c.width, c.height); return c.toDataURL('image/webp', 0.9); }
 export const hasPic = (n) => n in map;
 export const ratio = (n) => map[n][3] / map[n][4];
 
@@ -28,7 +30,7 @@ export function picURL(n, size = 200, shade = false) {
 
 // 받침만 색이 다른 글자. 받침은 글자 덩어리 가운데 아래쪽에 떨어져 있는 조각들이다.
 const glyphs = new Map();
-export function glyph(word, at, jong, size, ink = '#3d2b1f', col = COLOR[jong]) {
+export function glyph(word, at, jong, size, ink = '#3d2b1f', col = ACC) {
   const key = word + at + size + ink + col; if (glyphs.has(key)) return glyphs.get(key);
   const P = Math.ceil(size * 0.16), w = Math.ceil(size * word.length + P * 2), h = Math.ceil(size + P * 2);
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true });
