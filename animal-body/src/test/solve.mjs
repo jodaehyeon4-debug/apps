@@ -1,9 +1,9 @@
 // 진짜 물리로 길을 찾는다: 표지점마다 최선 우선 탐색. 적은 빼고 쫓기기는 그대로 둔다.
 import{World,BODY}from'../src/sim.js';import{LEVELS}from'../src/levels.js';
-const n=+process.argv[2];const BAN=process.env.BAN?+process.env.BAN:-1;const mk=()=>{const w=new World(LEVELS[n-1]());w.bodies=w.bodies.filter(b=>b!=BAN);w.cow=true;w.ents=w.ents.filter(e=>!e.foe);return w};
+const n=+process.argv[2];const BAN=process.env.BAN?+process.env.BAN:-1;const mk=()=>{const w=new World(LEVELS[n-1]());w.bodies=w.bodies.filter(b=>b!=BAN);w.cow=true;if(!process.env.FOE)w.ents=w.ents.filter(e=>!e.foe);return w};
 const acts=[];for(const h of['','l','r'])for(const v of['','u','d'])for(const j of[0,1])acts.push({l:h=='l',r:h=='r',u:v=='u',d:v=='d',jump:!!j});
 acts.push({act:1},{act:1,r:1},{act:1,d:1});
-const w0=mk();const L=w0.L;const clone=w=>{const c=Object.create(World.prototype);Object.assign(c,w);c.p={...w.p,safe:w.p.safe.slice()};c.ents=w.ents.map(e=>e.k=='lift'||e.k=='flag'||e.k=='cage'||e.k=='door'?{...e}:e);c.ents=c.ents.filter(e=>e.k!='berry'&&e.k!='shard'&&e.k!='heart');c.ev=[];c.changed=[];c.cp=w.cp.slice();c.chase=w.chase?{...w.chase}:null;c.bodies=w.bodies.slice();c.freed=w.freed.slice();c.cdone=w.cdone?.slice();c.hist=null;return c};
+const w0=mk();const L=w0.L;const clone=w=>{const c=Object.create(World.prototype);Object.assign(c,w);c.p={...w.p,safe:w.p.safe.slice()};c.ents=w.ents.map(e=>e.k=='lift'||e.k=='flag'||e.k=='cage'||e.k=="door"||e.foe?{...e}:e);c.ents=c.ents.filter(e=>e.k!='berry'&&e.k!='shard'&&e.k!='heart');c.ev=[];c.changed=[];c.cp=w.cp.slice();c.chase=w.chase?{...w.chase}:null;c.bodies=w.bodies.slice();c.freed=w.freed.slice();c.cdone=w.cdone?.slice();c.hist=null;return c};
 let cur=mk();let frames=0,tot=Date.now(),used={};
 for(let k=0;k<L.way.length;k++){const[gx,gy]=L.way[k];const last=k==L.way.length-1;
   const H=w=>Math.hypot((w.p.x-gx-.5),(w.p.y-gy)*1.0);const start=clone(cur);start.f=0;start.par=null;

@@ -62,7 +62,7 @@ export class World{
       // 벽 타기
       p.climb=0;if(b.climb&&!p.ground&&ix&&p.stun<=0){const X=p.x+ix*(p.w/2+.08);const a=this.tile(X,p.y+.1),c=this.tile(X,p.y+p.h*.7);const ok=t=>SOLID[t]&&t!='I'&&t!='i';if(ok(a)||ok(c)){p.climb=ix;g=0;p.vy+=((iy<0?-5:b.climb)-p.vy)*Math.min(1,dt*16);
           if(p.buf>0){p.vx=-ix*7.5;p.vy=14.5;p.climb=0;p.stun=.13;p.buf=0;p.face=-ix;this.emit('jump')}}}
-      if(p.ground){p.coyote=.1;p.flaps=b.flaps||0}
+      if(p.ground){p.chain=0;p.coyote=.1;p.flaps=b.flaps||0}
       if(p.buf>0&&p.coyote>0){p.vy=b.jump*(onSand?.62:1);p.coyote=0;p.buf=0;p.ground=false;p.squash=-.25;this.emit('jump')}
       else if(jp&&!p.climb&&p.flaps>0&&p.coyote<=0){p.vy=b.flapV;p.flaps--;p.buf=0;this.emit('flap')}
       if(!I.jump&&p.vy>5&&!p.climb&&p.coyote<=0&&!p.spr)p.vy-=dt*46;if(p.vy<=0)p.spr=0;
@@ -98,7 +98,7 @@ export class World{
   // 앞쪽 네모 안에 든 적을 물리친다
   strike(x0,y0,x1,y1,o={}){let n=0;for(const e of this.ents)if(e.on&&e.foe&&e.x>x0-.4&&e.x<x1+.4&&e.y+.45>y0-.4&&e.y+.45<y1+.4){this.pop(e);n++}
     if(this.boss)n+=this.boss.struck(this,x0,y0,x1,y1)?1:0;return n}
-  pop(e){e.on=false;e.back=0;this.emit('pop',{x:e.x,y:e.y+.45,k:e.k})}
+  pop(e,chain=0){e.on=false;e.back=0;this.emit('pop',{chain,x:e.x,y:e.y+.45,k:e.k})}
   action(b,ix,iy){const p=this.p,f=p.face,cy=p.y+p.h/2;p.act=.28;p.actCd=.45;const R=(a,c)=>this.strike(Math.min(p.x,p.x+f*a),cy-c,Math.max(p.x,p.x+f*a),cy+c);
     this.emit('act',{b:b.id});
     switch(b.id){
@@ -114,7 +114,7 @@ export class World{
   slam(){const p=this.p;p.slam=0;this.strike(p.x-2.3,p.y-.8,p.x+2.3,p.y+1.6);let n=0;for(let y=Math.floor(p.y-1.3);y<=Math.floor(p.y+1.7);y++)for(let x=Math.floor(p.x-1.9);x<=Math.floor(p.x+1.9);x++)if(this.tile(x,y)=='i'){this.set(x,y,'.');this.emit('ice',{x:x+.5,y:y+.5});n++}this.emit('slam',{x:p.x,y:p.y,n})}
   entities(dt){const p=this.p,cy=p.y+p.h/2;if(p.slam&&(p.ground||p.water))this.slam();
     if(p.dash>0&&p.hitDash){this.strike(p.x-.6,cy-.5,p.x+.6,cy+.5);if(BODY[p.body].fish||p.body==2){}}else p.hitDash=0;
-    for(const e of this.ents){if(!e.on){continue}e.t+=dt;const dx=e.x-p.x,dy=e.y-cy;
+    this.ents.some(e=>e.tmp&&!e.on)&&(this.ents=this.ents.filter(e=>!e.tmp||e.on));for(const e of this.ents){if(!e.on){continue}e.t+=dt;const dx=e.x-p.x,dy=e.y-cy;
       switch(e.k){
         case'berry':case'shard':case'heart':{if(e.hid)break;if(e.pop){e.y+=(e.ty-e.y)*Math.min(1,dt*7)}const D=Math.hypot(dx,dy);if(e.pull){const s=dt*18/Math.max(.3,D);e.x-=dx*s;e.y-=dy*s}else if(D<1.15&&e.k=='berry'){e.x-=dx*dt*9;e.y-=dy*dt*9}
           if(D<.72){e.on=false;if(e.k=='berry'){this.berries++;if(this.berries%30==0&&p.hp<5)p.hp++}else if(e.k=='shard')this.shards++;else p.hp=Math.min(5,p.hp+1);this.emit(e.k,{x:e.x,y:e.y,i:e.i})}break}
@@ -122,13 +122,17 @@ export class World{
         case'cage':if(Math.abs(dx)<1.05&&Math.abs(e.y+.5-cy)<1.25){if(!e.ask){e.ask=1;this.emit('cage',{e})}}else if(Math.hypot(dx,dy)>2.4)e.ask=0;break;
         case'spring':if(Math.abs(dx)<.75&&p.vy<=0&&p.y>e.y+.2&&p.y<e.y+.75){p.vy=e.v||23;p.spr=1;p.ground=false;p.coyote=0;e.sq=1;p.flaps=BODY[p.body].flaps||0;this.emit('spring',{x:e.x,y:e.y})}e.sq=(e.sq||0)*Math.max(0,1-dt*6);break;
         case'lift':{const w=Math.sin((e.t/e.per)*Math.PI*2),nx=e.x0+w*(e.ax||0),ny=e.y0+w*(e.ay||0);e.vx=(nx-e.x)/dt;e.vy=(ny-e.y)/dt;e.x=nx;e.y=ny;break}
+        case'shot':{e.life-=dt;e.x+=e.vx*dt;if(e.life<=0||this.solid(e.x,e.y)){e.on=false;this.emit('puff',{x:e.x,y:e.y})}else if(p.inv<=0&&Math.abs(dx)<.55&&Math.abs(dy)<.65){if(p.dash>0)this.pop(e);else{e.on=false;this.hurt(1,'shot',Math.sign(e.vx))}}break}
         case'door':if(Math.abs(dx)<.9&&p.y>=e.y-.3&&p.y<e.y+2.2&&!this.done){this.done=true;this.emit('door',{x:e.x,y:e.y})}break;
         default:if(e.foe)this.foe(e,dt)}}}
   foe(e,dt){const p=this.p;if(Math.abs(e.x-p.x)>18)return;if(e.stun>0)e.stun-=dt;
     if(e.k=='cube'||e.k=='spike'){const s=e.k=='cube'?1.7:1.3;const nx=e.x+e.dir*s*dt;const front=nx+e.dir*.45;if(this.solid(front,e.y+.4)||!(this.solid(front,e.y-.3)||this.tile(front,e.y-.3)=='='))e.dir*=-1;else e.x=nx;if(!this.solid(e.x,e.y-.05)&&this.tile(e.x,e.y-.05)!='='&&this.tile(e.x,e.y-.05)!='~'){e.vy-=30*dt;e.y+=e.vy*dt;if(this.solid(e.x,e.y)){e.y=Math.floor(e.y)+1;e.vy=0}if(e.y<-4)e.on=false}}
+    else if(e.k=='hopper'){e.rest=(e.rest??.6+e.x0%1)-dt;const f=e.vy===0;if(f){e.dir=p.x>e.x?1:-1;if(e.rest<=0&&Math.abs(p.x-e.x)<10){e.vy=11.5;e.rest=1.15}}if(e.vy!==0){e.vy-=30*dt;const nx=e.x+e.dir*3*dt;if(!this.solid(nx+e.dir*.4,e.y+.4)&&Math.abs(nx-e.x0)<4)e.x=nx;e.y+=e.vy*dt;if(e.vy<0&&(this.solid(e.x,e.y)||this.tile(e.x,e.y)=='=')){e.y=Math.floor(e.y)+1;e.vy=0;this.emit('hop',{x:e.x,y:e.y})}if(e.y<-4)e.on=false}}
+    else if(e.k=='cannon'){e.dir=p.x>e.x?1:-1;e.cd=(e.cd??1.4)-dt;if(e.cd<=0&&Math.abs(p.x-e.x)<13&&Math.abs(p.y-e.y)<5){e.cd=2.8;e.kick=1;this.ents.push({k:'shot',foe:1,tmp:1,x:e.x+e.dir*.9,y:e.y+.5,x0:e.x,y0:e.y,vx:e.dir*5.2,vy:0,life:3.2,t:0,on:true,dir:e.dir,i:800});this.emit('fire',{x:e.x+e.dir,y:e.y+.5})}e.kick=Math.max(0,(e.kick||0)-dt*3)}
+    else if(e.k=='chaser'){const X=p.x-e.x,Y=p.y+.4-e.y,D=Math.hypot(X,Y);const go=D<8&&p.water&&!(e.stun>0);const tx=go?X/D*2.9:(e.x0-e.x)*.6,ty=go?Y/D*2.9:(e.y0-e.y)*.6+Math.sin(e.t*2)*.3;e.vx+=(tx-e.vx)*Math.min(1,dt*2);e.vy+=(ty-e.vy)*Math.min(1,dt*2);if(this.tile(e.x+e.vx*dt+Math.sign(e.vx)*.4,e.y)=='~')e.x+=e.vx*dt;if(this.tile(e.x,e.y+e.vy*dt+Math.sign(e.vy)*.4)=='~')e.y+=e.vy*dt;if(Math.abs(X)>.2)e.dir=X>0?1:-1}
     else if(!(e.stun>0)){e.x=e.x0+Math.sin(e.t*(e.sp||1))*(e.ax||0);e.y=e.y0+Math.cos(e.t*(e.sp||1)*1.3)*(e.ay||.4);e.dir=Math.cos(e.t*(e.sp||1))>0?1:-1}
-    const oy=e.k=='cube'||e.k=='spike'?.45:0;const ddx=Math.abs(e.x-p.x),top=e.y+oy+.4;if(ddx<.72&&p.y<top&&p.y+p.h>e.y+oy-.4&&p.inv<=0){
-      if((e.k=='cube'||e.k=='flyer')&&p.vy<-.5&&p.y>e.y+oy-.05&&!p.water){this.pop(e);p.vy=this.prev.jump?16:11;p.spr=1;p.flaps=BODY[p.body].flaps||0;p.squash=-.2}
+    const oy=['cube','spike','hopper','cannon'].includes(e.k)?.45:0;const ddx=Math.abs(e.x-p.x),top=e.y+oy+.4;if(ddx<.72&&p.y<top&&p.y+p.h>e.y+oy-.4&&p.inv<=0){
+      if(['cube','flyer','hopper','cannon'].includes(e.k)&&p.vy<-.5+(e.vy||0)*.5&&p.y>e.y+oy-.05&&!p.water){p.chain=(p.chain||0)+1;this.pop(e,p.chain);this.berries+=p.chain-1;p.vy=this.prev.jump?16:11;p.spr=1;p.flaps=BODY[p.body].flaps||0;p.squash=-.2}
       else if(p.dash>0)this.pop(e);else this.hurt(1,e.k,Math.sign(p.x-e.x)||1)}}
   chaseStep(dt){const c=this.chase,p=this.p;
     if(!c){for(const d of this.L.chases||[])if(!d.used&&!this.cdone?.includes(d)&&p.x>=d.at[0]&&p.x<d.at[0]+3&&p.y>=d.at[1]-1&&p.y<d.at[1]+5){this.chase={d,pos:d.from,wait:1.4,end:0};this.cp=[...d.cp];this.emit('chase',{d})}return}
