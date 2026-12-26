@@ -25,6 +25,14 @@ export class Audio2 {
   stop() { const o = this.cur; if (!o) return; this.cur = null; (this.pos ||= {})[o.id] = /^board|lobby/.test(o.id) ? (o.off + C.currentTime - o.t) % o.L : 0; o.g.gain.cancelScheduledValues(C.currentTime); o.g.gain.setValueAtTime(o.g.gain.value, C.currentTime); o.g.gain.linearRampToValueAtTime(0, C.currentTime + .45); o.s.stop(C.currentTime + .5); }
   // 막판에는 조금 빠르게
   hurry(on) { const r = on ? 1.09 : 1; if (this.rate === r || !this.cur) return; this.rate = r; this.cur.s.playbackRate.linearRampToValueAtTime(r, C.currentTime + .25); }
+  // 미리 만들어 둔 목소리. 길이(초)를 돌려주고, 없는 글이면 0
+  async voices(u = 'voice/list.json') { try { this.vl = await (await fetch(u)).json(); } catch (e) { this.vl = {}; } }
+  vbuf(id) { return (this.vb ||= new Map()).get(id) || (this.vb.set(id, fetch(`voice/${id}.mp3`).then(r => r.arrayBuffer()).then(b => C.decodeAudioData(b)).catch(() => null)), this.vb.get(id)); }
+  voice(ids, { soft = 1, keep } = {}) {
+    ids = ids.filter(i => this.vl?.[i]); if (!ids.length) return 0; const d = ids.reduce((a, i) => a + this.vl[i], 0); if (!C || !st.s) return 0; if (keep && this.vEnd > C.currentTime) return 0; this.hush(); const k = this.vk = (this.vk || 0) + 1; this.vEnd = C.currentTime + d + .1; this.duck(true);
+    Promise.all(ids.map(i => this.vbuf(i))).then(l => { if (k != this.vk) return; let t = C.currentTime + .02; this.vs = l.filter(Boolean).map(b => { const s = C.createBufferSource(), g = C.createGain(); g.gain.value = 1.5 * soft; s.buffer = b; s.connect(g); g.connect(FX); s.start(t); t += b.duration - .03; return s; }); this.vEnd = t; clearTimeout(this.vt); this.vt = setTimeout(() => { if (k == this.vk) this.duck(false); }, (t - C.currentTime) * 1000 + 150); }); return d;
+  }
+  hush() { this.vk = (this.vk || 0) + 1; (this.vs || []).forEach(s => { try { s.stop(); } catch (e) { } }); this.vs = []; this.vEnd = 0; this.duck(false); }
   duck(on) { if (!MU || this.dk === on) return; this.dk = on; MU.gain.setTargetAtTime(st.m * .62 * (on ? .5 : 1), C.currentTime, .15); }
 }
 const BUF = new Map(), LEN = { lobby: 66.206897, board1: 62.950820, board2: 75.294118, board3: 55.652174, game1: 46.829268, game2: 50.526316, game3: 65.084746, sneak: 71.111111, brain: 60, boss: 53.333333, dance: 60.952381, final: 68.571429 };

@@ -29,7 +29,7 @@ const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a
 export const SLOT = 1.75, VIEW = 5.2, FOV = 1.0;
 
 export class World {
-  constructor(L, { easy = false, seed = 1, ph = 0 } = {}) {
+  constructor(L, { easy = false, seed = 1, ph = 0, act = -1 } = {}) {
     this.L = L; this.easy = easy; this.seed = seed; const g = this.g = new Grid(L.w, L.h); g.fill(0, 0, L.w, 1, '#'); g.fill(0, L.h - 1, L.w, 1, '#'); g.fill(0, 0, 1, L.h, '#'); g.fill(L.w - 1, 0, 1, L.h, '#'); L.map(g);
     this.Z = L.zones; this.ev = []; this.t = 0; this.time = 0; this.over = null;
     this.boards = L.boards.map((b, i) => ({ i, x: b.x + .5, z: b.z + .5, s: [...b.s], lock: b.lock || [0, 0, 0], off: !!b.off, tl: 0 })); L.boards.forEach(b => g.fill(b.x - 2, b.z, 5, 1, 'X'));
@@ -37,13 +37,21 @@ export class World {
     this.words = []; L.words.forEach(w => this.addWord(w[0], w[1] + .5, w[2] + .5, { inf: w[3] }));
     this.coins = (L.coins || []).map(c => ({ x: c[0] + .5, z: c[1] + .5, got: 0 }));
     this.bots = (L.bots || []).map((b, i) => this.mkBot(b, i));
-    this.carts = (L.carts || []).map((c, i) => ({ i, tags: ['수레'], x: c.p[0][0] + .5, z: c.p[0][1] + .5, p: c.p.map(q => ({ x: q[0] + .5, z: q[1] + .5 })), k: 1, dir: 1, v: c.v || 5, a: 0, w: c.w || 0, r: .62, col: c.col }));
+    this.carts = this.mkCarts(L.carts || []);
     this.folks = (L.folks || []).map((f, i) => this.mkFolk(f, i));
     this.hp = this.max = easy ? 6 : L.hp || 3; this.hits = 0; this.got = 0; this.combo = 0; this.score = 0; this.fixed = 0; this.win = 0;
     this.me = { tags: ['어린이', '나'], x: L.start[0] + .5, z: L.start[1] + .5, a: 0, r: .34, vx: 0, vz: 0, dash: 0, cd: 0, run: 0, inv: 1, hold: null, sp: 0, stun: 0 };
     this.st = { x: this.me.x, z: this.me.z }; this.waves = []; this.stamps = []; this.king = L.king ? { tags: ['대왕'], x: L.king[0] + .5, z: L.king[1] + .5, a: 0, r: .95, hp: 3 - ph, ph, cd: 3, stun: 0, tx: 0, st: 'walk', home: { x: L.king[0] + .5, z: L.king[1] + .5 } } : null;
+    this.actN = -1; if (act >= 0) this.applyAct(act); this.replanCells();
     if (L.arcade) this.arc = { next: 1.5, n: 0, jobs: {} };
   }
+  replanCells() { this.sc = null; }
+  // 2막: 대왕이 법판을 다시 쓴다
+  applyAct(n) {
+    const A = this.L.acts[n]; this.actN = n; for (const i in A.set) { const b = this.boards[i]; b.off = !A.set[i]; if (A.set[i]) { b.s = [...A.set[i]]; b.flash = this.t; b.pop = 4; } } for (const i in A.lock || {}) this.boards[i].lock = A.lock[i];
+    this.words = []; this.me.hold = null; A.words.forEach(w => this.addWord(w[0], w[1] + .5, w[2] + .5)); if (A.bots) this.bots = A.bots.map((b, i) => this.mkBot(b, i)); if (A.carts) this.carts = this.mkCarts(A.carts); this.win = 0; this.me.inv = 2.5; this.me.stun = 0; if (this.hp < this.max) this.hp++; this.replan();
+  }
+  mkCarts(l) { return l.map((c, i) => ({ i, tags: ['수레'], x: c.p[0][0] + .5, z: c.p[0][1] + .5, p: c.p.map(q => ({ x: q[0] + .5, z: q[1] + .5 })), k: 1, dir: 1, v: c.v || 5, a: 0, w: c.w || 0, r: .62, col: c.col })); }
   rnd() { this.seed = this.seed * 16807 % 2147483647; return this.seed / 2147483647; }
   mkBot(b, i) { const p = b.p.map(q => ({ x: q[0] + .5, z: q[1] + .5 })); return { i, tags: ['로봇'], x: p[0].x, z: p[0].z, a: b.a ?? 0, a0: b.a ?? 0, p, k: 0, st: 'walk', r: .4, v: b.v || 1.7, cv: b.fast ? 6.2 : b.fly ? 3.1 : 3.75, fly: !!b.fly, fast: !!b.fast, wait: 0, see: 0, look: this.rnd() * 6, path: null, pt: 0, lost: 0, tgt: null, calm: 0 }; }
   mkFolk(f, i) { return { i, k: f.k, hat: f.hat || 0, tags: f.tags, x: f.at[0] + .5, z: f.at[1] + .5, home: { x: f.at[0] + .5, z: f.at[1] + .5 }, goal: f.goal, spot: { x: f.spot[0] + .5, z: f.spot[1] + .5 }, act: f.act, say: f.say, a: 0, r: .34, st: 'wait', done: !!f.done, path: null, pt: 0, sp: 0, stun: 0, job: f.job, gone: 0 }; }
@@ -85,9 +93,9 @@ export class World {
   sees(b, e) { const d = D(b, e); if (d > VIEW * (b.fly ? .55 : 1)) return false; if (e == this.me && this.bush(e) && d > .9) return false; if (b.fly) return true; if (d > 1.1 && Math.abs(wrap(Math.atan2(e.x - b.x, e.z - b.z) - b.a)) > FOV * .5 + .02) return false; return this.sight(b, e); }
   // ── 한 걸음. inp: {x, z, dash, act}
   step(dt, inp) {
-    this.t += dt; if (this.over) { this.pend(dt); return; } this.time += dt; this.player(dt, inp); this.words.forEach(w => { if (w.tl && (w.tl -= dt) <= 0) w.dead = 1; }); if (this.words.some(w => w.dead)) this.words = this.words.filter(w => !w.dead);
+    this.t += dt; if (this.over) { this.pend(dt); return; } this.time += dt; this.player(dt, inp); this.words.forEach(w => { if (w.fly > 0 && (w.fly -= dt) <= 0) this.noise(w); if (w.tl && (w.tl -= dt) <= 0) w.dead = 1; }); if (this.words.some(w => w.dead)) this.words = this.words.filter(w => !w.dead);
     this.carts.forEach(c => this.cart(c, dt)); this.folks.forEach(f => this.folk(f, dt)); this.bots.forEach(b => this.bot(b, dt)); if (this.king) this.boss(dt); if (this.arc) this.arcade(dt); this.pend(dt);
-    if (!this.king && !this.arc) { if (this.folks.length && this.folks.every(f => f.done)) { if ((this.win += dt) > 1.3) this.end('win'); } else this.win = 0; }
+    if (!this.king && !this.arc) { if (this.folks.length && this.folks.every(f => f.done)) { if ((this.win += dt) > 1.3) { if (this.L.acts?.[this.actN + 1]) { this.win = -9; this.say({ t: 'twist', n: this.actN + 1 }); if (this.auto) this.applyAct(this.actN + 1); } else this.end('win'); } } else this.win = 0; }
   }
   pend() { }
   end(k) { if (this.over) return; this.over = k; this.say({ t: k }); }
@@ -104,16 +112,18 @@ export class World {
   // 손이 닿는 것: 법판 칸이나 바닥 낱말
   target() {
     const m = this.me; let best = null, bd = 9; for (const b of this.boards) { if (b.off) continue; for (let i = 0; i < 3; i++) { const p = { x: b.x + (i - 1) * SLOT, z: b.z + .9 }, d = Math.hypot((p.x - m.x), (p.z - m.z) * .8); if (d < 1.25 && m.z > b.z && d < bd) { best = { b, i }; bd = d; } } }
-    if (best && m.hold) return best; let w = null, wd = 1.15; for (const q of this.words) { const d = D(q, m); if (d < wd) { w = q; wd = d; } } return w ? { w } : best;
+    if (best && m.hold) return best; let w = null, wd = 1.15; for (const q of this.words) { if (q.fly > 0) continue; const d = D(q, m); if (d < wd) { w = q; wd = d; } } return w ? { w } : best;
   }
   act() {
     const m = this.me, n = this.near; if (n?.b) {
       const { b, i } = n; if (!m.hold) { this.say({ t: 'need', b, i }); return; } if (b.lock[i]) { this.say({ t: 'lock', b, i }); return; } if (kindOf(m.hold.w) != i || (b.s[1] == '법') != ['exempt', 'obey'].includes(i == 2 ? m.hold.w : b.s[2] || (b.s[1] == '법' ? 'obey' : 'no'))) { this.say({ t: 'type', b, i, k: kindOf(m.hold.w) }); return; }
-      const old = b.s[i]; b.s[i] = m.hold.w; m.hold = old ? { w: old, inf: 0 } : null; b.pop = i + 1; b.flash = this.t; this.say({ t: 'put', b, i }); this.replan(); return;
+      const old = b.s[i]; b.s[i] = m.hold.w; m.hold = old ? { w: old, inf: 0 } : null; b.pop = i + 1; b.flash = this.t; this.say({ t: 'put', b, i }); this.replan(); if (this.arc) this.rack(b.s[i]); return;
     }
     if (n?.w) { const w = n.w; if (!w.inf) this.words = this.words.filter(q => q != w); const h = m.hold; m.hold = { w: w.w }; this.say({ t: 'grab', x: w.x, z: w.z, w: w.w }); if (h && !(w.inf && this.arc)) this.drop(h.w, w.inf ? m.x : w.x, w.inf ? m.z + .5 : w.z); return; }
-    if (m.hold) { const h = m.hold; m.hold = null; const x = m.x + Math.sin(m.a) * .7, z = m.z + Math.cos(m.a) * .7, ok = !this.g.solid(Math.floor(x), Math.floor(z)); this.drop(h.w, ok ? x : m.x, ok ? z : m.z); this.say({ t: 'drop' }); }
+    if (m.hold) { const h = m.hold; m.hold = null; let q = { x: m.x, z: m.z }; for (let d = 4.6; d > .5; d -= .3) { const p = { x: m.x + Math.sin(m.a) * d, z: m.z + Math.cos(m.a) * d }; if (!this.g.solid(Math.floor(p.x), Math.floor(p.z)) && this.path(m, p)) { q = p; break; } } const w = this.addWord(h.w, q.x, q.z, { tl: this.arc ? 6 : 0 }); w.fly = .4; w.fx = m.x; w.fz = m.z; this.say({ t: 'throw' }); }
   }
+  // 낱말이 떨어지는 소리에 가까운 로봇이 가 본다
+  noise(w) { this.say({ t: 'land', x: w.x, z: w.z }); for (const b of this.bots) if (!b.duty && b.st != 'chase' && b.st != 'leave' && Math.hypot(b.x - w.x, b.z - w.z) < 7) { b.st = 'check'; b.tx = { x: w.x, z: w.z }; b.lost = 4.5; b.path = null; this.say({ t: 'heard', b }); } }
   drop(w, x, z) { this.addWord(w, x, z, { tl: this.arc ? 6 : 0 }); }
   replan() { [...this.bots, ...this.folks].forEach(e => { e.path = null; e.pt = 0; }); }
   hurt(why, e) {
@@ -171,14 +181,23 @@ export class World {
     if (k.stun > 0) { k.stun -= dt; k.sp = 0; if (k.stun <= 0) { k.ph++; k.st = 'walk'; k.cd = 2.6; this.setPhase(); this.waves.push({ x: k.x, z: k.z, r: .8, v: 7 }); this.say({ t: 'boom', x: k.x, z: k.z }); } return; }
     for (const w of this.waves) { w.r += w.v * dt; const d = D(w, m); if (Math.abs(d - w.r) < .38 && m.dash <= 0) this.hurt('wave', k); } this.waves = this.waves.filter(w => w.r < 13);
     for (const s of this.stamps) { s.t -= dt; if (s.t <= 0 && !s.d) { s.d = 1; this.say({ t: 'stamp', x: s.x, z: s.z }); if (D(s, m) < s.r) this.hurt('stamp', k); } } this.stamps = this.stamps.filter(s => s.t > -.35);
-    k.cd -= dt; k.sp = 0; if (k.st == 'aim') { this.turn(k, Math.atan2(m.x - k.x, m.z - k.z), dt, 6); if (k.cd <= 0) { k.st = 'walk'; k.cd = [3.1, 2.7, 2.3][k.ph] * (this.easy ? 1.4 : 1); if (k.mv == 'ring') { const n = k.ph > 1 ? 2 : 1; for (let i = 0; i < n; i++) this.waves.push({ x: k.x, z: k.z, r: .8 - i * 3.4, v: 5.5 }); this.say({ t: 'boom', x: k.x, z: k.z }); } } return; }
-    if (k.cd <= 0) { k.st = 'aim'; k.n = (k.n || 0) + 1; k.mv = k.n % 3 == 0 ? 'ring' : 'stamp'; k.cd = .8; this.say({ t: 'aim', mv: k.mv }); if (k.mv == 'stamp') { const n = 1 + k.ph; for (let i = 0; i < n; i++) this.stamps.push({ x: m.x + m.vx * .35 * i + (i ? (this.rnd() - .5) * 3 : 0), z: m.z + m.vz * .35 * i + (i ? (this.rnd() - .5) * 3 : 0), r: 1.35, t: 1.2 + i * .22, T: 1.2 + i * .22 }); } return; }
-    if (!k.tg || D(k, k.tg) < .3) k.tg = { x: k.home.x + (this.rnd() - .5) * 9, z: k.home.z + (this.rnd() - .5) * 4 }; const d = D(k, k.tg); k.x += (k.tg.x - k.x) / d * 1.5 * dt; k.z += (k.tg.z - k.z) / d * 1.5 * dt; this.turn(k, Math.atan2(k.tg.x - k.x, k.tg.z - k.z), dt, 4); k.sp = 1.5; this.hitWall(k); if (D(k, m) < 1.3) this.hurt('king', k);
+    k.cd -= dt; k.sp = 0; if (k.st == 'aim') { this.turn(k, Math.atan2(m.x - k.x, m.z - k.z), dt, 6); if (k.cd <= 0) { k.st = 'walk'; k.cd = [3.4, 3, 2.7][k.ph] * (this.easy ? 1.4 : 1); if (k.mv == 'ring') { const n = k.ph > 1 ? 2 : 1; for (let i = 0; i < n; i++) this.waves.push({ x: k.x, z: k.z, r: .8 - i * 4.4, v: 5 }); this.say({ t: 'boom', x: k.x, z: k.z }); } } return; }
+    if (k.cd <= 0) { k.st = 'aim'; k.n = (k.n || 0) + 1; k.mv = k.n % 3 == 0 ? 'ring' : 'stamp'; k.cd = .9; this.say({ t: 'aim', mv: k.mv }); if (k.mv == 'stamp') { const n = 1 + k.ph; for (let i = 0; i < n; i++) this.stamps.push({ x: m.x + m.vx * .35 * i + (i ? (this.rnd() - .5) * 3 : 0), z: m.z + m.vz * .35 * i + (i ? (this.rnd() - .5) * 3 : 0), r: 1.3, t: 1.3 + i * .25, T: 1.3 + i * .25 }); } return; }
+    if (!k.tg || D(k, k.tg) < .3) k.tg = { x: k.home.x + (this.rnd() - .5) * 9, z: k.home.z + (this.rnd() - .5) * 4 }; const d = D(k, k.tg); k.x += (k.tg.x - k.x) / d * 1.5 * dt; k.z += (k.tg.z - k.z) / d * 1.5 * dt; this.turn(k, Math.atan2(m.x - k.x, Math.max(.6, m.z - k.z)), dt, 4); k.sp = 1.5; this.hitWall(k); if (D(k, m) < 1.3) this.hurt('king', k);
   }
   // ── 끝없이 출동
+  // 이 낱말을 끼우면 그 자리 이웃이 모두 풀려나는가
+  fixes(J, w) { const i = kindOf(w), b = J.b; if (b.lock[i] || i == 1 || b.s[i] == w) return false; const s = [...b.s]; s[i] = w; return J.F.every(f => { if (s[0] != '누구나' && !f.tags.includes(s[0])) return true; return !(s[2] == 'no' || s[2] == 'work' || s[2] == 'rest' || s[2] == 'talkno' && f.act == 'talk'); }); }
+  // 창고의 낱말을 새로 놓는다. 열린 일마다 맞는 낱말이 적어도 하나는 있다
+  rack(used) {
+    const R = this.words.filter(q => q.inf), J = Object.values(this.arc.jobs).filter(j => !j.end), P = [['ok', 'runno', 'talkok'], ['로봇', '수레', '대왕']], X = [['no', 'talkno', 'work', 'rest'], ['토끼', '곰', '어린이', '어른', '노인', '누구나']], pick = l => l[this.rnd() * l.length | 0], put = (q, v) => { if (q.w != v) { q.w = v; q.born = this.t; this.say({ t: 'rack', x: q.x, z: q.z }); } };
+    if (used) for (const q of R) if (q.w == used || !J.some(j => this.fixes(j, q.w))) { const k = kindOf(q.w) == 2 ? 0 : 1, l = X[k].filter(v => !R.some(r => r.w == v)); if (l.length) put(q, pick(l)); }
+    for (const j of J) { if (R.some(q => this.fixes(j, q.w)) || this.me.hold && this.fixes(j, this.me.hold.w)) continue; const l = P.flat().filter(v => this.fixes(j, v)); if (!l.length) continue; const v = pick(l), k = kindOf(v), c = R.filter(q => kindOf(q.w) == k).sort((a, b) => J.filter(o => this.fixes(o, a.w)).length - J.filter(o => this.fixes(o, b.w)).length)[0]; if (c) put(c, v); }
+  }
   arcade(dt) {
     const A = this.arc; A.next -= dt; const open = this.boards.filter(b => !A.jobs[b.i]), busy = this.boards.length - open.length; if (A.next <= 0 && open.length && busy < Math.min(4, 1 + (A.n / 3 | 0))) {
-      const b = open[this.rnd() * open.length | 0], T = this.L.jobs[b.i], j = T[this.rnd() * T.length | 0], lim = Math.max(15, 30 - A.n * .7) * (this.easy ? 1.4 : 1); b.s = [...j.s]; b.off = false; b.flash = this.t; b.pop = 4; A.n++; const F = j.f.map((f, i) => { const q = this.mkFolk({ ...f, job: b.i }, this.fid = (this.fid ?? 20) + 1); this.folks.push(q); return q; }); A.jobs[b.i] = { b, F, t: lim, T: lim, w: 0 }; A.next = Math.max(2.5, 8 - A.n * .35); this.say({ t: 'job', b }); this.replan(); }
+      const b = open[this.rnd() * open.length | 0], T = this.L.jobs[b.i], j = T[this.rnd() * T.length | 0], lim = Math.max(17, 34 - A.n * .65) * (this.easy ? 1.4 : 1); b.s = [...j.s]; b.off = false; { const q = A.n < 1 ? .4 : this.rnd(); b.lock = q < .42 ? [1, 1, 0] : q < .84 ? [0, 1, 1] : [0, 1, 0]; } b.flash = this.t; b.pop = 4; A.n++; const F = j.f.map((f, i) => { const q = this.mkFolk({ ...f, job: b.i }, this.fid = (this.fid ?? 20) + 1); this.folks.push(q); return q; }); A.jobs[b.i] = { b, F, t: lim, T: lim, w: 0 }; A.next = Math.max(2.5, 8 - A.n * .35); this.say({ t: 'job', b }); this.replan(); this.rack(); }
+    if (!busy) A.next = Math.min(A.next, .7);
     for (const i in A.jobs) { const J = A.jobs[i]; if (J.end) { if ((J.end -= dt) <= 0) { J.F.forEach(f => { f.gone = 1; this.say({ t: 'bye', f }); }); this.folks = this.folks.filter(f => !f.gone); J.b.s = [null, null, null]; J.b.off = true; delete A.jobs[i]; } continue; } J.t -= dt; J.b.tl = Math.max(0, J.t / J.T);
       if (J.F.every(f => f.done)) { if ((J.w += dt) > .15) { this.combo++; this.fixed++; const p = 100 + Math.round(J.t * 5) + (Math.min(this.combo, 10) - 1) * 20; this.score += p; J.end = 1.5; J.b.tl = 0; this.say({ t: 'fix', b: J.b, p, c: this.combo }); if (this.fixed % 5 == 0) { this.coins.forEach(c => c.got = 0); if (this.hp < this.max) { this.hp++; this.say({ t: 'heal' }); } } } } else { J.w = 0; if (J.t <= 0) { J.end = .6; J.b.tl = 0; this.combo = 0; this.hp--; this.hits++; this.say({ t: 'miss', b: J.b }); if (this.hp <= 0) this.end('lose'); } } }
   }
