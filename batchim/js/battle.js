@@ -1,5 +1,5 @@
 // 싸움 규칙. 화면과 소리를 모르고, 일어난 일을 events에 쌓기만 한다(시험에서 그대로 돌림).
-import { WORDS, BASES, MONS, STAGES, CHAPTERS, SOUND, compose, atOf, homophones } from './data.js';
+import { WORDS, BASES, MONS, STAGES, BOSSES, compose, homophones } from './data.js';
 
 export const X_STONE = 268, X_LEAK = 330, X_SPAWN = 1340, X_MAX = 1210;
 const TRAY = 7;
@@ -20,11 +20,12 @@ export class Battle {
     this.weak = opt.weak || {}; // 받침마다 최근에 틀린 정도
     this.t = 0; this.heartMax = 5 + this.up.heart; this.hearts = this.heartMax; this.pillow = this.up.pillow;
     this.gauge = 0; this.combo = 0; this.best = 0; this.coins = 0; this.happy = 0; this.lost = 0;
-    this.mons = []; this.id = 0; this.ev = []; this.log = []; this.over = null; this.stun = 0;
-    this.lanes = [0, 1, 2].map((i) => ({ i, on: stage.lanes === 3 || (stage.lanes === 1 ? i === 1 : i !== 0), base: null, at: 0, lock: 0, wall: null, target: null, slow: 0, flip: 0 }));
+    this.mons = []; this.id = 0; this.ev = []; this.log = []; this.wrong = 0; this.heat = 0; this.over = null; this.stun = 0;
+    this.lanes = [0, 1, 2].map((i) => ({ i, on: stage.lanes === 3 || (stage.lanes === 1 ? i === 1 : i !== 0), base: null, at: 0, lock: 0, wall: null, target: null, slow: 0, ice: 0, flip: 0 }));
     const all = [...stage.tray];
     this.tray = this.shuffle(all).slice(0, TRAY).sort((a, b) => a < b ? -1 : 1).map((j) => ({ j, cd: 0, slime: 0 }));
-    this.spawned = 0; this.next = 1.2; this.count = stage.endless || stage.boss ? Infinity : Math.round(stage.count * (stage.i === 0 ? 1.25 : 1.6)); this.rush = this.plan(); this.last = []; this.slimeT = 14;
+    this.spawned = 0; this.next = 1.2; this.count = stage.endless || stage.boss ? Infinity : Math.round(stage.count * (stage.i === 0 ? 1.25 : 1.6)); this.rush = this.plan(); this.last = []; this.trickT = 11; this.trickN = 0;
+    this.goldAt = stage.boss || (stage.i < 2 && !stage.endless) ? -1 : stage.endless ? 12 : Math.round(this.count * 0.62);
     if (stage.boss) this.spawnBoss();
     this.retarget();
   }
@@ -41,8 +42,11 @@ export class Battle {
   emit(type, d = {}) { this.ev.push({ type, ...d }); }
   v0() {
     const T = (this.s.i === 0 ? 40 : 34) - this.s.ch * 1.9 + (this.s.boss ? 2 : 0) - (this.s.endless ? Math.min(12, this.t / 30) : 0);
-    return ((X_SPAWN - X_LEAK) / T) * this.speed * (1 - 0.07 * this.up.slow) * Math.pow(0.86, Math.min(4, this.assist));
+    return ((X_SPAWN - X_LEAK) / T) * this.speed * (1 - 0.07 * this.up.slow) * Math.pow(0.86, Math.min(4, this.assist)) * (1 + 0.55 * this.hot());
   }
+  // 척척 맞히면 달아올라 먹깨비가 더 빨리, 더 많이 온다. 틀리거나 놓치면 식는다.
+  hot() { return this.assist ? this.heat * 0.4 : this.heat; }
+  warm(d) { this.heat = Math.max(0, Math.min(1, this.heat + d)); }
   word() {
     // 최근에 나온 것은 피하고, 자주 틀린 받침이 든 낱말을 더 자주 낸다.
     const o = {};
@@ -96,16 +100,35 @@ export class Battle {
   }
   wipe(k) { const t = this.tray[k]; if (t && t.slime > 0) { t.slime--; this.emit('wipe', { k, left: t.slime }); return true; } return false; }
 
+  // 얼어붙은 돌은 톡톡 눌러 깬다.
+  crack(lane) { const l = this.lanes[lane]; if (this.over || !l || !l.ice) return false; l.ice--; l.iceT = 9; this.emit('crack', { lane, left: l.ice }); return true; }
+  // 대장의 재주
+  trick() {
+    const T = BOSSES[this.s.ch].tricks, B = this.boss; if (!T.length || B.out) return;
+    const k = T[this.trickN++ % T.length], rage = B.wants.length <= B.n / 2; this.trickT = (rage ? 10 : 13) + 2 * this.assist;
+    if (k === 'ink') {
+      const c = this.shuffle(this.tray.map((t, i) => i).filter((i) => !this.tray[i].slime)).slice(0, this.assist ? 1 : 2);
+      for (const i of c) { this.tray[i].slime = 2; this.emit('slime', { k: i, m: B }); }
+    } else if (k === 'ice') {
+      const c = this.shuffle(this.lanes.filter((l) => l.on && l.lock <= 0 && !l.ice)); const l = c.find((q) => q.target) || c[0];
+      if (l) { l.ice = this.assist ? 2 : 3; l.iceT = 9; this.emit('ice', { lane: l.i, m: B }); }
+    } else if (k === 'mix') {
+      const old = [...this.tray]; let n = 0; do this.tray = this.shuffle(old); while (n++ < 9 && this.tray.filter((t, i) => t === old[i]).length > 1);
+      this.emit('mix', { map: old.map((t) => this.tray.indexOf(t)), m: B });
+    } else if (k === 'dash') { B.charge = 3.6 + this.assist; this.emit('charge', { m: B }); }
+  }
+
   // 받침 k를 lane의 글자에 끼운다.
   cast(lane, k) {
     const l = this.lanes[lane], t = this.tray[k];
     if (this.over || !l || !l.on || !t || t.cd > 0 || t.slime > 0 || l.lock > 0 || !l.base) return null;
+    if (l.ice) { this.crack(lane); return null; }
     const j = t.j, word = compose(l.base, j, l.at), W = WORDS[word];
     const m = this.mons.find((x) => x.id === l.target), want = m && !m.out ? m.wants[0] : null;
     const exact = !!want && want.w === word;
     if (want) {
       this.log.push({ w: want.w, j: WORDS[want.w].jong, got: j, ok: exact, first: want.tries === 0 && !want.hint, mode: want.mode });
-      if (!exact) want.tries++;
+      if (!exact) { want.tries++; this.wrong++; this.warm(-0.12); }
     }
     t.cd = 0.45; l.word = word; l.lock = W ? 0.95 : 0.9;
     const r = { lane, word, valid: !!W, exact, jong: j, base: l.base, at: l.at, m };
@@ -114,6 +137,7 @@ export class Battle {
       this.combo++; this.best = Math.max(this.best, this.combo);
       const quick = m.x > 760;
       this.gauge = Math.min(100, this.gauge + (9 + Math.min(6, this.combo) * 1.5 + (quick ? 4 : 0)) * (1 + 0.25 * this.up.club));
+      if (!want.hint && !want.tries) this.warm(m.x > 960 ? 0.13 : m.x > 820 ? 0.05 : 0);
       r.combo = this.combo; r.quick = quick;
     }
     this.emit('cast', r);
@@ -123,12 +147,15 @@ export class Battle {
   }
   sate(m, word) {
     m.wants.shift();
+    if (m.charge > 0) { m.charge = 0; m.foiled = true; this.emit('foil', { m }); }
+    m.dash = 0;
     if (!m.wants.length) {
-      m.out = 'happy'; m.outT = 0; this.happy++; this.emit('happy', { m, word });
+      m.out = 'happy'; m.outT = 0; this.happy++; if (MONS[m.kind].gold) { this.coins += 3; this.emit('gold', { m }); } this.emit('happy', { m, word });
       if (m.kind === 'boss') for (const k of this.mons) if (!k.out) { k.out = 'happy'; k.outT = 0; }
     } else {
-      m.push = m.kind === 'boss' ? 210 : 150; m.stop = 0.7; m.tt = 0; this.emit('bite', { m, word });
+      m.push = m.kind === 'boss' ? 210 : 150; m.stop = m.foiled ? 3 : 0.7; m.foiled = false; m.tt = 0; this.emit('bite', { m, word });
       if (m.kind === 'boss') {
+        if (!m.rage && m.wants.length <= m.n / 2) { m.rage = true; this.trickT = Math.min(this.trickT, 3); this.emit('rage', { m }); }
         const o = this.lanes.filter((l) => l.on && l.i !== m.lane); m.lane = o[Math.floor(this.rnd() * o.length)].i; m.hop = 0.6;
       }
     }
@@ -156,8 +183,9 @@ export class Battle {
   }
   leak(m) {
     const boss = m.kind === 'boss';
+    if (MONS[m.kind].gold) { m.out = 'gone'; m.outT = 0; return; } // 황금 꿀꿀이는 놓쳐도 다치지 않는다
     if (this.pillow > 0) { this.pillow--; this.emit('pillow', { m }); m.push = 260; return; }
-    this.hearts = Math.max(0, this.hearts - (boss ? 2 : 1)); this.combo = 0; this.lost++;
+    this.hearts = Math.max(0, this.hearts - (boss ? 2 : 1)); this.combo = 0; this.lost++; this.warm(-0.4);
     this.emit('leak', { m });
     if (boss) { m.push = 600; m.stop = 1.2; } else { m.out = 'leak'; m.outT = 0; }
     if (this.hearts <= 0) this.end('lose');
@@ -166,31 +194,31 @@ export class Battle {
     if (this.over) return;
     this.over = r; const lost = this.heartMax - this.hearts;
     this.stars = r === 'win' ? (lost <= 0 ? 3 : lost <= 2 ? 2 : 1) : 0;
+    this.crown = this.stars === 3 && !this.wrong; // 하트도 안 잃고 한 번도 안 틀렸을 때
     this.emit('end', { r });
   }
   hintAfter() { return this.assist ? 8 : 13; }
   step(dt) {
     if (this.over) { for (const m of this.mons) if (m.out) m.outT += dt; return; }
-    this.t += dt;
+    this.t += dt; this.warm(-0.008 * dt);
     const v0 = this.hold ? 0 : this.v0(); // 처음 배울 때는 기다려 준다
     for (const t of this.tray) if (t.cd > 0) t.cd = Math.max(0, t.cd - dt);
     for (const l of this.lanes) {
       if (l.lock > 0) { l.lock = Math.max(0, l.lock - dt); if (!l.lock) l.word = null; }
       if (l.flip > 0) l.flip = Math.max(0, l.flip - dt);
       if (l.slow > 0) l.slow -= dt;
+      if (l.ice && (l.iceT -= dt) <= 0) l.ice = 0;
       if (l.wall && (l.wall.t -= dt) <= 0) l.wall = null;
     }
     // 새 먹깨비
     const s = this.s, live = this.mons.filter((m) => !m.out).length;
-    if (!this.hold) this.next -= dt * (live <= 1 ? 1.7 : live === 2 ? 1.25 : live >= 6 ? 0.4 : 1);
+    if (!this.hold) this.next -= dt * (live <= 1 ? 1.7 : live === 2 ? 1.25 : live >= 6 ? 0.4 : 1) * (1 + 1.5 * this.hot());
     if (s.boss) {
       if (this.next <= 0 && live < 5 && !this.boss.out) { this.spawnMinion(); this.next = 7.4 - s.ch * 0.45 + this.assist; }
-      if (s.ch >= 1 && (this.slimeT -= dt) <= 0) {
-        this.slimeT = 15 - s.ch; const c = this.tray.map((t, k) => k).filter((k) => !this.tray[k].slime);
-        if (c.length > 3) { const k = c[Math.floor(this.rnd() * c.length)]; this.tray[k].slime = 2; this.emit('slime', { k, m: this.boss }); }
-      }
+      if ((this.trickT -= dt) <= 0) this.trick();
     } else if (this.spawned < this.count && this.next <= 0) {
       this.spawnMinion(); this.spawned++;
+      if (this.spawned === this.goldAt) { this.spawn('m7'); if (s.endless) this.goldAt += 14; }
       const g = s.gap * (s.endless ? Math.max(0.55, 1 - this.t / 500) : 1) * (1 + 0.12 * this.assist) / this.speed;
       this.next = g * (0.85 + this.rnd() * 0.3);
       const r = this.rush.find((q) => this.spawned >= q[0] && this.spawned <= q[0] + q[1]);
@@ -202,8 +230,10 @@ export class Battle {
       const l = this.lanes[m.lane];
       if (m.push > 0) { const d = Math.min(m.push, 620 * dt); m.push -= d; m.x = Math.min(m.x + d, Math.max(m.x, X_MAX)); continue; }
       if (m.stop > 0) { m.stop -= dt; continue; }
+      if (m.charge > 0) { if ((m.charge -= dt) <= 0) { m.charge = 0; m.dash = 1.1; this.emit('dash', { m }); } continue; }
       // 들어올 때는 빨리 걸어 화면 안으로 온다.
-      let v = v0 * MONS[m.kind].sp * (l.slow > 0 ? 0.45 : 1); if (m.x > 1180) v = Math.max(v, 170);
+      let v = v0 * MONS[m.kind].sp * (m.rage ? 1.12 : 1) * (l.slow > 0 ? 0.45 : 1); if (m.x > 1180) v = Math.max(v, 170);
+      if (m.dash > 0) { m.dash -= dt; v = this.hold ? 0 : 290 * this.speed; }
       let nx = m.x - v * dt;
       if (l.wall && !MONS[m.kind].fly && m.x >= l.wall.x + 40 && nx < l.wall.x + 55) { nx = m.x; m.blocked = true; } else m.blocked = false;
       m.x = nx;
@@ -230,6 +260,7 @@ export class Bot {
     const c = b.lanes.filter((l) => l.target && l.lock <= 0).map((l) => [b.mons.find((m) => m.id === l.target), l]).filter((x) => x[0] && x[0].x < 1250).sort((x, y) => x[0].x - y[0].x)[0];
     if (!c) { this.w = 0.4; return; }
     const need = WORDS[c[0].wants[0].w].jong, hint = c[0].wants[0].hint;
+    if (c[1].ice) { b.crack(c[1].i); this.w = 0.35; return; }
     let k = b.tray.findIndex((t) => t.j === need);
     if (this.rnd() > (hint ? 0.97 : this.acc)) k = Math.floor(this.rnd() * b.tray.length);
     b.cast(c[1].i, k); this.w = this.think * (0.6 + this.rnd() * 0.8);

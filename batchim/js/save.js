@@ -1,6 +1,6 @@
 // 이 기기에만 남는 기록. 이름이나 개인 정보는 받지 않는다.
 const KEY = 'batchim.v1';
-const fresh = () => ({ stars: {}, coins: 0, up: { heart: 0, club: 0, slow: 0, pillow: 0 }, found: {}, traced: {}, jong: {}, mix: {}, speed: 1, music: 0.5, voice: 1, open: false, endless: 0, fails: {}, played: 0 });
+const fresh = () => ({ stars: {}, crown: {}, coins: 0, up: { heart: 0, club: 0, slow: 0, pillow: 0 }, found: {}, traced: {}, jong: {}, mix: {}, speed: 1, music: 0.5, voice: 1, open: false, endless: 0, fails: {}, played: 0 });
 export let S = fresh();
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) S = { ...S, ...o, up: { ...S.up, ...o.up } }; } catch { /* 저장을 막은 기기에서도 놀 수는 있다 */ }
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* 위와 같음 */ } }

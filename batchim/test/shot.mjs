@@ -7,7 +7,7 @@ p.setDefaultTimeout(9000); const S = (n) => p.screenshot({ path: `/tmp/s_${name}
 await p.goto('http://localhost:8123/batchim/'); await p.waitForSelector('.play');
 const T = list.split(',');
 if (T.includes('title')) await S('title');
-await p.click('.play'); await p.waitForTimeout(700); if (T.includes('teach')) await S('teach');
+await p.click('.play'); await p.waitForTimeout(900); if (T.includes('teach')) await S('story');
 await p.evaluate(() => { const S = __game.S; S.open = true; for (const w of ['문', '물', '곰', '공', '별', '빗']) S.found[w] = 1; S.coins = 30; S.stars = { 0: 3, 1: 2 }; S.jong = { ㄴ: { n: 12, ok: 9, r: [1] }, ㄹ: { n: 9, ok: 4, r: [1] } }; S.mix = { ㄹㄴ: 3 }; });
 for (const t of T.filter((x) => /^b\d/.test(x))) {
   const i = +t.slice(1); await p.evaluate(async (i) => { const g = __game; await g.begin(i === 99 ? g.endless(4) : g.STAGES[i]); }, i);

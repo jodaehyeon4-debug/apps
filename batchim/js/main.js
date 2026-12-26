@@ -1,4 +1,4 @@
-import { STAGES, CHAPTERS, WORDS, BASES, JONGS, JNAME, COLOR, SHOP, split } from './data.js';
+import { STAGES, CHAPTERS, BOSSES, WORDS, BASES, JONGS, JNAME, COLOR, SHOP, split } from './data.js';
 import { Battle, endless } from './battle.js';
 import { View, club, tile } from './view.js';
 import { loadArt, loadBg, picURL, glyph } from './art.js';
@@ -18,6 +18,7 @@ const P = (n, s = 200, dark = false) => { const k = n + s + dark; if (!urls.has(
 const G = (w) => { const W = WORDS[w], k = 'g' + w; if (!urls.has(k)) urls.set(k, glyph(w, W.at, W.jong, 96).toDataURL()); return urls.get(k); };
 const plain = (t) => { const k = 'p' + t; if (!urls.has(k)) urls.set(k, glyph(t, -1, '', 96).toDataURL()); return urls.get(k); };
 const jt = (j) => `<span class="jt" style="background:${COLOR[j]}">${j}</span>`;
+const CROWN = '<svg class="crown" viewBox="0 0 48 36"><path d="M4 32 2 9l12 9L24 3l10 15 12-9-2 23z" fill="#ffd23f" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="4" fill="#ff5d5d"/></svg>';
 const IC = {
   back: '<svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   next: '<svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -40,14 +41,25 @@ async function boot() {
 function title() {
   battle = null; cv.style.display = 'none';
   const el = show(h(`<div class="full title" style="background-image:url(assets/title.webp)"><div class="logo"><b>뚝딱!</b> 받침 도깨비</div><button class="clay play" aria-label="시작하기">${IC.play.replace('<svg', '<svg width="1em" height="1em"')} 시작</button></div>`));
-  on(el, '.play', () => { say('뚝딱! 받침 도깨비!', true); music('map'); chap = Math.min(4, CHAPTERS.findLastIndex((_, c) => opened(c * 5))); if (!S.played) play(0); else map(); });
+  on(el, '.play', () => { say('뚝딱! 받침 도깨비!', true); music('map'); chap = Math.min(4, CHAPTERS.findLastIndex((_, c) => opened(c * 5))); if (!S.played) story(INTRO, () => play(0)); else map(); });
+}
+
+// ── 이야기. 누르면 다음 장면으로 넘어간다.
+const INTRO = [['s1', '도깨비 마을에는, 황금 열매가 열리는 큰 나무가 있어요.'], ['s2', '어느 날, 배고픈 먹깨비들이 몰려왔어요!'], ['s3', '글자 돌에 받침을 넣고 뚝딱 치면, 낱말이 진짜로 나와요!']];
+const FEAST = [['s4', '모두 배가 불러요. 도깨비와 먹깨비는 친구가 되었답니다!']];
+function story(cuts, done) {
+  battle = null; cv.style.display = 'none'; let k = -1, wait = 0;
+  const el = show(h(`<div class="full story"><div class="cut"></div><p></p><button class="clay round nx" style="--c:#3f9e6a" aria-label="다음">${IC.next}</button></div>`));
+  cuts.forEach(([f]) => { new Image().src = `assets/${f}.webp`; });
+  const go = () => { clearTimeout(wait); if (!el.isConnected) return; if (++k >= cuts.length) { hush(); done(); return; } const [f, t] = cuts[k], c = el.querySelector('.cut'), n = c.cloneNode(); n.style.backgroundImage = `url(assets/${f}.webp)`; c.replaceWith(n); el.querySelector('p').textContent = t; say(t, true); if (k < cuts.length - 1) wait = setTimeout(go, 6500); };
+  on(el, '.nx', go); go();
 }
 
 // ── 지도
 function map(quiet) {
   battle = null; cv.style.display = 'none'; music('map'); const C = CHAPTERS[chap]; loadBg(C.bg);
   const now = STAGES.findIndex((s) => opened(s.i) && !S.stars[s.i]);
-  const nodes = STAGES.filter((s) => s.ch === chap).map((s) => { const ok = opened(s.i), st = S.stars[s.i] || 0; return `<button class="node ${s.boss ? 'boss' : ''} ${ok ? '' : 'lock'} ${s.i === now ? 'now' : ''}" data-i="${s.i}" aria-label="${s.ch + 1}-${s.no}">${s.boss ? `<img src="${P('boss_walk', 260)}" alt="">` : s.no}${st ? `<span class="st">${[1, 2, 3].map((k) => `<i class="star ${k > st ? 'off' : ''}"></i>`).join('')}</span>` : ''}</button>`; }).join('');
+  const nodes = STAGES.filter((s) => s.ch === chap).map((s) => { const ok = opened(s.i), st = S.stars[s.i] || 0; return `<button class="node ${s.boss ? 'boss' : ''} ${ok ? '' : 'lock'} ${s.i === now ? 'now' : ''}" data-i="${s.i}" aria-label="${s.ch + 1}-${s.no}">${s.boss ? `<img src="${P(BOSSES[s.ch].art + (st ? '_happy' : '_walk'), 260)}" alt="">` : s.no}${st ? `<span class="st">${[1, 2, 3].map((k) => `<i class="star ${k > st ? 'off' : ''}"></i>`).join('')}</span>` : ''}${S.crown[s.i] ? CROWN : ''}</button>`; }).join('');
   const canEnd = opened(5);
   const el = show(h(`<div class="full" style="background-image:url(assets/${C.bg}.webp)">
     <div class="top"><button class="clay round home" style="--c:#8a6bd1" aria-label="처음으로">${IC.map}</button><span class="pill"><i class="star"></i>${starSum()}</span><span class="pill"><i class="coin"></i>${S.coins}</span><span class="sp"></span><button class="clay tch-go" style="--c:#7b8a94;font-size:calc(var(--u)*2.6)">선생님</button></div>
@@ -79,7 +91,7 @@ async function begin(s, line) {
   cv.style.display = 'block'; view.fit(); view.start(battle); view.paused = false; told = {};
   const el = show(h(`<button class="clay round pausebtn" style="--c:#7b8a94" aria-label="잠깐 멈추기">${IC.pause}</button>`)); el.addEventListener('click', pause);
   music(s.boss ? 'boss' : 'bat', [0, 2, -2, 0, 3][s.ch]);
-  say(line || (s.boss ? '임금 먹깨비가 나타났다!' : s.i === 0 ? '받침을 끌어다가, 글자 밑에 쏙 넣어 봐!' : '먹깨비가 먹고 싶은 걸 만들어 주자!'));
+  say(line || (s.boss ? BOSSES[s.ch].cry : s.i === 0 ? '받침을 끌어다가, 글자 밑에 쏙 넣어 봐!' : '먹깨비가 먹고 싶은 걸 만들어 주자!'));
 }
 view.onCast = (l, k) => {
   const r = battle.cast(l, k); if (!r) { fx('tap'); return; }
@@ -89,11 +101,13 @@ view.onCast = (l, k) => {
 view.onSmash = () => { battle.smash(); pump(); };
 let told = {};
 const once = (k, t) => { if (!told[k]) { told[k] = 1; say(t); } };
+const TELL = { slime: '먹물이다! 눌러서 닦아 줘!', ice: '돌이 꽁꽁 얼었어! 톡톡 눌러서 깨자!', mix: '받침이 뒤죽박죽 섞였어!', charge: '돌진한다! 얼른 먹여 주자!' };
 function pump() {
   for (const e of battle.ev.splice(0)) {
     view.event(e);
-    if (e.type === 'spawn' && e.m.wants[0].mode === 'S') once('S', '소리만 듣고 맞혀 봐!');
-    if (e.type === 'slime') once('sl', '미끌미끌! 눌러서 닦아 줘!');
+    if (e.type === 'spawn' && e.m.wants[0]?.mode === 'S') once('S', '소리만 듣고 맞혀 봐!');
+    if (TELL[e.type]) once(e.type, TELL[e.type]);
+    if (e.type === 'spawn' && e.m.kind === 'm7') once('m7', '황금 꿀꿀이다! 얼른 먹여 주자!');
     if (e.type === 'end') setTimeout(() => battle && battle.over && finish(battle), e.r === 'win' ? 1500 : 1200);
   }
   if (battle.gauge >= 100) once('g', '방망이를 눌러 봐!');
@@ -111,7 +125,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && bat
 addEventListener('keydown', (e) => {
   if (!battle || paused || battle.over || cv.style.display === 'none') return; unlock();
   if (e.key >= '1' && e.key <= '9') { const k = +e.key - 1; if (k < battle.tray.length && !battle.wipe(k)) { view.sel = k; fx('grab'); } }
-  const l = { q: 0, ㅂ: 0, a: 1, ㅁ: 1, z: 2, ㅋ: 2 }[e.key]; if (l != null && view.sel >= 0) { const k = view.sel; view.sel = -1; view.onCast(l, k); }
+  const l = { q: 0, ㅂ: 0, a: 1, ㅁ: 1, z: 2, ㅋ: 2 }[e.key]; if (l != null && battle.crack(l)) pump(); else if (l != null && view.sel >= 0) { const k = view.sel; view.sel = -1; view.onCast(l, k); }
   if (e.key === ' ') { e.preventDefault(); view.onSmash(); } if (e.key === 'Escape') pause();
 });
 const SPD = [[0.7, '거북', '천천히!'], [1, '곰', '보통 빠르기!'], [1.35, '범', '빨리빨리!']];
@@ -127,21 +141,21 @@ function pause() {
 function flush() { learn(battle.log.splice(0)); save(); }
 function finish(b) {
   if (b !== battle || b.done) return; b.done = 1; paused = true; const log = [...b.log]; flush();
-  const win = b.over === 'win', s = b.s; let gain = Math.floor(b.happy / 4), rec = false;
+  const win = b.over === 'win', s = b.s; let gain = Math.floor(b.happy / 4) + b.coins, rec = false;
   if (s.endless) { rec = b.happy > S.endless; S.endless = Math.max(S.endless, b.happy); }
-  else if (win) { gain += b.stars * 2; S.stars[s.i] = Math.max(S.stars[s.i] || 0, b.stars); S.fails[s.i] = 0; } else S.fails[s.i] = (S.fails[s.i] || 0) + 1;
+  else if (win) { gain += b.stars * 2; S.stars[s.i] = Math.max(S.stars[s.i] || 0, b.stars); S.fails[s.i] = 0; if (b.crown) { if (!S.crown[s.i]) gain += 3; S.crown[s.i] = 1; } } else S.fails[s.i] = (S.fails[s.i] || 0) + 1;
   S.coins += gain; save(); music(null); fx(win || rec ? 'win' : 'lose');
   // 새로 찾은 낱말, 없으면 이번에 헷갈린 낱말을 다시 보여 준다.
   const miss = [...new Set(log.filter((e) => !e.ok).map((e) => e.w))], list = (foundNew.length ? foundNew : miss).slice(0, 5), last = win && s.i === 24;
   const el = h(`<div class="dim"><div class="card" style="min-width:calc(var(--u)*64)">
-    ${s.endless ? `<div class="row big"><img src="${P('m1_happy')}" alt="" style="height:calc(var(--u)*12)"><span style="font-size:calc(var(--u)*11)">${b.happy}</span></div>` : win ? `<div class="stars">${[1, 2, 3].map((k) => `<i class="star ${k > b.stars ? 'off' : ''}" style="animation-delay:${k * 0.35}s"></i>`).join('')}</div>` : `<img src="${P('hero_sad', 320)}" alt="" style="height:calc(var(--u)*17)">`}
+    ${s.endless ? `<div class="row big"><img src="${P('m1_happy')}" alt="" style="height:calc(var(--u)*12)"><span style="font-size:calc(var(--u)*11)">${b.happy}</span></div>` : win ? `<div class="stars">${[1, 2, 3].map((k) => `<i class="star ${k > b.stars ? 'off' : ''}" style="animation-delay:${k * 0.35}s"></i>`).join('')}${b.crown ? CROWN : ''}</div>` : `<img src="${P('hero_sad', 320)}" alt="" style="height:calc(var(--u)*17)">`}
     ${list.length ? `<div class="found">${list.map((w) => `<div data-w="${w}"><img src="${P(w)}" alt=""><img class="gl" src="${G(w)}" alt="${w}"></div>`).join('')}</div>` : ''}
     <div class="row mid"><i class="coin"></i>+${gain}</div>
     <div class="btns"><button class="clay round m" style="--c:#8a6bd1" aria-label="지도로">${IC.map}</button><button class="clay ${win && !s.endless ? 'round' : ''} a" style="--c:#d9772b" aria-label="다시">${IC.again.replace('<svg', '<svg width="1.7em" height="1.3em"')}</button>${win && s.i < 24 && !s.endless ? `<button class="clay n" style="--c:#3f9e6a" aria-label="다음">${IC.next.replace('<svg', '<svg width="2em" height="1.4em"')}</button>` : ''}</div></div></div>`);
   ui.append(el); if (win && !s.endless) for (let k = 0; k < b.stars; k++) setTimeout(() => fx('star', k), 350 + k * 350);
-  say(s.endless ? [rec ? '최고 기록이야!' : '우아, 정말 잘했어!'] : win ? [b.stars === 3 ? '우아, 정말 잘했어!' : '다 막아 냈어!', ...(foundNew.length ? ['새 낱말을 찾았어!', ...list.slice(0, 3)] : [])] : ['괜찮아! 다시 해 보자!', ...list.slice(0, 2)], true);
-  on(el, '.found div', (d) => say(d.dataset.w, true)); on(el, '.m', () => { if (last) ending(); else map(); }); on(el, '.a', () => begin(stage)); on(el, '.n', () => { chap = STAGES[s.i + 1].ch; if (STAGES[s.i + 1].no === 1) map(); else play(s.i + 1); });
-  if (last) setTimeout(() => el.isConnected && ending(), 5200);
+  say(s.endless ? [rec ? '최고 기록이야!' : '우아, 정말 잘했어!'] : win ? [...(s.boss ? ['냠냠! 배불러! 이제 우리는 친구야!'] : []), b.crown ? '한 번도 안 틀렸어! 왕관을 줄게!' : b.stars === 3 ? '우아, 정말 잘했어!' : '다 막아 냈어!', ...(foundNew.length ? ['새 낱말을 찾았어!', ...list.slice(0, 3)] : [])] : ['괜찮아! 다시 해 보자!', ...list.slice(0, 2)], true);
+  on(el, '.found div', (d) => say(d.dataset.w, true)); on(el, '.m', () => { if (last) story(FEAST, ending); else map(); }); on(el, '.a', () => begin(stage)); on(el, '.n', () => { chap = STAGES[s.i + 1].ch; if (STAGES[s.i + 1].no === 1) map(); else play(s.i + 1); });
+  if (last) setTimeout(() => el.isConnected && story(FEAST, ending), 6500);
 }
 function ending() {
   cv.style.display = 'none'; battle = null; music('map', 5); fx('win');
@@ -203,7 +217,7 @@ function teacher() {
     <h2>이 기기에서 놀이한 기록</h2>${rows ? `<table><tr><th>받침</th><th>만난 횟수</th><th>한 번에 맞힌 비율</th><th>대신 고른 받침</th></tr>${rows}</table><p>도움(받침이 흔들림)을 보고 맞힌 것은 '한 번에 맞힌' 것으로 세지 않습니다. 자주 틀린 받침이 든 낱말은 다음 판에 저절로 더 자주 나옵니다.</p>` : '<p>아직 기록이 없습니다.</p>'}
     <h2>차례</h2><table><tr><th>마을</th><th>새로 배우는 받침</th><th>낱말</th></tr>${CHAPTERS.map((c, i) => `<tr><td>${i + 1}. ${c.name}</td><td>${[...c.jongs].join(' ')}</td><td>${[...new Set(STAGES.filter((s) => s.ch === i).flatMap((s) => s.words))].join(', ')}</td></tr>`).join('')}</table>
     <p>쌍받침과 겹받침(ㄲ, ㅆ, ㄶ 등), 받침 ㅎ은 넣지 않았습니다. 빗·빛, 낫·낮, 입·잎처럼 소리가 같은 낱말은 소리만으로 묻지 않고 그림을 함께 보여 줍니다.</p>
-    <h2>수업에서 쓰실 때</h2><p>큰 화면에서는 두 아이가 함께 받침을 끌 수 있습니다(여러 손가락을 함께 알아봅니다). 자판으로도 됩니다. 숫자는 받침 고르기, Q·A·Z는 위·가운데·아래 길, 띄어쓰기는 방망이입니다. 한 판을 지면 다음에는 먹깨비가 조금 느려지고 도움이 빨리 나옵니다. 멈춤 단추에서 빠르기를 고를 수 있습니다.</p>
+    <h2>수업에서 쓰실 때</h2><p>큰 화면에서는 두 아이가 함께 받침을 끌 수 있습니다(여러 손가락을 함께 알아봅니다). 자판으로도 됩니다. 숫자는 받침 고르기, Q·A·Z는 위·가운데·아래 길, 띄어쓰기는 방망이이고, 언 돌은 Q·A·Z로 깹니다. 잘 맞히면 먹깨비가 점점 빨리, 많이 몰려오고 틀리면 다시 느려집니다. 하트를 하나도 잃지 않고 한 번도 틀리지 않으면 별 위에 왕관을 줍니다. 한 판을 지면 다음에는 먹깨비가 조금 느려지고 도움이 빨리 나옵니다. 멈춤 단추에서 빠르기를 고를 수 있습니다.</p>
     <p>기록은 이 기기의 브라우저에만 남고, 이름이나 개인 정보는 받지 않습니다. 낱말을 읽는 목소리는 컴퓨터로 만든 목소리입니다.</p>
     <h2>설정</h2><button class="b op">${S.open ? '모든 판 열기 끄기' : '모든 판 열기'}</button><button class="b g vo">목소리 ${S.voice ? '끄기' : '켜기'}</button><button class="b g mu">음악 ${S.music ? '끄기' : '켜기'}</button><button class="b g rs">기록을 모두 지우고 처음부터</button></div></div></div>`));
   on(el, '.bk', () => map(true)); on(el, '.op', () => { S.open = !S.open; save(); teacher(); }); on(el, '.vo', () => { S.voice = S.voice ? 0 : 1; vol(); save(); teacher(); }); on(el, '.mu', () => { S.music = S.music ? 0 : 0.5; vol(); save(); teacher(); });

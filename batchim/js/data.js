@@ -56,10 +56,20 @@ export const MONS = {
   m4: { name: '팔랑이', sp: 1.1, n: 1, size: 0.95, fly: true },
   m5: { name: '냄비 머리', sp: 0.9, n: 2, size: 1.05, armor: true },
   m6: { name: '쫑긋이', sp: 0.95, n: 1, size: 1, ear: true },
+  m7: { name: '황금 꿀꿀이', sp: 1.5, n: 1, size: 0.9, gold: true },
   boss: { name: '임금 먹깨비', sp: 0.5, n: 8, size: 2.3, boss: true },
 };
 
 const S = (words, mons, o) => ({ words: words.split(' '), mons, ...o });
+// 마을마다 다른 대장. tricks에 적힌 재주를 차례로 부린다.
+//  ink 받침에 먹물 뱉기, ice 글자 돌 얼리기, mix 받침 자리 섞기, dash 힘을 모았다가 돌진
+export const BOSSES = [
+  { name: '임금 먹깨비', art: 'boss', tricks: [], cry: '임금 먹깨비가 나타났다!' },
+  { name: '문어 임금', art: 'b2', tricks: ['ink'], cry: '문어 임금이 나타났다!' },
+  { name: '눈보라 임금', art: 'b3', tricks: ['ice'], cry: '눈보라 임금이 나타났다!' },
+  { name: '너구리 임금', art: 'b4', tricks: ['mix'], cry: '너구리 임금이 나타났다!' },
+  { name: '천둥 임금', art: 'b5', tricks: ['dash', 'ink', 'dash', 'ice', 'dash', 'mix'], cry: '천둥 임금이 나타났다!' },
+];
 // want: L 글자까지 보여 줌, P 그림만, S 소리만
 export const STAGES = [
   // 1. 풀빛 들판
