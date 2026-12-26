@@ -14,8 +14,8 @@ export class Pad {
   text() { return this.c.map(x => join(...x)).join(''); }
   full() { return this.c.every(x => x[0] && x[1]); }
   next(k) { for (let j = k + 1; j < this.n; j++) if (!this.lock[j]) return j; return -1; }
-  // 칸을 누르면 그 칸을 비우고 새로 쓴다
-  pick(k) { if (this.lock[k]) return; this.k = k; this.c[k] = ['', '', '']; }
+  // 칸을 누르면 그 칸으로 가고, 한 번 더 누르면 비운다
+  pick(k) { if (this.lock[k]) return; if (this.k !== k) { this.k = k; return; } this.c[k] = ['', '', '']; }
   // 낱자 하나를 넣는다. 들어갈 곳이 없으면 false
   put(j) {
     let c = this.c[this.k];
@@ -44,7 +44,7 @@ export class Pad {
 const TENSE = { ㄱ: 'ㄲ', ㄷ: 'ㄸ', ㅂ: 'ㅃ', ㅅ: 'ㅆ', ㅈ: 'ㅉ' }, ASP = { ㄱ: 'ㅋ', ㄷ: 'ㅌ', ㅂ: 'ㅍ', ㅈ: 'ㅊ' };
 const END = { ㄲ: 'ㄱ', ㅋ: 'ㄱ', ㄳ: 'ㄱ', ㄺ: 'ㄱ', ㅅ: 'ㄷ', ㅆ: 'ㄷ', ㅈ: 'ㄷ', ㅊ: 'ㄷ', ㅌ: 'ㄷ', ㅎ: 'ㄷ', ㅍ: 'ㅂ', ㅄ: 'ㅂ', ㄿ: 'ㅂ', ㄵ: 'ㄴ', ㄶ: 'ㄴ', ㄼ: 'ㄹ', ㄽ: 'ㄹ', ㄾ: 'ㄹ', ㅀ: 'ㄹ', ㄻ: 'ㅁ' }, NAS = { ㄱ: 'ㅇ', ㄷ: 'ㄴ', ㅂ: 'ㅁ' };
 export function sound(word) {
-  const verb = /[다요]$/.test(word), s = [...word].map(c => isHan(c) ? split(c) : c);
+  const verb = /([다요고]|다가)$/.test(word), s = [...word].map(c => isHan(c) ? split(c) : c);
   for (let k = 0; k < s.length; k++) {
     const a = s[k], b = s[k + 1]; if (typeof a === 'string') continue; const nx = Array.isArray(b) ? b : null; let [, , f] = a;
     if (!f) continue; if (!nx) { a[2] = END[f] || f; continue; }

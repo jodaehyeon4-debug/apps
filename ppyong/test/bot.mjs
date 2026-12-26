@@ -1,6 +1,6 @@
 // 가상 학생으로 난이도 재기: node test/bot.mjs [한 번에 맞힐 확률] [쓰는 시간(초)] [판마다 횟수]
-import { Battle, waves, FX, COLS, MON } from '../js/battle.js'; import { LANDS, WORDS } from '../js/words.js';
-const P = +(process.argv[2] || .8), T = +(process.argv[3] || 14), N = +(process.argv[4] || 20), SLOW = .12;
+import { SLOW as SL, Battle, waves, FX, COLS, MON } from '../js/battle.js'; import { LANDS, WORDS } from '../js/words.js';
+const P = +(process.argv[2] || .8), T = +(process.argv[3] || 14), N = +(process.argv[4] || 20), SLOW = SL[1];
 export const newWords = st => { const l = LANDS[st / 4 | 0].w, k = st % 4; return k === 3 ? [] : l.slice([0, 4, 7][k], [4, 7, 10][k]); };
 export function deck(st, rnd) { const n = newWords(st), all = WORDS.slice(0, (st / 4 | 0) * 10 + [4, 7, 10, 10][st % 4]).filter(w => !n.includes(w)), d = [...n], is = (...e) => w => e.includes(w.e), need = [is('shoot', 'rapid', 'double', 'pierce', 'spread', 'slow', 'beam', 'lob'), is('wall', 'wall2'), is('shoot', 'lob', 'spread', 'beam', 'pierce', 'rapid', 'double')]; for (const f of need) if (d.length < 5 && d.filter(f).length < 1 + (f === need[2])) { const c = all.filter(w => f(w) && !d.includes(w)); if (c.length) d.push(c[c.length * rnd() | 0]); } while (d.length < 5 && all.some(w => !d.includes(w))) { const c = all.filter(w => !d.includes(w)); d.push(c[c.length * rnd() | 0]); } return d; }
 export function play(st, seed, endless = 0) {

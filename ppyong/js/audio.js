@@ -1,6 +1,6 @@
 // 소리: 녹음해 둔 목소리, 배경 음악, 그 자리에서 만드는 효과음
 import { S } from './save.js';
-let C = null, out, sfx, voice, cur = null, tok = 0; const packs = {}, bufs = {}, bgm = new Audio(); bgm.loop = true; let bgmName = '';
+let C = null, out, sfx, voice, cur = null, tok = 0; const packs = {}, bufs = {}, bgm = new Audio(); bgm.preload = 'none'; bgm.loop = true; let bgmName = '';
 export function wake() { if (!C) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; C = new A(); out = C.createDynamicsCompressor(); out.connect(C.destination); sfx = C.createGain(); voice = C.createGain(); sfx.connect(out); voice.connect(out); vol(); } if (C.state !== 'running') C.resume(); if (bgmName && bgm.paused && S.set.bgm) bgm.play().catch(() => { }); }
 export function vol() { if (sfx) sfx.gain.value = S.set.sfx ? .5 : 0; if (voice) voice.gain.value = 1.6; bgm.volume = S.set.bgm ? .22 : 0; if (!S.set.bgm) bgm.pause(); else if (bgmName) bgm.play().catch(() => { }); }
 export function music(n) { if (n === bgmName) return; bgmName = n; if (!n) { bgm.pause(); return; } bgm.src = `assets/bgm/${n}.mp3`; if (S.set.bgm) bgm.play().catch(() => { }); }
@@ -12,10 +12,11 @@ const landOf = k => k[0] === 'n' || k[0] === 'e' ? 'n' : /^[qr]/.test(k) ? +k[1]
 async function clip(k) { if (bufs[k]) return bufs[k]; const p = await loadPack(landOf(k)); if (!p || !p.ix[k] || !C) return null; const [o, n] = p.ix[k]; try { return bufs[k] = await C.decodeAudioData(p.b.slice(p.o + o, p.o + o + n)); } catch { return null; } }
 const stopVoice = () => { try { cur?.stop(); } catch { } cur = null; };
 export function hush() { tok++; stopVoice(); duck(false); window.speechSynthesis?.cancel(); }
+let told = 0;
 // 여러 토막을 차례로 읽는다. 숫자는 쉬는 시간(초), {say}는 기기의 목소리
 export async function say(...list) {
   wake(); hush(); const me = tok; duck(true);
-  for (const k of list) { if (me !== tok) return false; if (typeof k === 'number') { await new Promise(r => setTimeout(r, k * 1000)); continue; } if (k.say) { await speak(k.say, k.rate); continue; } const b = await clip(k); if (me !== tok) return false; if (!b) continue; await new Promise(r => { const s = C.createBufferSource(); s.buffer = b; s.connect(voice); s.onended = r; cur = s; s.start(); setTimeout(r, b.duration * 1000 + 400); }); }
+  for (const k of list) { if (me !== tok) return false; if (typeof k === 'number') { await new Promise(r => setTimeout(r, k * 1000)); continue; } if (k.say) { await speak(k.say, k.rate); continue; } const b = await clip(k); if (me !== tok) return false; if (!b) { if (C && !told) { told = 1; dispatchEvent(new Event('novoice')); } continue; } await new Promise(r => { const s = C.createBufferSource(); s.buffer = b; s.connect(voice); s.onended = r; cur = s; s.start(); setTimeout(r, b.duration * 1000 + 400); }); }
   if (me === tok) duck(false); return me === tok;
 }
 let ko; export function koVoice() { const v = window.speechSynthesis?.getVoices() || []; return ko ||= v.find(x => /^ko/i.test(x.lang)); } window.speechSynthesis?.addEventListener?.('voiceschanged', koVoice);

@@ -1,5 +1,7 @@
 // 싸움 계산. 화면과 떨어져 있어 node로도 돌릴 수 있다(test/bot.mjs).
 export const X0 = 600, Y0 = 430, C = 150, COLS = 8, ROWS = 3, END = X0 - 40, OUT = 1980;
+// 쓰는 동안 괴물이 다가오는 빠르기(느긋하게, 보통, 어렵게)
+export const SLOW = [0, .2, .3];
 export const cx = c => X0 + C * c + C / 2, cy = r => Y0 + C * r + C / 2;
 // 능력: c 잉크값, hp 버티는 힘, t 짧은 이름, d 설명, once 한 번 쓰고 사라짐
 export const FX = {
@@ -8,15 +10,15 @@ export const FX = {
   lob: { c: 2, hp: 80, t: '던지기', d: '던져서 둘레까지 맞혀요.', dmg: 26, cd: 2.1 }, beam: { c: 2, hp: 85, t: '빛줄기', d: '한 줄 전체에 빛을 쏘아요.', dmg: 26, cd: 2.6 },
   poison: { c: 1, hp: 90, t: '독가루', d: '가까이 온 괴물을 계속 아프게 해요.', dmg: 13, cd: .5 }, bite: { c: 1, hp: 190, t: '꽉 물기', d: '바로 앞 괴물을 세게 물어요.', dmg: 48, cd: 1.3 }, push: { c: 1, hp: 170, t: '밀어내기', d: '다가온 괴물을 뒤로 밀어요.', dmg: 14, cd: 3.6 },
   wall: { c: 1, hp: 340, t: '막기', d: '길을 단단히 막아요.' }, wall2: { c: 2, hp: 820, t: '큰 벽', d: '아주 오래 버텨요.' },
-  boost: { c: 1, hp: 110, t: '응원', d: '둘레 친구들이 더 빨라져요.' }, heal: { c: 1, hp: 110, t: '돌보기', d: '하트를 하나 채우고 둘레 친구를 고쳐요.' },
-  freeze: { c: 1, once: 1, t: '얼리기', d: '둘레 괴물을 꽁꽁 얼려요.' }, stun: { c: 1, once: 1, t: '멈추기', d: '한 줄의 괴물을 모두 멈춰요.' }, bomb: { c: 2, once: 1, t: '펑!', d: '둘레 괴물을 크게 맞혀요.' }, burst: { c: 3, once: 1, t: '모두 맞히기', d: '모든 괴물을 맞혀요.' }, dash: { c: 2, once: 1, t: '돌진', d: '한 줄을 쭉 밀고 지나가요.' }, quick: { c: 1, once: 1, t: '잉크 채우기', d: '잉크를 세 칸 채워요.' }, decoy: { c: 0, hp: 40, t: '', d: '' },
+  boost: { c: 1, hp: 110, t: '응원', d: '둘레 친구들이 더 빨라져요.' }, heal: { c: 1, hp: 110, t: '돌보기', d: '하트를 하나 채우고(한 판에 두 번) 둘레 친구를 고쳐요.' },
+  freeze: { c: 1, once: 1, t: '얼리기', d: '둘레 괴물을 꽁꽁 얼려요.' }, stun: { c: 1, once: 1, t: '멈추기', d: '한 줄의 괴물을 모두 멈춰요.' }, bomb: { c: 2, once: 1, t: '펑!', d: '둘레 괴물을 크게 맞혀요.' }, burst: { c: 3, once: 1, t: '모두 맞히기', d: '모든 괴물을 맞혀요.' }, dash: { c: 2, once: 1, t: '돌진', d: '한 줄을 쭉 밀고 지나가요.' }, quick: { c: 1, once: 1, t: '잉크 채우기', d: '잉크 두 칸을 얻어요.' }, decoy: { c: 0, hp: 40, t: '', d: '' },
 };
 export const MON = {
   basic: { hp: 62, v: 22, d: 14, s: 150, pt: 1 }, fast: { hp: 46, v: 40, d: 12, s: 135, pt: 1.1 }, crumb: { hp: 54, v: 25, d: 12, s: 125, pt: 1.5 }, mini: { hp: 24, v: 32, d: 8, s: 84, pt: .4 }, bal: { hp: 52, v: 25, d: 14, s: 175, pt: 1.5, fly: 1 }, cap: { hp: 165, v: 20, d: 16, s: 170, pt: 2.4 }, tank: { hp: 380, v: 13, d: 34, s: 215, pt: 5 }, boss: { hp: 1050, v: 8, d: 60, s: 350, pt: 0 },
 };
 // 곳마다 다른 특별한 칸. i 그림, t 이름, d 설명
 export const TILE = {
-  star: { i: 'star', t: '별 칸', d: '여기에 놓은 친구는 더 세져요.' }, shop: { i: 'tag', t: '깎아 주는 칸', d: '여기에 놓으면 잉크를 한 칸 돌려받아요.' }, bush: { i: 'sprout', t: '덤불 칸', d: '여기 있는 친구는 덜 다쳐요.' },
+  star: { i: 'star', t: '별 칸', d: '여기에 놓은 친구는 더 세져요.' }, shop: { i: 'tag', t: '잉크 아끼는 칸', d: '여기에 놓으면 잉크를 한 칸 돌려받아요.' }, bush: { i: 'bush', t: '덤불 칸', d: '여기 있는 친구는 덜 다쳐요.' },
   music: { i: 'notes', t: '음악 칸', d: '여기 있는 친구는 더 빨리 움직여요.' }, mud: { i: 'soil', t: '진흙 칸', d: '괴물이 여기를 지날 때 느려져요.' }, pool: { i: 'wave', t: '물웅덩이', d: '친구를 놓을 수 없어요. 괴물이 몰려올 때마다 자리가 바뀌어요.' },
 };
 const LTILE = ['star', 'shop', 'bush', 'music', 'mud', 'pool'];
@@ -28,7 +30,7 @@ export const rng = s => () => ((s = Math.imul(s ^ s >>> 15, 2246822519) + 0x9e37
 const KIND = [['basic'], ['basic', 'fast'], ['basic', 'fast', 'crumb'], ['basic', 'fast', 'crumb'], ['basic', 'fast', 'bal'], ['basic', 'cap', 'fast'], ['cap', 'crumb', 'bal', 'fast'], ['basic', 'cap', 'fast', 'bal']];
 // 판 번호(0~23)에 따라 괴물이 나오는 때를 짠다
 export function waves(st, hard = 1) {
-  const r = rng(st * 7919 + 11), f = () => r() / 0xfffffff, boss = st % 4 === 3, kinds = st < 8 ? KIND[st] : [...KIND[4 + st % 4], ...(st > 9 ? ['tank'] : []), 'crumb'], out = [], N = st === 0 ? 2 : 3, bud = (4.6 + Math.min(st, 7) * 1.35 + Math.max(0, st - 7) * .5) * hard * [st < 2 ? 1 : 1.15, 1.3, 1.35, 1.2, 1.15, .92][Math.min(5, st / 4 | 0)] * (boss ? .8 : st === 22 ? .6 : st === 20 ? .7 : 1); let t = st === 0 ? 1 : 5, lane = r() % 3;
+  const r = rng(st * 7919 + 11), f = () => r() / 0xfffffff, boss = st % 4 === 3, kinds = st < 8 ? KIND[st] : [...KIND[4 + st % 4], ...(st > 9 ? ['tank'] : []), 'crumb'], out = [], N = st === 0 ? 2 : 3, bud = (4.6 + Math.min(st, 7) * 1.35 + Math.max(0, st - 7) * .5) * hard * [st < 2 ? 1.1 : 1.3, 1.45, 1.42, 1.3, 1.17, .92][Math.min(5, st / 4 | 0)] * (boss ? .84 : [0, .97, 1][st % 4] || (st > 19 ? .66 : .9)) * (st === 22 ? .53 : st === 21 ? 1.08 : st === 17 ? .92 : st === 23 ? 1.04 : 1); let t = st === 0 ? 1 : 5, lane = r() % 3;
   for (let w = 0; w < N; w++) { let b = bud * [.55, .9, 1.4][N === 2 ? w : w], big = w === N - 1; let tk = 0; if (w) { t += 7; out.push({ t, flag: w }); t += 1.5; }
     while (b > .2) { let k = kinds[r() % kinds.length]; if (k === 'tank' && tk++) k = 'basic'; if (MON[k].pt > b + .8) k = 'basic'; b -= MON[k].pt; lane = (lane + 1 + r() % 2) % 3; out.push({ t, k, lane }); t += (big ? 1.35 : 2.3) * (.6 + f() * .8) * Math.max(.62, 1 - st * .016) * Math.sqrt(MON[k].pt); } }
   if (boss) { out.push({ t: t + 5, flag: 9 }); out.push({ t: t + 7, k: 'boss', lane: 1 }); }
@@ -36,7 +38,7 @@ export function waves(st, hard = 1) {
 }
 export class Battle {
   constructor({ stage = 0, waves: w, hearts = 5, ink = 3, inkMax = 6, inkCd = 6.4, hpUp = 1, bossWords = [], endless = 0, seed = 1, tile = tileOf(stage), skill = stage / 4 | 0 }) {
-    Object.assign(this, { stage, w: w.slice(), hearts, max: hearts, ink, inkMax, inkCd, hpUp, bossWords, endless }); this.r = rng(seed * 31 + 7); this.t = 0; this.a = []; this.m = []; this.b = []; this.ev = []; this.wave = 0; this.over = 0; this.id = 0; this.kill = 0; this.hold = false; this.tile = tile; this.skill = skill; this.tiles = []; if (tile) this.lay();
+    Object.assign(this, { stage, w: w.slice(), hearts, max: hearts, ink, inkMax, inkCd, hpUp, bossWords, endless }); this.r = rng(seed * 31 + 7); this.t = 0; this.a = []; this.m = []; this.b = []; this.ev = []; this.wave = 0; this.over = 0; this.id = 0; this.kill = 0; this.hold = false; this.healed = 0; this.tile = tile; this.skill = skill; this.tiles = []; if (tile) this.lay();
   }
   emit(k, o = {}) { this.ev.push({ k, ...o }); }
   // 특별한 칸 깔기. 친구가 있는 칸은 피한다
@@ -48,13 +50,13 @@ export class Battle {
   put(word, c, r, g = 3, lv = 1) {
     const e = word.e, f = FX[e], k = [0, .72, 1, 1.32][g] * (1 + .1 * (lv - 1)) * (this.on(c, r, 'star') ? 1.3 : 1), old = this.at(c, r); if (old) old.hp = 0; const o = { id: ++this.id, w: word, i: word.i, e, c, r, x: cx(c), y: cy(r), k, g, hp: (f.hp || 1) * k * (g === 3 ? this.hpUp : 1), born: this.t, cd: .35, hit: 0 }; o.mh = o.hp;
     if (this.on(c, r, 'shop')) { this.ink = Math.min(this.inkMax, this.ink + 1); this.emit('shop', { x: o.x, y: o.y }); }
-    this.emit('put', { o }); if (!f.once) { this.a.push(o); if (e === 'heal') { if (this.hearts < this.max) { this.hearts++; this.emit('heart', { x: o.x, y: o.y }); } } return o; }
+    this.emit('put', { o }); if (!f.once) { this.a.push(o); if (e === 'heal') { if (this.hearts < this.max && this.healed < 2) { this.healed++; this.hearts++; this.emit('heart', { x: o.x, y: o.y }); } } return o; }
     const near = (m, d) => Math.hypot(m.x - o.x, (m.y - o.y)) < d, hitAll = (f2, d) => this.m.filter(f2).forEach(m => this.hurt(m, d));
     if (e === 'freeze') this.m.forEach(m => { if (near(m, 255)) { this.stop(m, 5 * k); this.hurt(m, 12 * k); m.ice = m.stun; } });
     if (e === 'stun') this.m.forEach(m => { if (m.r === r || m.boss) this.stop(m, 4.4 * k); });
     if (e === 'bomb') hitAll(m => near(m, 250), 85 * k); if (e === 'burst') hitAll(() => true, 62 * k);
     if (e === 'dash') this.b.push({ x: X0 - 60, y: o.y, r, v: 620, d: 75 * k, k: 'dash', i: o.i, hit: new Set(), s: 130 * Math.sqrt(k) });
-    if (e === 'quick') { this.ink = Math.min(this.inkMax, this.ink + 3 * Math.max(1, k)); }
+    if (e === 'quick') { this.ink = Math.min(this.inkMax, this.ink + 2); }
     this.emit('fx', { e, o }); return o;
   }
   decoy(img, c, r) { if (!this.free(c, r)) return; const old = this.at(c, r); if (old) old.hp = 0; this.a.push({ id: ++this.id, i: img, e: 'decoy', c, r, x: cx(c), y: cy(r), k: .8, g: 1, hp: 45, mh: 45, born: this.t, die: this.t + 7, cd: 9, hit: 0 }); }
@@ -69,7 +71,7 @@ export class Battle {
     const s = this.skill; this.emit('skill', { m, s });
     if (s === 0) for (const r of [0, 2]) this.spawn('basic', r, m.x + 60);
     if (s === 1) this.ink = Math.max(0, this.ink - 2);
-    if (s === 2) this.lock = { i: this.r() % 5, t: 9 };
+    if (s === 2) this.lock = { i: this.r() % (this.cards || 5), t: 9 };
     if (s === 3) for (const r of [0, 1, 2]) this.spawn('bal', r, m.x + 90 + r * 40);
     if (s === 4) this.a.filter(o => o.e !== 'decoy').sort((a, b) => b.x - a.x).slice(0, 3).forEach(o => { o.mud = 6; this.emit('mud', { o }); });
     if (s === 5) this.a.slice().sort((a, b) => a.c - b.c).forEach(o => { if (o.c > 0 && !this.at(o.c - 1, o.r) && !this.on(o.c - 1, o.r, 'pool')) o.c--; });

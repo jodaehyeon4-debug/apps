@@ -14,7 +14,7 @@ function run(show, L, end) {
   let i = 0; const go = () => {
     if (i >= L.length) { hush(); return end(); } const s = L[i++], c = h('div', 'story'); c.style.backgroundImage = `url(assets/bg/${s.bg}.webp)`;
     const next = btn(i < L.length ? '다음' : s.award ? '지도로' : '시작하기', () => { fx('tap'); go(); }, 'big');
-    if (s.award) { const n = WORDS.filter(w => S.w[w.id]?.ok).length, f = Object.keys(S.forms).length, a = h('div', 'award', `${img('trophy')}<h2>받아쓰기 지킴이</h2><p>바르게 쓴 낱말 <b>${n + f}개</b></p><p>모은 별 <b>${stars()}개</b></p><p class="small">끝없는 밤에서 몇 번째 물결까지 막는지 도전해 봐요.</p>`); a.append(next); c.append(a); fx('win'); }
+    if (s.award) { const n = WORDS.filter(w => S.w[w.id]?.ok).length, f = Object.keys(S.forms).length, a = h('div', 'award', `${img('trophy')}<h2>받아쓰기 지킴이</h2><p>바르게 쓴 낱말 <b>${n + f}개</b></p><p>모은 별 <b>${stars()}개</b></p><p class="small">끝없는 밤에서 몇 번째 괴물 떼까지 막는지 도전해 봐요.</p>`); a.append(next); c.append(a); fx('win'); }
     else { const t = h('div', 'st-t', `<p>${s.t}</p>`), b = h('div', 'foot'); if (i < L.length) b.append(btn('건너뛰기', () => { fx('tap'); i = L.length - (L === END ? 1 : 0); go(); }, 'ghost')); b.append(next); t.append(b); c.append(h('div', 'st-a', s.a), t); say(.3, s.v); }
     show('s-story', c);
   }; go();
