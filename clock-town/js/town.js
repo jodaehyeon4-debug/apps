@@ -59,10 +59,18 @@ function land(pts, holes, tex) {
   const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.Float32BufferAttribute(V, 3)); sg.setAttribute('color', new T.Float32BufferAttribute(C, 3)); sg.setIndex(I); sg.computeVertexNormals(); const side = new T.Mesh(sg, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })); const o = new T.Group(); o.add(top, side); return o;
 }
 // ── 시계 앞면 그림(시계탑, 거대 시계판이 함께 쓴다)
-export function faceTex(S = 512, { minutes = 1, ink = '#4a3530', bg = '#fffaf0', ring = '#f2dfb8', nums = 1 } = {}) {
+export function faceTex(S = 512, { minutes = 1, ink = '#4a3530', bg = '#fffaf0', ring = '#f2dfb8', nums = 1, tint = null, only = null, rim = 0 } = {}) {
   const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.scale(S / 2, S / 2); g.translate(1, 1); g.fillStyle = ring; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.fillStyle = bg; g.beginPath(); g.arc(0, 0, .93, 0, 7); g.fill();
+  // 거대 시계판의 무늬: 열두 조각, 고리, 가운데 해 모양
+  if (tint) {
+    for (let i = 0; i < 12; i++) { g.fillStyle = tint; g.globalAlpha = i % 2 ? .1 : .035; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, .93, (i * 2 - 1) * PI / 12, (i * 2 + 1) * PI / 12); g.fill(); }
+    g.strokeStyle = tint; for (const [r, w, a] of [[.555, .008, .55], [.535, .003, .55], [.835, .003, .4], [.25, .006, .6]]) { g.globalAlpha = a; g.lineWidth = w; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); }
+    for (let i = 0; i < 24; i++) { const a = i * PI / 12, r = i % 2 ? .36 : .5; g.globalAlpha = i % 2 ? .32 : .2; g.fillStyle = tint; g.beginPath(); g.moveTo(Math.sin(a) * r, -Math.cos(a) * r); g.lineTo(Math.sin(a + .1) * .27, -Math.cos(a + .1) * .27); g.lineTo(Math.sin(a - .1) * .27, -Math.cos(a - .1) * .27); g.fill(); }
+    for (let i = 0; i < 12; i++) { const a = (i + .5) * PI / 6; g.globalAlpha = .4; g.beginPath(); g.arc(Math.sin(a) * .7, -Math.cos(a) * .7, .013, 0, 7); g.fill(); } g.globalAlpha = 1;
+  }
   for (let i = 0; i < 60; i++) { if (i % 5 && !minutes) continue; g.save(); g.rotate(i * PI / 30); g.fillStyle = i % 5 ? '#9a8878' : ink; const w = i % 5 ? .008 : .02, l = i % 5 ? .045 : .075; g.beginPath(); g.roundRect(-w, -.915, w * 2, l, w); g.fill(); g.restore(); }
-  if (nums) { g.fillStyle = ink; g.font = '.21px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let i = 1; i <= 12; i++) { const a = i * PI / 6; g.save(); g.translate(Math.sin(a) * .7, -Math.cos(a) * .7 + .012); g.fillText(i, 0, 0); g.restore(); } }
+  if (nums) { g.fillStyle = ink; g.font = '.21px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let i = 1; i <= 12; i++) { const a = i * PI / 6, x = Math.sin(a) * .7, y = -Math.cos(a) * .7; if (only && !only.includes(i)) { g.globalAlpha = .28; g.fillText('?', x, y + .012); g.globalAlpha = 1; } else g.fillText(i, x, y + .012); } }
+  if (rim) { g.fillStyle = '#2f6fd0'; g.font = '.074px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let i = 0; i < 12; i++) { const a = i * PI / 6; g.fillText(i * 5, Math.sin(a) * .964, -Math.cos(a) * .964 + .006); } }
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function balloon() { const pr = [[.02, 5.2], [.8, 5.1], [1.55, 4.6], [1.95, 3.8], [1.9, 3], [1.45, 2.2], [.85, 1.55], [.5, 1.25]].map(p => new T.Vector2(...p)), g = new T.LatheGeometry(new T.SplineCurve(pr.reverse()).getPoints(22), 48), p = g.attributes.position, C = [], cs = ['#ff6b6b', '#fff4dc', '#ffc23f', '#fff4dc'].map(c => new T.Color(c)); for (let i = 0; i < p.count; i++) { const a = Math.floor((i % 23, Math.floor(i / 23)) / 48 * 16) % 4; C.push(cs[a].r, cs[a].g, cs[a].b); } g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.deleteAttribute('uv'); g.computeVertexNormals();

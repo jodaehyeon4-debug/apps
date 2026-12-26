@@ -51,3 +51,10 @@ table{border-collapse:collapse;width:100%;font-size:19px;background:#fff;user-se
 /* 낮고 넓은 화면(휴대폰 가로)에서는 문제 판을 왼쪽에 두어 시계 숫자를 가리지 않는다 */
 @media(max-height:500px) and (orientation:landscape){.shout{left:14px;top:54px;transform:none;max-width:192px;width:192px;animation:none;padding:6px 8px;white-space:normal}.shout b{font-size:23px}.shout span{display:block;white-space:normal;line-height:1.2}}
 @media(orientation:portrait){.talk{padding:12px 14px 62px;gap:12px}.talk img{width:84px;height:84px}.talk p{font-size:22px}.talk .nx{position:absolute;right:14px;bottom:10px}}
+/* 넓은 화면에서는 문제 판이 시계 왼쪽 빈자리에 들어간다 */
+@media(min-aspect-ratio:16/10) and (min-height:501px){.shout{left:14px;top:66px;transform:none;animation:none;width:clamp(200px,17.5vw,330px);max-width:none;padding:10px 12px 12px;white-space:normal}.shout b{font-size:clamp(25px,2.6vw,46px)}.shout span{display:block;white-space:normal;line-height:1.25;font-size:clamp(17px,1.45vw,24px);margin-top:6px;padding:4px 10px}}
+.shout u{text-decoration:none;display:inline-block}
+body.arena .toast{top:auto;bottom:96px}
+@media(min-aspect-ratio:16/10) and (min-height:501px){.shout b{font-size:clamp(23px,2.05vw,40px)}}
+@media(orientation:landscape){.tip{bottom:64px}}
+@media(min-aspect-ratio:16/10) and (min-height:501px){.shout.s b{font-size:clamp(30px,2.75vw,54px)}}

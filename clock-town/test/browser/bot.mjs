@@ -1,7 +1,7 @@
-// 로봇이 판을 끝까지 해 본다. node bot.mjs 판이름 [찍을 초 간격] [틀릴 확률]
-import {chromium} from 'playwright';const [,,id,every=0,miss=0]=process.argv;const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('ERR',id,e.stack.slice(0,700)));p.on('console',m=>/Driver|404|readback/.test(m.text())||console.log(m.text().slice(0,500)));
+// 로봇이 판을 끝까지 해 본다. node bot.mjs 판이름 [찍을 초 간격] [틀릴 확률] [1이면 다시 하는 판]
+import {chromium} from 'playwright';const [,,id,every=0,miss=0,again=0]=process.argv;const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('ERR',id,e.stack.slice(0,700)));p.on('console',m=>/Driver|404|readback/.test(m.text())||console.log(m.text().slice(0,500)));
 await p.goto('http://localhost:8125/index.html?stop');await p.waitForFunction(()=>window.GAME?.ok,null,{timeout:60000});
-await p.evaluate(id=>{/^\d-/.test(id)?GAME.start(id):GAME.endless(id)},id);
+await p.evaluate(([id,again])=>{if(again)GAME.S.star[id]=1;/^\d-/.test(id)?GAME.start(id):GAME.endless(id)},[id,+again]);
 await p.evaluate(miss=>{ // 로봇의 눈과 손
  const G=GAME;window.T0=0;window.LOG=[];const go=(x,z,h,st=.3)=>{const dx=x-h.x,dz=z-h.z,d=Math.hypot(dx,dz);G.inp.j=d<st?{x:0,z:0}:{x:dx/d,z:dz/d}};const press=()=>{G.inp.ap++};let last='',lt=0,jt=0,pick=null,qk=null,wrong=0,nf=0,ox=0,oz=0,side=0,sa=0;
  window.bot=()=>{const ui=document.getElementById('ui');T0+=1/30;const C=ui.querySelector('.tcatch');if(C){C.click();return}const M=ui.querySelector('.md');if(M){const h=M.querySelector('h2').textContent;LOG.push(T0.toFixed(0)+'s '+h+' | '+[...M.querySelectorAll('p')].map(p=>p.textContent).join(' ').slice(0,170));if(M.querySelector('.stars')||/끝났|기록/.test(h)){window.DONE=1;return}M.querySelector('.go').dispatchEvent(new MouseEvent('click',{detail:1}));return}

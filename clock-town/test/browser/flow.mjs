@@ -5,6 +5,6 @@ const run=s=>p.evaluate(async s=>{for(let i=0;i<s*30;i++){GAME.step(1/30,0);if(i
 const skip=async()=>{for(let i=0;i<14&&await p.locator('.tcatch').count();i++){await p.locator('.tcatch').click({position:{x:9,y:9}});await p.waitForTimeout(20)}};
 const X={home:async()=>{await run(.5);await snap('home')},map:async()=>{await p.evaluate(()=>GAME.map());await snap('map')},shop:async()=>{await p.evaluate(()=>GAME.shop());await p.waitForTimeout(1500);await snap('shop')},teach:async()=>{await p.evaluate(()=>GAME.teach());await snap('teach')},ends:async()=>{await p.evaluate(()=>GAME.endlessPage());await snap('ends')},
  town:async()=>{p.evaluate(()=>{GAME.start('1-1')});await p.waitForTimeout(600);await run(1);await snap('talk');await skip();await run(1.5);await snap('town');await p.locator('.watch').click();await run(.5);await p.waitForTimeout(500);await snap('dial')},
- arena:async()=>{p.evaluate(()=>{GAME.start('2-2')});await p.waitForTimeout(600);await run(.5);await skip();await run(3.5);await snap('call');await run(7.2);await snap('drop')},
+ arena:async()=>{p.evaluate(()=>{GAME.start('1-2')});await p.waitForTimeout(600);await run(.5);await skip();await run(3.5);await snap('call');await run(7.2);await snap('drop')},
  cal:async()=>{p.evaluate(()=>{GAME.start('6-1')});await p.waitForTimeout(600);await run(.5);await skip();await run(4.5);await snap('cal');await run(5.4);await snap('fall')}};
 for(const s of list.split(',')){await X[s]();console.log(s)}await b.close();
