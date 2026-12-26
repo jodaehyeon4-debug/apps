@@ -13,4 +13,4 @@
 방향키나 WASD 운전, Space 주차 브레이크, E 시동, B 안전벨트, Z X 깜빡이, L 전조등, P 와이퍼, V 시점, M 지도, 1 2 좌우 보기, Enter 짐 싣기와 내리기. 게임패드와 레이싱 운전대도 연결할 수 있습니다.
 
 ## 재료
-길 © OpenStreetMap 기여자, Overture Maps(ODbL). 남원 시내 건물 국토교통부 V-World. 가게 이름 소상공인시장진흥공단 상가(상권)정보, OpenStreetMap, Overture Maps Places(Meta, Foursquare, AllThePlaces, Microsoft). 지형 Copernicus GLO-30(© DLR, Airbus, ESA 제공). 땅의 쓰임 ESA WorldCover 2021(CC BY 4.0). 무늬 Poly Haven(CC0). 걷는 사람 Quaternius(CC0). 글꼴 프리텐다드, 검은고딕, 주아, 도현, 구기, 연성(SIL OFL). three.js(MIT). 트럭, 운전석, 도시, 소리는 새로 만들었습니다. 자동차 모형은 실제로 다니는 차(포터 II, 파비스, 엑시언트, 쏘렌토, 아반떼, 그랜저, 쏘나타 택시, 카니발, 레이, 그린시티)의 제원과 생김새를 보고 직접 만든 것이며, 제조사와 관계가 없고 상표 그림은 넣지 않았습니다.
+길 © OpenStreetMap 기여자, Overture Maps(ODbL). 남원 시내 건물 국토교통부 V-World. 가게 이름 소상공인시장진흥공단 상가(상권)정보, OpenStreetMap, Overture Maps Places(Meta, Foursquare, AllThePlaces, Microsoft). 지형 Copernicus GLO-30(© DLR, Airbus, ESA 제공). 땅의 쓰임 ESA WorldCover 2021(CC BY 4.0). 무늬 Poly Haven(CC0). 걷는 사람 Quaternius(CC0). 글꼴 프리텐다드, 검은고딕, 주아, 도현, 구기, 연성(SIL OFL). three.js(MIT). 트럭, 운전석, 도시, 소리는 새로 만들었습니다. 거리의 자동차는 146종이고, 실제로 있는 차(승용차, SUV, 승합차, 경차, 택시, 화물차, 특장차, 버스)의 제원과 생김새를 보고 직접 만든 것이며, 제조사와 관계가 없고 상표 그림은 넣지 않았습니다.
