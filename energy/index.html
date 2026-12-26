@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>에너지 실험실</title>
+<meta name="description" content="공을 떨어뜨리고, 나무를 태우고, 발전기를 돌리며 에너지와 날씨를 배우는 3D 실험실. 실험 21개.">
 <meta name="claude:search" content="초등 5학년이 에너지의 흐름, 날씨, 기후를 실험하는 3D 하늘 실험실이다. 해를 끌고 땅의 종류를 바꾸면 물리 계산으로 공기가 데워지고 바람, 구름, 비가 저절로 생긴다. 열 카메라와 온도계로 보이지 않는 열을 보며 질문을 예상하고 확인한다. 위치·운동·열·화학·전기 에너지와 화력·원자력·수력·풍력·태양광 발전의 원리도 속이 보이는 모형으로 다룬다. 대기 시뮬레이션, 과학 교육 게임.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<link rel="preload" href="vendor/fonts/jua.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="stage" class="home">
-  <div id="sky"></div><canvas id="gl"></canvas>
+  <div id="sky"></div><div id="hills"></div><canvas id="gl"></canvas>
   <div id="marks"></div>
   <header id="top">
     <button id="bmap" type="button">처음으로</button>
@@ -37,7 +37,7 @@
     <button id="go" type="button" class="big">시작하기</button>
     <nav id="tabs" class="seg"><button type="button">에너지</button><button type="button">날씨</button><button type="button">발전소</button></nav>
     <ol id="list"></ol>
-    <button id="teach" type="button" class="link">선생님 안내</button>
+    <div class="links"><button id="mine" type="button" class="link" hidden>내 기록</button><button id="teach" type="button" class="link">선생님 안내</button></div>
   </section>
   <dialog id="dlg"></dialog>
 </main>

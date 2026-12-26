@@ -28,5 +28,13 @@ const H = `
 </ul>
 <h3>자료</h3>
 <p>날씨 7번의 기온과 강수 기록은 미국 해양대기청(NOAA)의 2021~2024년 실제 자료예요. 하루에 1mm 이상 내리면 비나 눈이 온 날로 세었어요.</p>
-<p>어디까지 했는지는 이 기기에만 저장돼요.</p>`;
+<p>어디까지 했는지와 ‘내 기록’은 이 기기에만 저장돼요. ‘내 기록’을 열면 학생이 고른 예상과 실험 결과를 한눈에 볼 수 있어요.</p>`;
 export function teacher(d, wipe) { d.innerHTML = H; const a = document.createElement('div'); a.className = 'acts'; const b = (t, c, f) => { const x = document.createElement('button'); x.className = c; x.textContent = t; x.onclick = () => f(x); a.append(x); }; b('닫기', 'big', () => d.close()); let sure = 0; b('진행 기록 지우기', 'act', x => { if (!sure++) { x.textContent = '한 번 더 누르면 지워요'; return; } wipe(); }); d.append(a); }
+
+// 내 기록: 실험마다 내가 고른 예상과 알아낸 결과
+export function record(d, qs, tabs, save) {
+  const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }, log = save.log || {}, out = [mk('h2', '', '내 기록')], n = Object.keys(log).length;
+  out.push(mk('p', '', `지금까지 ${n}가지를 예상하고 실험했어요. 예상과 결과가 달랐던 실험은 노란색이에요. 왜 달랐는지 짝에게 설명해 보세요.`));
+  tabs.forEach((name, t) => { const l = qs.filter(q => q.t === t && log[q.key]); if (!l.length) return; out.push(mk('h3', '', name)); for (const q of l) { const [mine, real, fact] = log[q.key], c = mk('div', 'rec' + (mine === real ? '' : ' diff')); c.append(mk('b', '', q.n), mk('span', '', mine === real ? `내 예상: ${mine} (맞았어요)` : `내 예상: ${mine} / 답: ${real}`), mk('p', '', fact)); out.push(c); } });
+  const a = mk('div', 'acts'), b = mk('button', 'big', '닫기'); b.onclick = () => d.close(); a.append(b); out.push(a); d.replaceChildren(...out);
+}
