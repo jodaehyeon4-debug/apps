@@ -17,9 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4 # 게임 파일(수백 MB)은 받지 않고 카드에 필요한 것만 받는다
+        timeout-minutes: 4
         with:
           ref: main
+          filter: blob:none
+          sparse-checkout: |
+            tools
+            thumbs
       - uses: actions/setup-node@v4
         with:
           node-version: 22
