@@ -31,8 +31,14 @@ async function api(path) {
   return r.json();
 }
 async function raw(repo, ref, file) {
-  const r = await get(`https://raw.githubusercontent.com/${user}/${repo}/${ref}/${file.split('/').map(encodeURIComponent).join('/')}`);
-  return r.ok ? r.text() : null;
+  const url = `https://raw.githubusercontent.com/${user}/${repo}/${ref}/${file.split('/').map(encodeURIComponent).join('/')}`;
+  for (let i = 0; ; i++) { // 없는 파일(404)과 잠깐 못 받은 것을 구별한다. 못 받은 것을 '없음'으로 보면 소개가 README 글로 뒤바뀐다
+    const r = await get(url).catch(() => null);
+    if (r?.ok) return r.text();
+    if (r?.status === 404) return null;
+    if (i === 2) throw new Error(`내려받기 실패 ${r?.status ?? ''} ${repo}/${file}`);
+    await sleep(3000 * (i + 1));
+  }
 }
 const opens = async url => { try { return (await get(url, { cache: 'no-store' })).ok; } catch { return false; } };
 
@@ -94,6 +100,7 @@ async function lastCommit(repo, branch, path) {
   const c = await api(`/repos/${user}/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=1${path ? '&path=' + encodeURIComponent(path) : ''}`);
   return c?.[0] ? { sha: c[0].sha, date: c[0].commit.committer.date } : null;
 }
+const tryRead = (...a) => readApp(...a).catch(e => { log(e.message, '(다음 번에 다시 봄)'); return null; });
 async function readApp(repo, sha, path) {
   let dir = path, html = await raw(repo, sha, (path ? path + '/' : '') + 'index.html');
   if (html === null && !path && (html = await raw(repo, sha, 'docs/index.html')) !== null) dir = 'docs'; // Pages를 /docs로 켠 저장소
@@ -106,7 +113,8 @@ async function readApp(repo, sha, path) {
   title = html.match(/<title[^>]*>([^<]*)/i)?.[1] || title || '';
   const metaTag = (html.match(/<meta[^>]+name=["']description["'][^>]*>/i) || [''])[0];
   const meta = metaTag.match(/content="([^"]*)"/i)?.[1] || metaTag.match(/content='([^']*)'/i)?.[1] || '';
-  let hub = null; try { hub = JSON.parse(await raw(repo, sha, at('hub.json'))); } catch {}
+  const hubText = await raw(repo, sha, at('hub.json'));
+  let hub = null; try { hub = JSON.parse(hubText); } catch {}
   return { title: squash(title), intro: squash(meta) || readmeIntro(readme), text: squash(title + ' ' + meta) + ' ' + readme.slice(0, 5000), hub };
 }
 
@@ -187,7 +195,7 @@ for (const r of repos) {
     let up = await opens(url);
     while (!up && now - new Date(commit.date) < 15 * 60e3 && Date.now() - now < 2 * 60e3) { await sleep(15000); up = await opens(url); } // 막 올린 폴더는 Pages가 내보낼 때까지 잠깐 기다림 (늦으면 page_build로 다시 돎)
     if (!up) continue;
-    const app = await readApp(r.name, commit.sha, path);
+    const app = await tryRead(r.name, commit.sha, path); if (!app) continue;
     let id = (path || r.name).toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-|-$/g, '');
     while (data.apps.some(c => c.id === id)) id += '-2';
     const card = { id, title: cardTitle(app.title) || path || r.name, desc: shorten(app.intro || r.description || '새로 올라온 앱이에요.'),
@@ -213,7 +221,7 @@ for (const c of data.apps) {
   const commit = await lastCommit(r.name, r.default_branch, at.path); if (!commit) continue;
   c.updated = commit.date.slice(0, 10);
   if (s.sha === commit.sha) continue;
-  const app = await readApp(r.name, commit.sha, at.path);
+  const app = await tryRead(r.name, commit.sha, at.path); if (!app) continue;
   if (s.title && app.title && s.title !== app.title) {
     const t = cardTitle(app.title);
     if (t && t !== c.title) { notes.push(`이름 바뀜: ${c.title} → ${t}`); c.title = t; s.shot = 'need'; }
