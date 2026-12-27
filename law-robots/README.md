@@ -13,7 +13,7 @@
 - `js/view.js` 3D 그리기, `js/main.js` 화면과 조작, `js/audio.js` 소리
 - `js/gfx.js` `js/clay.js` `js/chars.js` `js/friends.js` 는 `party/`에서 가져온 점토 친구와 그림 도구
 
-- `voice/` 목소리. 대사나 판 소개를 고치면 다시 만들어야 합니다(글과 소리의 이름이 이어져 있어, 고친 글은 소리 없이 나옵니다): `node make/dump.mjs > lines.json`, `python make/tts.py`, `python make/pack.py wav voice`
+- `voice/` 미리 녹음한 목소리. 글과 소리의 이름이 이어져 있어(`lines.js`의 `vid`), 고친 글은 소리 없이 나옵니다. 그 줄만 다시 녹음해 같은 이름으로 넣고 길이를 `voice/list.json`에 적어 주세요. 로봇과 법판 목소리에는 `make/dub.py`로 기계음을 입힙니다. 예전 합성 목소리를 만들던 것이 `make/tts.py`, `make/pack.py`입니다.
 
 ## 시험
 - `node test/solve.mjs` 판마다 정해진 풀이로 풀리는지
@@ -29,5 +29,5 @@
 
 ## 쓴 것
 three.js(MIT), 검은고딕(제목과 법판), 함렛(헌법 문장), 프리텐다드(본문) 글꼴(모두 OFL). 라이선스는 `vendor/`에 있습니다. 배경음악 악기 소리는 FluidR3 GM SoundFont, © 2000-2002, 2008 Frank Wen, MIT License.
-목소리는 Supertonic 3(Supertone, BigScience Open RAIL-M)로 만들었습니다. 컴퓨터가 만든 목소리입니다.
+목소리는 인공지능 더빙으로 녹음했습니다.
 헌법 문장은 현행 대한민국헌법에서 옮겼습니다.
