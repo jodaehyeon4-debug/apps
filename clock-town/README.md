@@ -26,7 +26,7 @@
 - `js/main.js` 화면과 진행, `js/stages.js` 열두 판과 문제, `js/time.js` 시각 읽기와 틀린 이유
 - `js/adventure.js` 마을 모험, `js/town.js` 마을 모형(시각만 주면 모습이 정해짐), `js/sky.js` 해와 하늘
 - `js/arena.js` 시계판 대결, `js/cal.js` 떨어지는 달력, `js/hero.js` 움직임, `js/dial.js` 돌리는 시계
-- `js/chars.js`, `js/clay.js`, `js/friends.js` 점토 친구들, `js/audio.js` 소리, `js/ui.js` 글과 단추, `js/input.js` 조작
+- `js/chars.js`, `js/clay.js`, `js/friends.js` 점토 친구들, `js/audio.js` 소리, `js/voice.js` 녹음한 목소리 고르기(파일은 `assets/vo/`), `js/ui.js` 글과 단추, `js/input.js` 조작
 
 ## 시험
 `test/browser/`에서 `playwright`를 설치하고 `node serve.mjs <이 폴더> 8125`를 켠 뒤에 돌립니다.
@@ -44,3 +44,8 @@ three.js r180(MIT), 함렛체(OFL, 화면 글씨), 송명체(OFL, 첫 화면 제
 - 색 보정은 `js/gfx.js`의 `graded`가 그리는 단계 안에서 합니다. 후처리 단계가 없어 느린 기기에서도 됩니다.
 - 놋쇠는 `brass()`, 살이 있는 톱니는 `cog()`, 대결의 시계 속 배경은 `works()`입니다. 나무 잎은 `leafG`가 한 장씩 붙입니다.
 - 땅에 닿은 그늘은 `js/town.js`의 `shadeGround`와 `contact`가 칠합니다.
+
+## 목소리
+
+- 이야기와 부르는 문제는 녹음한 목소리로 말합니다. 시각은 '오전', '여덟 시', '사십 분' 같은 토막을 `js/voice.js`가 이어 붙입니다.
+- 녹음이 없는 말(틀린 이유 설명, 다시 할 때 바뀐 시각, 3시간이 넘는 시간)은 설정에서 기기 목소리를 켰을 때만 읽습니다. '세 시간' 같은 녹음이 오면 `ct_dh3.mp3`로 넣고 `HAVE`에 `dh3`을 더합니다.
