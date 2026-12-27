@@ -118,7 +118,7 @@
     {
       "id": "namwon3d",
       "title": "남원 3D 지도",
-      "desc": "남원시 전체를 위성사진과 실제 건물 자료로 옮긴 3D 지도. 계절을 바꾸고, 물길을 따라가고, 시설을 지어 봐요.",
+      "desc": "남원시 전체를 실제 자료로 옮긴 초등 탐구용 3차원 지도입니다.",
       "subjects": [
         "사회",
         "과학"
@@ -133,7 +133,7 @@
       "repo": "namwon3d",
       "url": "https://jodaehyeon4-debug.github.io/namwon3d/",
       "thumb": "thumbs/namwon3d.jpg",
-      "updated": "2026-12-25"
+      "updated": "2026-12-27"
     },
     {
       "id": "namketmon",
