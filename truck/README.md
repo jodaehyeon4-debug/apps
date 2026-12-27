@@ -18,3 +18,5 @@
 길 © OpenStreetMap 기여자, Overture Maps(ODbL). 건물 국토교통부 V-World(남원 시내), Overture Maps, OpenStreetMap. 가게 이름 소상공인시장진흥공단 상가(상권)정보, OpenStreetMap, Overture Maps Places(Meta, Foursquare, AllThePlaces, Microsoft). 지형 Copernicus GLO-30(© DLR, Airbus, ESA 제공). 땅의 쓰임 ESA WorldCover 2021(CC BY 4.0). 무늬 Poly Haven(CC0). 걷는 사람 Quaternius(CC0). 글꼴 프리텐다드, 검은고딕, 주아, 도현, 구기, 연성(SIL OFL). three.js(MIT). 트럭, 운전석, 도시, 소리는 새로 만들었습니다. 거리의 자동차는 146종이고, 실제로 있는 차(승용차, SUV, 승합차, 경차, 택시, 화물차, 특장차, 버스)의 제원과 생김새를 보고 직접 만든 것이며, 제조사와 관계가 없고 상표 그림은 넣지 않았습니다.
 
 화면 키우기는 AMD FidelityFX Super Resolution 1(FSR 1)을 WebGL2로 옮겨 씁니다. 라이선스 글은 [FSR1-LICENSE.txt](FSR1-LICENSE.txt)에 있습니다.
+
+요금소, 가로등, 교각, 터널 입구와 환풍기, 비상전화함, 방음벽, 단속 카메라, 신호등 몸체는 Blender로 직접 만든 모형입니다.
