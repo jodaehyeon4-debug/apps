@@ -61,3 +61,4 @@ html:not(.touch) #sub,html:not(.touch) #hud:has(#spd.in) #sub{bottom:auto;top:ca
 html:not(.touch) #toast{top:calc(132px + var(--s))}
 
 html:not(.touch) #spd.in{display:none}
+.wipe{max-width:760px;margin-top:22px;border-top:1px solid var(--line)}.wipe .ln{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}.wipe small{display:block;margin-top:3px;font-size:14px;line-height:1.45;opacity:.8}.wipe .b2{flex:none;min-width:150px;min-height:44px}.wipe .ask{background:#b3261e;color:#fff;border-color:#b3261e}.wipe button:disabled{opacity:.5}
