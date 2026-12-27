@@ -75,7 +75,7 @@ const DAY = '일월화수목금토', cal = t => {
 // 시각과 시간은 토막을 이어 붙인다
 const HM = '(?:(오전|오후) )?(\\d+)시(?: (\\d+)분( 전)?)?', DUR = '(?:(\\d+)시간)?(?: ?(\\d+)분)?', at = (a, h, m, b) => [a && (a == '오전' ? 'am' : 'pm'), 'h' + h, m && (b ? 'b' : 'm') + m].filter(Boolean), du = (h, m) => [h && 'dh' + h, m && 'm' + m, 'after'].filter(Boolean);
 const R1 = new RegExp(`^${HM}(?:으로 도망갈 테다!)?$`), R2 = new RegExp(`^${HM}에서 ${DUR} 뒤$`), R3 = new RegExp(`^(?:지금 시각에서|지금부터) ${DUR} 뒤(?:로 도망갈 테다!)?$`);
-const HAVE = new Set([...Array(12)].flatMap((_, i) => ['h' + (i + 1), 'b' + (i + 1)]).concat([...Array(59)].map((_, i) => 'm' + (i + 1)), ['b15', 'b20', 'b25', 'b30', 'b35', 'b40', 'b45', 'b50', 'b55', 'am', 'pm', 'dh1', 'dh2', 'from', 'after', 'now']));
+const HAVE = new Set([...Array(12)].flatMap((_, i) => ['h' + (i + 1), 'b' + (i + 1)]).concat([...Array(59)].map((_, i) => 'm' + (i + 1)), ['b15', 'b20', 'b25', 'b30', 'b35', 'b40', 'b45', 'b50', 'b55', 'am', 'pm', 'dh1', 'dh2', 'dh3', 'dh4', 'dh5', 'from', 'after', 'now']));
 export function clips(t) {
   if (LINE[t]) return [LINE[t]]; const c = cal(t); if (c) return c; let m, L = null;
   if (m = R1.exec(t)) L = at(m[1], m[2], m[3], m[4]); else if (m = R2.exec(t)) L = [...at(m[1], m[2], m[3], m[4]), 'from', ...du(m[5], m[6])]; else if (m = R3.exec(t)) L = ['now', ...du(m[1], m[2])];
