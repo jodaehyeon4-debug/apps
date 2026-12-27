@@ -14,3 +14,6 @@
 - `node test/solve.mjs 판번호`: 실제 물리로 끝까지 갈 수 있는지 찾는 봇. `BAN=몸번호`를 앞에 붙이면 그 몸 없이, `FOE=1`을 붙이면 적까지 넣고 찾습니다. `node test/boss.mjs`: 대장전 봇
 
 three.js(MIT), 글꼴 Bagel Fat One·IBM Plex Sans KR(OFL)을 씁니다.
+
+## 목소리
+말은 `vo/`의 녹음을 씁니다. `src/src/voice.js`가 글을 보고 파일을 고르므로, 글을 고치면 그 줄은 녹음도 새로 해야 합니다. 녹음이 없는 글은 설정에서 켰을 때만 기기 목소리로 읽습니다.

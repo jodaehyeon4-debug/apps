@@ -1,4 +1,5 @@
-// 소리는 모두 그때그때 만들어 낸다(파일 없음)
+// 효과음과 음악은 그때그때 만들어 낸다. 말은 녹음한 목소리(voice.js, vo/)
+import{clip}from'./voice.js';
 let C,mg,sg,noise,cur=null,tm=0,step=0,next=0;export const vol={m:.5,s:.8};
 export function start(){if(C){C.resume();return}C=new(window.AudioContext||webkitAudioContext)();const cp=C.createDynamicsCompressor();cp.connect(C.destination);mg=C.createGain();sg=C.createGain();mg.connect(cp);sg.connect(cp);setVol();noise=C.createBuffer(1,C.sampleRate,C.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;setInterval(tick,60);document.addEventListener('visibilitychange',()=>document.hidden?C.suspend():C.resume())}
 export function setVol(){if(C){mg.gain.value=vol.m*.42;sg.gain.value=vol.s*.6}}
@@ -30,5 +31,10 @@ function tick(){if(!C||!cur||C.state!='running')return;const s=S[cur],d=60/s.bpm
   const c=s.mel[i];if(c&&c!='-'&&ro!=3){mar(n(parseInt(c,36),s.k+12),t,.3);if(ro==1)tone(0,n(parseInt(c,36),s.k+24),t,.2,.05,'triangle',0,mg)}
   if(q%8==0||q==6||q==11)tone(0,n(r,s.k-24),t,.3,.42,'triangle',0,mg);if(q%4==2)s.m.forEach((x,j)=>tone(0,n(r+x,s.k),t+j*.008,.2,.075,'triangle',0,mg));if(ro==3&&q%2==0)mar(n(r+s.m[(q>>1)%3]+(q>7?12:0),s.k+12),t,.17);
   if(q%8==0)tone(0,120,t,.13,.5,'sine',45,mg);if(q%8==4)hiss(t,.09,.2,1900,.8,0,mg);if(q%2==0)hiss(t,.03,q%4==2?.11:.05,7500,1,0,mg,'highpass');step++;next+=d}}
-export function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}}
-export const hush=()=>{try{speechSynthesis.cancel()}catch{}};
+// 말하기. L은 이어서 말할 글들. 녹음이 다 있으면 녹음으로, 아니면 dev가 켜졌을 때만 기기 목소리로
+let vq=[],vk=0,vg;const VB={},get=n=>VB[n]||=fetch(`vo/ab_${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>C.decodeAudioData(a)).catch(e=>{delete VB[n];throw e});
+const duck=k=>C&&mg.gain.setTargetAtTime(vol.m*.42*k,C.currentTime,.08);
+export async function say(L,dev=1){hush();L=[].concat(L);const N=L.map(clip),k=vk,d=()=>{if(k==vk&&dev)device(L.join(' '))};if(!C||N.some(n=>!n))return d();
+  try{const B=await Promise.all(N.map(get));if(k!=vk)return;if(!vg){vg=C.createGain();vg.connect(C.destination)}vg.gain.value=vol.s*2;duck(.4);let t=C.currentTime+.02;B.forEach((b,i)=>{const s=C.createBufferSource();s.buffer=b;s.connect(vg);s.start(t);t+=b.duration+(/^no/.test(N[i])?.05:.28);vq.push(s);if(i==B.length-1)s.onended=()=>{if(k==vk){vq=[];duck(1)}}})}catch{d()}}
+export function hush(){vk++;for(const s of vq)try{s.stop()}catch{}if(vq.length)duck(1);vq=[];try{speechSynthesis.cancel()}catch{}}
+function device(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}}
