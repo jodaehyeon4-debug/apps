@@ -117,3 +117,4 @@ input[type=checkbox]{-webkit-appearance:none;appearance:none;width:16px;height:1
 .cp .cmd button{width:39px}.cp .cmd button span{display:none}.cp .qs button{padding:0 7px;font-size:14px}.cp .qs .gc{padding:0 6px;gap:5px}
 .cards .uc:not(.gen) .s{bottom:auto;top:29%;font-size:11.5px;line-height:1.35}.hn{background:linear-gradient(90deg,#0000,#0c0806a6 12%,#0c0806a6 88%,#0000);padding:2px 26px}.hn:empty{display:none}
 .itr{width:560px;top:50%;text-align:left}.itr .h{text-align:center;margin-bottom:14px}.ir{display:flex;gap:14px;align-items:flex-start;padding:9px 0;border-top:1px solid #6d523066}.ir>b{font:700 22px/1.25 GB;color:var(--gold);flex:0 0 22px;text-align:center}.ir p{font-size:15.5px;line-height:1.55;color:var(--pl)}.ir u{display:block;text-decoration:none;color:var(--hi);font-size:17px}.itr .bt{display:block;margin:14px auto 0}
+.sks::before{content:attr(data-n);align-self:center;color:var(--pl);font-size:14px;padding:0 6px 0 4px;white-space:nowrap}
