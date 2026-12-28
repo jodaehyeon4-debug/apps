@@ -8,6 +8,7 @@
       "namketmon-book"
     ],
     "ignorePaths": [
+      "apps/kit",
       "apps/wallpaper",
       "apps/ecocity"
     ],
