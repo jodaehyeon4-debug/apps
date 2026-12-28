@@ -18,50 +18,57 @@
   },
   "srpg": {
    "autoThumb": true,
-   "shotAt": 1798165745274,
+   "shotAt": 1798426011784,
    "sha": "ea03731af26d077ae1f94a877c26645cbb426f98",
    "title": "이순신전 — 1592~1598 남해",
-   "intro": "조조전 방식의 턴제 전략 RPG로 만든 임진왜란 수군 이야기입니다. 초등 고학년 역사 수업용으로 만들고 있습니다."
+   "intro": "조조전 방식의 턴제 전략 RPG로 만든 임진왜란 수군 이야기입니다. 초등 고학년 역사 수업용으로 만들고 있습니다.",
+   "shotSha": "ea03731af26d077ae1f94a877c26645cbb426f98"
   },
   "myeongnyang": {
    "autoThumb": true,
-   "shotAt": 1798165745274,
+   "shotAt": 1798426011784,
    "sha": "bff0a320de1620931fbd5e1a529ac86d499e825a",
-   "title": "명량 1597"
+   "title": "명량 1597",
+   "shotSha": "bff0a320de1620931fbd5e1a529ac86d499e825a"
   },
   "tangpyeong": {
    "autoThumb": true,
-   "shotAt": 1798165745274,
+   "shotAt": 1798426011784,
    "sha": "d7de2f3d8b91a92c4d9cfe0247b628789eb76814",
-   "title": "탕평: 살아남기"
+   "title": "탕평: 살아남기",
+   "shotSha": "d7de2f3d8b91a92c4d9cfe0247b628789eb76814"
   },
   "korea-atlas": {
    "autoThumb": true,
-   "shotAt": 1798165745274,
+   "shotAt": 1798426011784,
    "sha": "80a4938271cee75ce7103f3c35b1c262e80e0d8c",
    "title": "3D 사회과부도",
-   "intro": "위성사진과 실제 땅 높이로 만든 우리나라 3D 사회과부도"
+   "intro": "위성사진과 실제 땅 높이로 만든 우리나라 3D 사회과부도",
+   "shotSha": "80a4938271cee75ce7103f3c35b1c262e80e0d8c"
   },
   "korean-war-1950": {
    "autoThumb": true,
-   "shotAt": 1798165745274,
+   "shotAt": 1798426011784,
    "sha": "716ad49df70a72b539bcc5ee6987103fc51b435c",
    "title": "한국전쟁 1950",
-   "intro": "한반도 전역에서 네 세력이 맞붙는 웹 3D 실시간 전략 게임. 역사 작전, 컴퓨터와 자유 전투, 방 코드로 2대2 함께 하기."
+   "intro": "한반도 전역에서 네 세력이 맞붙는 웹 3D 실시간 전략 게임. 역사 작전, 컴퓨터와 자유 전투, 방 코드로 2대2 함께 하기.",
+   "shotSha": "716ad49df70a72b539bcc5ee6987103fc51b435c"
   },
   "last-one-out": {
    "autoThumb": true,
-   "shotAt": 1798165745274,
+   "shotAt": 1798426011784,
    "sha": "d1b092aef36ad0eeda26f016a61bf6cc1eecb416",
    "title": "LAST ONE OUT",
-   "intro": "불이 꺼진 마을 캔들웰을 다시 잇는 도트 액션 RPG입니다. 모두 여덟 장이고, 웹 브라우저에서 바로 합니다."
+   "intro": "불이 꺼진 마을 캔들웰을 다시 잇는 도트 액션 RPG입니다. 모두 여덟 장이고, 웹 브라우저에서 바로 합니다.",
+   "shotSha": "d1b092aef36ad0eeda26f016a61bf6cc1eecb416"
   },
   "central-idea-court": {
    "autoThumb": true,
-   "shotAt": 1798165745274,
+   "shotAt": 1798426011784,
    "sha": "dea9420df10ad0942cc8d24399c969fc154fcedd",
    "title": "중심아이디어 법정",
-   "intro": "초등학생이 IB PYP 중심아이디어를 한 문장으로 쓰면 부엉 판사가 판결하는 수업용 웹게임입니다. 사실은 구슬, 큰 생각은 구슬을 꿰는 실."
+   "intro": "초등학생이 IB PYP 중심아이디어를 한 문장으로 쓰면 부엉 판사가 판결하는 수업용 웹게임입니다. 사실은 구슬, 큰 생각은 구슬을 꿰는 실.",
+   "shotSha": "dea9420df10ad0942cc8d24399c969fc154fcedd"
   },
   "typing": {
    "autoThumb": true,
@@ -73,17 +80,19 @@
   },
   "deokgwa-farm": {
    "autoThumb": true,
-   "shotAt": 1798165745274,
+   "shotAt": 1798426011784,
    "sha": "946e17dfd1f8e0d289aaa9e925d8178b1302deb5",
    "title": "덕과초 텃밭 일기",
-   "intro": "학교 텃밭을 가꾸며 마을 사람들과 친해지는 도트 농장 게임입니다. 설치할 것 없이 index.html 하나만 열면 됩니다."
+   "intro": "학교 텃밭을 가꾸며 마을 사람들과 친해지는 도트 농장 게임입니다. 설치할 것 없이 index.html 하나만 열면 됩니다.",
+   "shotSha": "946e17dfd1f8e0d289aaa9e925d8178b1302deb5"
   },
   "party": {
    "autoThumb": true,
-   "shotAt": 1798165745274,
+   "shotAt": 1798426011784,
    "sha": "0b736edeb9cbbeaae44c7dd500abb8909495e818",
    "title": "와글와글 파티섬",
-   "intro": "2명부터 14명까지 함께 하는 한국어 웹 파티 보드게임입니다. 모두가 한꺼번에 주사위를 굴려 섬을 돌고, 한 번 굴릴 때마다 미니게임을 합니다. 미니게임은 46가지이고, 모두 14명이 한 번에 할 수 있습니다. 컴퓨터 친구가 있어서 혼자서도 됩니다."
+   "intro": "2명부터 14명까지 함께 하는 한국어 웹 파티 보드게임입니다. 모두가 한꺼번에 주사위를 굴려 섬을 돌고, 한 번 굴릴 때마다 미니게임을 합니다. 미니게임은 46가지이고, 모두 14명이 한 번에 할 수 있습니다. 컴퓨터 친구가 있어서 혼자서도 됩니다.",
+   "shotSha": "0b736edeb9cbbeaae44c7dd500abb8909495e818"
   },
   "history-judgement": {
    "sha": "a2da3941d080d04d4f3e2cd459d9dd829f4a043d",
