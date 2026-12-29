@@ -15,12 +15,12 @@
 전북의 고속도로, 국도, 지방도와 도시의 큰길을 공개 지도에 있는 모양, 이름, 크기 그대로(1:1) 옮겼습니다. 나들목의 가속차로와 감속차로, 굴다리와 육교, 회전교차로 127곳까지 이어서 길은 방향별로 더해 5,700km쯤 됩니다. 건물 10만여 채도 실제 자리와 모양이고, 지도가 비어 있는 도시 구역에는 어림한 건물 1만 8천여 채를 채웠습니다. 전주 호남제일문, 전주월드컵경기장, 고군산대교, 진안 마이산은 알려진 크기에 맞춰 Blender로 따로 만들어 제자리에 세웠습니다. 사진을 본뜬 것이 아니라 세부 모양은 어림입니다. 시내 길가의 빈터에도 어림한 상가와 집, 주차장을 더 그렸습니다. 지도에 없는 차로 수와 높낮이, 층수, 골목의 너비는 어림입니다. 거리의 간판은 공개 자료에 있는 실제 가게 이름이고, 이름이 없는 가게에는 업종만 적었습니다. 짐을 맡기는 업체와 운송 회사 이름은 지어냈습니다. 실제 길 안내로 쓰면 안 됩니다.
 
 ## 조작
-방향키나 WASD 운전, Space 주차 브레이크, E 시동, B 안전벨트, Z X 깜빡이, L 전조등, P 와이퍼, V 시점, M 지도, 1 2 좌우 보기, Enter 짐 싣기와 내리기. 게임패드와 레이싱 운전대도 연결할 수 있습니다.
+방향키나 WASD 운전, Space 주차 브레이크, E 시동, B 안전벨트, Z X 깜빡이, L 전조등, P 와이퍼, V 시점, M 지도, I 빠르기 보기, 1 2 좌우 보기, Enter 짐 싣기와 내리기. 게임패드와 레이싱 운전대도 연결할 수 있습니다.
 
 ## 재료
 길 © OpenStreetMap 기여자, Overture Maps(ODbL). 건물 국토교통부 V-World(남원 시내), Overture Maps, OpenStreetMap. 가게 이름 소상공인시장진흥공단 상가(상권)정보, OpenStreetMap, Overture Maps Places(Meta, Foursquare, AllThePlaces, Microsoft). 지형 Copernicus GLO-30(© DLR, Airbus, ESA 제공). 땅의 쓰임 ESA WorldCover 2021(CC BY 4.0). 무늬 Poly Haven(CC0). 걷는 사람 Quaternius(CC0). 글꼴 프리텐다드, 검은고딕, 주아, 도현, 구기, 연성(SIL OFL). three.js(MIT). 트럭, 운전석, 도시, 소리는 새로 만들었습니다. 거리의 자동차는 146종이고, 실제로 있는 차(승용차, SUV, 승합차, 경차, 택시, 화물차, 특장차, 버스)의 제원과 생김새를 보고 직접 만든 것이며, 제조사와 관계가 없고 상표 그림은 넣지 않았습니다.
 
-화면 키우기는 AMD FidelityFX Super Resolution 1(FSR 1)을 WebGL2로 옮겨 씁니다. 라이선스 글은 [FSR1-LICENSE.txt](FSR1-LICENSE.txt)에 있습니다.
+화면 키우기는 AMD FidelityFX Super Resolution 1(FSR 1)을 WebGL2로 옮겨 씁니다. 라이선스 글은 [FSR1-LICENSE.txt](FSR1-LICENSE.txt)에 있습니다. 그래픽 카드가 쓴 시간을 보고 그리는 크기를 정하는 방법은 [ummjevel/threejs-open-world-skill](https://github.com/ummjevel/threejs-open-world-skill)(MIT), 멈칫과 느린 5%를 세는 방법은 [fcsouza/agent-skills](https://github.com/fcsouza/agent-skills)(MIT)의 글에서 배워 새로 짰습니다.
 
 요금소, 가로등, 교각, 터널 입구와 환풍기, 비상전화함, 방음벽, 단속 카메라, 신호등 몸체는 Blender로 직접 만든 모형입니다.
 
