@@ -10,7 +10,8 @@
     "ignorePaths": [
       "apps/kit",
       "apps/wallpaper",
-      "apps/ecocity"
+      "apps/ecocity",
+      "apps/privacy"
     ],
     "gate": {
       "salt": "44140e536d4a78625fbacd49f58c5ec0",

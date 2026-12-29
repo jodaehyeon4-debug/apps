@@ -29,7 +29,7 @@ export class UI {
   // ── 첫 화면
   home() {
     const A = this.app, m = A.prof; if (A.how) return this.how(); return `<div class="home"><h1 class="logo">와글와글 파티섬</h1><div class="dress"><div class="pk">${btn('ai', ico('l'), 'ar', 'data-v="-1" aria-label="앞 친구"')}<b>${ANIMALS[m.ai].nm}<small>${ANIMALS[m.ai].n} · ${ANIMALS[m.ai].hb}</small></b>${btn('ai', ico('r'), 'ar', 'data-v="1" aria-label="다음 친구"')}</div><div class="pk">${btn('hat', ico('l'), 'ar', 'data-v="-1" aria-label="앞 모자"')}<b>${m.hat ? HATS[m.hat] : '모자 없음'}</b>${btn('hat', ico('r'), 'ar', 'data-v="1" aria-label="다음 모자"')}</div></div>
-<div class="card who"><label class="nm">이름 <input maxlength="7" value="${esc(A.name0)}" data-i="name" placeholder="별명" autocomplete="off" spellcheck="false"></label>
+<div class="card who"><p class="nm">놀이 이름은 고른 친구 이름을 써요. 진짜 이름은 받지 않아요.</p>
 <div class="big2">${A.net ? btn('host', A.busy == 'host' ? '방 여는 중…' : '방 만들기<small>친구들을 불러요</small>', 'go', A.busy ? 'disabled' : '') : ''}${btn('solo', '혼자 하기<small>컴퓨터 친구들과</small>', A.net ? '' : 'go', A.busy ? 'disabled' : '')}</div>
 <div class="join"><label>친구 방에 들어가기</label><input class="code" inputmode="numeric" maxlength="4" placeholder="방 번호" value="${esc(A.code0)}" data-i="code" data-enter="join" aria-label="방 번호 네 자리">${btn('join', A.busy == 'join' ? '들어가는 중…' : '들어가기', 'sun', A.busy ? 'disabled' : '')}</div>
 ${A.saved ? btn('resume', `하던 방 ${A.saved.code} 이어 열기`, 'sm') : ''}<div class="row lo">${btn('how', '놀이 방법', 'lk')}${A.net ? btn('tv', '교실 큰 화면용 방', 'lk') : ''}</div></div></div>`; }
