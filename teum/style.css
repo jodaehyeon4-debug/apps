@@ -111,3 +111,5 @@ kbd{font:inherit;border-bottom:2px solid var(--red);padding:0 .25em}
 
 .touch #nbt kbd,.touch #tb kbd{display:none}
 #tb{overflow-x:auto;touch-action:pan-x pan-y}#tb svg{min-width:900px}#tree text{paint-order:stroke;stroke:#d9cfb8;stroke-width:5px;stroke-linejoin:round}
+
+#ti .x a{color:#221e18;text-decoration:none;font-size:clamp(17px,1.5vw,22px);min-height:44px;border-bottom:1px solid #221e1866;display:flex;align-items:center}
