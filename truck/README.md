@@ -25,3 +25,5 @@
 요금소, 가로등, 교각, 터널 입구와 환풍기, 비상전화함, 방음벽, 단속 카메라, 신호등 몸체는 Blender로 직접 만든 모형입니다.
 
 나무 여덟 가지도 Blender로 만들었습니다. 가까운 나무는 모형으로, 먼 나무는 열두 방향에서 찍은 그림으로 그립니다. 이 방식과 풀을 솎는 식은 [3lit](https://github.com/drtdrone/3lit)(MIT 또는 Apache-2.0)을 참고해 WebGL2로 새로 짰습니다. 라이선스 글은 [3LIT-LICENSE.txt](3LIT-LICENSE.txt)에 있습니다. 가까운 교차로를 묶는 규칙은 [osm2streets](https://github.com/a-b-street/osm2streets)(Apache-2.0)의 방식을 참고했습니다.
+
+빠르게 달릴 때 화면 가장자리만 흐려지는 효과는 [nick-game-skills](https://github.com/nickthelegend/nick-game-skills)(MIT)와 [realistic-3d-game-skill](https://github.com/batuhansaygin/realistic-3d-game-skill)(MIT)의 설명을 읽고 새로 짰습니다. 설정에서 끌 수 있습니다. 시설 모형에서 떠 있는 부품과 겹친 면은 [blender-skills](https://github.com/EL4CTEO/blender-skills)(MIT)의 검사 도구로 찾아 고쳤습니다.
