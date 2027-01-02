@@ -2,11 +2,11 @@
  "cards": {
   "baseball-rules": {
    "autoThumb": true,
-   "shotAt": 1798437253800,
-   "sha": "96402205748353ce8bfde96761b9238c21042b68",
+   "shotAt": 1798918005557,
+   "sha": "c5882dbc237b46c2ff038b887404c8daa7314771",
    "title": "내가 뛴다: 직접 뛰면서 배우는 야구 규칙",
    "intro": "유격수, 심판, 주자가 되어 1인칭으로 직접 뛰면서 야구 규칙을 배우는 게임. 신인부터 은퇴까지 아홉 명을 키우는 커리어 모드도 있어요",
-   "shotSha": "96402205748353ce8bfde96761b9238c21042b68"
+   "shotSha": "c5882dbc237b46c2ff038b887404c8daa7314771"
   },
   "namwon3d": {
    "autoThumb": true,
@@ -18,12 +18,11 @@
   },
   "srpg": {
    "autoThumb": true,
-   "shotAt": 1798426011784,
-   "sha": "eadc172b7d248bb4fdc3bd645758845458b9a0b6",
+   "shotAt": 1798918005557,
+   "sha": "3c36631441483b98b09c0e37a528efce685ccffa",
    "title": "이순신전 — 1592~1598 남해",
    "intro": "조조전 방식의 턴제 전략 RPG로 만든 임진왜란 수군 이야기입니다. 초등 고학년 역사 수업용으로 만들고 있습니다.",
-   "shotSha": "ea03731af26d077ae1f94a877c26645cbb426f98",
-   "shot": "need"
+   "shotSha": "3c36631441483b98b09c0e37a528efce685ccffa"
   },
   "myeongnyang": {
    "autoThumb": true,
@@ -49,11 +48,11 @@
   },
   "korean-war-1950": {
    "autoThumb": true,
-   "shotAt": 1798426011784,
-   "sha": "716ad49df70a72b539bcc5ee6987103fc51b435c",
+   "shotAt": 1798918005557,
+   "sha": "2863fdd3e73ccf012c63d0630d5b6b46b0f60118",
    "title": "한국전쟁 1950",
    "intro": "한반도 전역에서 네 세력이 맞붙는 웹 3D 실시간 전략 게임. 역사 작전, 컴퓨터와 자유 전투, 방 코드로 2대2 함께 하기.",
-   "shotSha": "716ad49df70a72b539bcc5ee6987103fc51b435c"
+   "shotSha": "2863fdd3e73ccf012c63d0630d5b6b46b0f60118"
   },
   "last-one-out": {
    "autoThumb": true,
@@ -417,7 +416,7 @@
    }
   },
   "truck": {
-   "sha": "c7a31db22f8368336686a0edc0d309715fa10c4e",
+   "sha": "98cdbfb39129c6671ef3668734dfa83e83ced21d",
    "title": "큰길: 전북 트럭 드라이빙",
    "intro": "트럭 운전석에 앉아 전북 14개 시·군을 달리는 3D 운전 게임. 화물을 싣고 고속도로와 나들목, 국도를 지나 업체 마당에 후진 주차까지 합니다. 남원은 시내 골목까지 달릴 수 있습니다.",
    "autoThumb": true,
@@ -479,8 +478,8 @@
    "title": "삼한일통 - 고구려 백제 신라 전략 게임",
    "intro": "642년의 한반도에서 고구려, 백제, 신라 가운데 한 나라를 이끄는 PC용 전략 게임. 3D 전략 지도에서 나라를 다스리고 병사 수천 명의 전투를 직접 지휘합니다.",
    "autoThumb": true,
-   "shotSha": "72a03a9e4614d5ded0460b84701dc6652d7f57a2",
-   "shotAt": 1798517584779,
+   "shotSha": "2f883c580615af3e93d1dede549d5732ddb0e1c3",
+   "shotAt": 1798918005557,
    "hub": {
     "desc": "642년, 고구려·백제·신라 가운데 한 나라를 골라 3D 한반도 지도를 다스리고 수천 명의 전투를 직접 지휘하는 역사 전략 게임.",
     "subjects": [
@@ -492,8 +491,7 @@
      "어른"
     ],
     "status": "dev"
-   },
-   "shot": "need"
+   }
   },
   "jom-makan": {
    "sha": "0e2d17b27639bb80f4c0c3b46dc781425b1ba47a",
@@ -553,7 +551,7 @@
    "shotAt": 1798594318180
   },
   "dalmajung": {
-   "sha": "8b23699e4fd0927bc135d6632c6f8f574f68f2c3",
+   "sha": "3ecb7569dece97353f0ae200bd0c07ee4d46fcea",
    "title": "달마중",
    "intro": "길손 담이가 열 마당을 돌며 끝을 잃은 옛이야기의 끝을 되찾아 달을 채우는 그림책풍 탐험 RPG. 우리 설화 열 편, 곁이야기 129개, 작은 놀이 열아홉 가지.",
    "hub": {
