@@ -34,9 +34,10 @@
   "tangpyeong": {
    "autoThumb": true,
    "shotAt": 1798426011784,
-   "sha": "d7de2f3d8b91a92c4d9cfe0247b628789eb76814",
+   "sha": "37cf0afafc96acb899cc2cfe57e3eaaa20de58e3",
    "title": "탕평: 살아남기",
-   "shotSha": "d7de2f3d8b91a92c4d9cfe0247b628789eb76814"
+   "shotSha": "d7de2f3d8b91a92c4d9cfe0247b628789eb76814",
+   "shot": "need"
   },
   "korea-atlas": {
    "autoThumb": true,
@@ -81,10 +82,11 @@
   "deokgwa-farm": {
    "autoThumb": true,
    "shotAt": 1798426011784,
-   "sha": "946e17dfd1f8e0d289aaa9e925d8178b1302deb5",
+   "sha": "85bb20602b3202d6b00a1b3f6eac28979f94a017",
    "title": "덕과초 텃밭 일기",
    "intro": "학교 텃밭을 가꾸며 마을 사람들과 친해지는 도트 농장 게임입니다. 설치할 것 없이 index.html 하나만 열면 됩니다.",
-   "shotSha": "946e17dfd1f8e0d289aaa9e925d8178b1302deb5"
+   "shotSha": "946e17dfd1f8e0d289aaa9e925d8178b1302deb5",
+   "shot": "need"
   },
   "party": {
    "autoThumb": true,
