@@ -19,10 +19,11 @@
   "srpg": {
    "autoThumb": true,
    "shotAt": 1798426011784,
-   "sha": "ea03731af26d077ae1f94a877c26645cbb426f98",
+   "sha": "eadc172b7d248bb4fdc3bd645758845458b9a0b6",
    "title": "이순신전 — 1592~1598 남해",
    "intro": "조조전 방식의 턴제 전략 RPG로 만든 임진왜란 수군 이야기입니다. 초등 고학년 역사 수업용으로 만들고 있습니다.",
-   "shotSha": "ea03731af26d077ae1f94a877c26645cbb426f98"
+   "shotSha": "ea03731af26d077ae1f94a877c26645cbb426f98",
+   "shot": "need"
   },
   "myeongnyang": {
    "autoThumb": true,
@@ -474,7 +475,7 @@
    }
   },
   "samhan": {
-   "sha": "72a03a9e4614d5ded0460b84701dc6652d7f57a2",
+   "sha": "6aaeb7805a37479e48244a0e8a732698fd40fb9c",
    "title": "삼한일통 - 고구려 백제 신라 전략 게임",
    "intro": "642년의 한반도에서 고구려, 백제, 신라 가운데 한 나라를 이끄는 PC용 전략 게임. 3D 전략 지도에서 나라를 다스리고 병사 수천 명의 전투를 직접 지휘합니다.",
    "autoThumb": true,
@@ -491,7 +492,8 @@
      "어른"
     ],
     "status": "dev"
-   }
+   },
+   "shot": "need"
   },
   "jom-makan": {
    "sha": "0e2d17b27639bb80f4c0c3b46dc781425b1ba47a",
