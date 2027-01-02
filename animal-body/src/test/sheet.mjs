@@ -1,0 +1,3 @@
+import{createRequire}from'module';const{chromium}=createRequire('/opt/node-tools/node_modules/')('playwright');
+const[,,q,out,w=1520,h=1200]=process.argv;const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:+w,height:+h}});p.on('console',m=>console.log(m.text()));p.on('pageerror',e=>console.log('E',e.message));
+await p.goto('http://localhost:8123/test/sheet.html?'+q);await p.waitForFunction(()=>document.title=='ok',{timeout:60000});await p.locator('#c').screenshot({path:out,type:'jpeg',quality:85});await b.close()

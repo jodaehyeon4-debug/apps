@@ -1,0 +1,29 @@
+// 손으로 돌리는 시계. 긴바늘을 돌리면 짧은바늘이 따라 돈다
+import { angM, angH, mod } from './time.js';
+const N = 'http://www.w3.org/2000/svg', el = (t, a, p) => { const e = document.createElementNS(N, t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; }, pt = (a, r) => [Math.sin(a * Math.PI / 180) * r, -Math.cos(a * Math.PI / 180) * r]; let uid = 0;
+export class Dial {
+  constructor(root, { mini } = {}) {
+    this.t = 0; this.snap = 5; const id = 'd' + uid++, s = this.s = el('svg', { viewBox: '-118 -118 236 236', class: 'dial' + (mini ? ' mini' : ''), role: 'img', 'aria-label': '시계' }, root), d = el('defs', {}, s), g = (n, a, b) => { const q = el('radialGradient', { id: id + n, cx: .38, cy: .3, r: .8 }, d); el('stop', { offset: 0, 'stop-color': a }, q); el('stop', { offset: 1, 'stop-color': b }, q); return `url(#${id + n})`; };
+    // 놋쇠 테, 에나멜 판, 불에 달군 푸른 긴바늘과 붉은 짧은바늘
+    const br = el('linearGradient', { id: id + 'k', x1: .15, y1: 0, x2: .85, y2: 1 }, d); for (const [o, q] of [[0, '#fff0c0'], [.3, '#d9ab55'], [.55, '#8a6126'], [.75, '#c4923e'], [1, '#f0d594']]) el('stop', { offset: o, 'stop-color': q }, br); const bk = `url(#${id}k)`, I = '#33261b';
+    el('circle', { r: 115, fill: bk, stroke: '#4a3010', 'stroke-width': 1.5 }, s); el('circle', { r: 104, fill: '#4a3010' }, s); el('circle', { r: 102.5, fill: g('b', '#fffcf3', '#eadbb8') }, s);
+    this.sec = el('path', { fill: '#235d8c', opacity: 0 }, s); if (!mini) { for (const r of [98.5, 87]) el('circle', { r, fill: 'none', stroke: '#8a7250', 'stroke-width': .8 }, s); for (let i = 0; i < 60; i++) { const [x, y] = pt(i * 6, 98), [a, b] = pt(i * 6, i % 5 ? 87.5 : 85); el('line', { x1: x, y1: y, x2: a, y2: b, stroke: i % 5 ? '#8a7250' : I, 'stroke-width': i % 5 ? 1.3 : 4 }, s); } el('circle', { r: 40, fill: 'none', stroke: '#c9b283', 'stroke-width': .8 }, s); }
+    for (let i = 1; i <= 12; i++) { if (mini && i % 3) { const [x, y] = pt(i * 30, 88), [a, b] = pt(i * 30, 76); el('line', { x1: x, y1: y, x2: a, y2: b, stroke: I, 'stroke-width': 5 }, s); continue; } const [x, y] = pt(i * 30, mini ? 74 : 69), t = el('text', { x, y: y + (mini ? 12.5 : 9), 'text-anchor': 'middle', 'font-size': mini ? 35 : 26, fill: I }, s); t.textContent = i; }
+    this.ring = el('g', { class: 'ring' }, s); if (!mini) for (let i = 1; i <= 12; i++) { const [x, y] = pt(i * 30, 109.4); el('circle', { cx: x, cy: y, r: 8, fill: '#235d8c', stroke: '#fff0c0', 'stroke-width': .8 }, this.ring); const t = el('text', { x, y: y + 3.8, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#fffcf3' }, this.ring); this['r' + i] = t; }
+    this.gh = el('g', { opacity: 0 }, s); el('path', { d: 'M-4 10L-3 -66L0 -84L3 -66L4 10Z', fill: '#235d8c', opacity: .4 }, this.gh);
+    // 바늘: 가는 몸통에 끝이 뾰족한 잎 모양
+    const hand = (L, w, c, k, txt) => { const h = el('g', { class: 'hand' }, s); el('path', { d: `M${-w * .8} 18L${-w * .62} ${-L * .3}Q${-w * 1.9} ${-L * .58} ${-w * .5} ${-L * .8}L0 ${-L}L${w * .5} ${-L * .8}Q${w * 1.9} ${-L * .58} ${w * .62} ${-L * .3}L${w * .8} 18Z`, fill: c, stroke: k, 'stroke-width': mini ? 1.5 : 1, 'stroke-linejoin': 'round' }, h); if (txt) { const q = el('g', { transform: `translate(0 ${-L * .56})` }, h); el('circle', { r: 8, fill: '#fffcf3', stroke: k, 'stroke-width': 1.2 }, q); const t = el('text', { y: 4, 'text-anchor': 'middle', 'font-size': 11, fill: k }, q); t.textContent = txt; h.lab = q; } return h; };
+    this.h = hand(56, mini ? 9.5 : 8, '#b8452e', '#6d2415', mini ? '' : '시'); this.m = hand(mini ? 86 : 90, mini ? 7.5 : 6, '#2f6fa3', '#143a5a', mini ? '' : '분'); el('circle', { r: mini ? 10 : 8, fill: bk, stroke: '#4a3010', 'stroke-width': 1.5 }, s);
+    this.set(0); if (!mini) this.bind();
+  }
+  set(t) { this.t = t; const a = angM(t), b = angH(t); this.m.setAttribute('transform', `rotate(${a})`); this.h.setAttribute('transform', `rotate(${b})`); this.m.lab?.lastChild.setAttribute('transform', `rotate(${-a})`); this.h.lab?.lastChild.setAttribute('transform', `rotate(${-b})`); if (this.fill) { const [x, y] = pt(a, 60); this.sec.setAttribute('d', a < .5 ? '' : `M0 0L0 -60A60 60 0 ${a > 180 ? 1 : 0} 1 ${x} ${y}Z`); } }
+  // 도움: 1 바깥에 분 숫자, 2 맞는 자리에 흐린 바늘
+  hint(k, t, before) { this.ring.style.display = k ? '' : 'none'; this.fill = k; this.sec.setAttribute('opacity', k ? .13 : 0); this.gh.setAttribute('opacity', k > 1 ? 1 : 0); for (let i = 1; i <= 12; i++) if (this['r' + i]) this['r' + i].textContent = before ? (i == 12 ? '0' : 60 - i * 5) : i == 12 ? '0' : i * 5; if (t != null) this.gh.setAttribute('transform', `rotate(${angM(t)})`); this.set(this.t); }
+  bind() {
+    const s = this.s; let g = null; const an = e => { const b = s.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2; return [mod(Math.atan2(x, -y) * 180 / Math.PI, 360), Math.hypot(x, y) / b.width * 236]; }, dd = (a, b) => { const d = mod(a - b, 360); return d > 180 ? d - 360 : d; };
+    s.addEventListener('pointerdown', e => { if (this.off) return; e.preventDefault(); s.setPointerCapture(e.pointerId); const [a, r] = an(e), m = Math.abs(dd(a, angM(this.t))), h = Math.abs(dd(a, angH(this.t))); g = { id: e.pointerId, a, k: r < 62 && h < 28 && h < m ? 'h' : 'm', t: this.t }; this[g.k].classList.add('on'); });
+    s.addEventListener('pointermove', e => { if (!g || e.pointerId != g.id) return; const [a, r] = an(e); if (r < 8) return; const d = dd(a, g.a); g.a = a; g.t += g.k == 'm' ? d / 6 : d * 2; const v = Math.round(g.t / this.snap) * this.snap; if (v != this.t) { const o = this.t; this.set(v); this.on?.(v, o); } });
+    const up = () => { if (!g) return; this[g.k].classList.remove('on'); g = null; }; s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up);
+  }
+  move(d) { const o = this.t; this.set(Math.round((this.t + d) / this.snap) * this.snap); this.on?.(this.t, o); }
+}

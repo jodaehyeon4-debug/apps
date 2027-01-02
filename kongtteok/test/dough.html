@@ -1,0 +1,7 @@
+<body style="margin:0"><canvas id=c style="width:100vw;height:100vh;display:block"></canvas><script type=module>
+import {World,SEAT,SEATZ,FLOOR} from '../js/scene.js';import {Piece,Beans} from '../js/dough.js';import {Char,loadFriends} from '../js/chars.js';
+await loadFriends();const w=new World(document.getElementById('c'));const B=new Beans(w.s);
+const L=[new Piece(5,-3,.9,1),new Piece(1,.6,.9,0),new Piece(3,3,.9,2),new Piece(9,-2.6,-.9,3),new Piece(4,2.6,-.9,4,{gold:1})];const X=new Piece(13,0,2.1,5);X.n.forEach((q,i)=>q.c=i>8?1:5);L.push(X);
+L.forEach(p=>w.s.add(p.m,p.sm));const C=[2,3,10].map((a,i)=>{const c=new Char(a,0,{});c.ring.visible=false;c.g.scale.setScalar(2.35);c.g.position.set(SEAT[i],FLOOR,SEATZ);w.s.add(c.g);return c});
+await new Promise(r=>setTimeout(r,1500));w.moon.u.ph.value=.6;for(const c of C)c.pose(.1,{});
+for(let i=0;i<9;i++)L.forEach(p=>p.step(.02));L.forEach(p=>p.draw(1));B.draw(L);w.tick(.016);w.render();document.title='ok'</script>

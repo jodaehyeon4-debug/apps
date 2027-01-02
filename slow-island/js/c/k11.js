@@ -1,0 +1,1 @@
+import{l as a,m as b,n as c,o as d,p as e,q as f,r as g,s as h,t as i,u as j,v as k,w as l}from"./k09.js";import"./k02.js";export{l as charMaterials,j as charUniforms,f as ensureCharFrame,b as getCharStyle,c as onCharStyle,k as partUniforms,d as registerHull,a as setCharStyle,h as standaloneFrame,i as syncStandaloneFrame,e as unregisterHull,g as updateCharFrame};

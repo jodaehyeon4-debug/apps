@@ -1,0 +1,12 @@
+// 그리기 고리를 실제로 돌려 본다: 셰이더당 그림 장수, 멈춤, 시간이 다 됨, 꾸미기를 여러 번 열기. node real.mjs [주소] [판,판]
+import {readFileSync} from 'fs';import {chromium} from 'playwright';
+const ids=(process.argv[3]||'1-1,2-2,6-1').split(',');const url=process.argv[2]||'http://localhost:8125/',b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:640,height:360}});let bad=0;p.on('pageerror',e=>{bad++;console.log('ERR',e.stack.slice(0,500))});p.on('response',r=>{if(r.status()>=400){bad++;console.log(r.status(),r.url())}});p.on('console',m=>{if(/error|warn/.test(m.type())&&!/Driver|readback|stall/.test(m.text()))console.log(m.type(),m.text().slice(0,300))});
+await p.addInitScript(()=>{const P=WebGL2RenderingContext.prototype,L=P.linkProgram;P.linkProgram=function(g){L.call(this,g);let c=0;const n=this.getProgramParameter(g,this.ACTIVE_UNIFORMS)||0;for(let i=0;i<n;i++){const u=this.getActiveUniform(g,i);if([35678,35679,35680,36289,36298,36306,35682,36303].includes(u.type))c+=u.size}window.__mx=Math.max(window.__mx||0,c)}});
+await p.goto(url);await p.waitForFunction(()=>window.GAME?.ok,null,{timeout:90000});await p.waitForTimeout(1500);
+const fps=()=>p.evaluate(()=>new Promise(r=>{let n=0;const t=performance.now(),f=()=>{n++;performance.now()-t>3000?r((n/3).toFixed(1)):requestAnimationFrame(f)};f()}));
+if(ids.includes('1-1'))console.log('첫 화면 fps',await fps());for(let i=0;i<20&&ids.includes('1-1');i++){await p.evaluate(()=>GAME.shop());await p.waitForTimeout(120);await p.evaluate(()=>GAME.home())}console.log('꾸미기 스무 번',await p.evaluate(()=>!GAME.r.getContext().isContextLost()));
+for(const id of ids){await p.evaluate(i=>{GAME.start(i)},id);await p.waitForTimeout(700);for(let i=0;i<14&&await p.locator('.tcatch').count();i++){await p.locator('.tcatch').click({position:{x:5,y:5}});await p.waitForTimeout(30)}console.log(id,'fps',await fps());
+ if(id!='1-1'){await p.evaluate(async()=>{for(let i=0;i<30*90&&!document.querySelector('.md');i++){GAME.step(1/30,0);if(i%6==0)await new Promise(r=>setTimeout(r,0))}});console.log(' 가만히 있으면:',await p.evaluate(()=>document.querySelector('.md')?.textContent.slice(0,160)))}
+ else{await p.keyboard.press('Escape');await p.waitForTimeout(300);console.log(' 멈춤:',await p.evaluate(()=>document.querySelector('.md')?.textContent.slice(0,120)))}}
+console.log('셰이더당 그림 최대',await p.evaluate(()=>window.__mx),'오류',bad);await b.close();

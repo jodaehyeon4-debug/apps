@@ -1,0 +1,52 @@
+name: 서랍 자동 채우기
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+  page_build:
+  push:
+    branches: [main]
+    paths: ['*/index.html', 'tools/sync.mjs', '.github/workflows/drawer.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: drawer
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4 # 게임 파일(수백 MB)은 받지 않고 카드에 필요한 것만 받는다
+        timeout-minutes: 4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            tools
+            thumbs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock --silent playwright-core
+      - name: 살펴보고, 바뀐 것이 있으면 올리기
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # 돌리는 사이에 누가 먼저 올렸으면, 그 최신 판에서 처음부터 다시 한다 (충돌로 잃지 않도록)
+          for try in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node tools/sync.mjs
+            git add apps.json thumbs tools/state.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "서랍 자동 갱신: $(cat /tmp/drawer-msg)"
+            if git push -q origin HEAD:main; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+              exit 0
+            fi
+            echo "그사이 새 커밋이 있어 다시 함 ($try)"
+          done
+          exit 1

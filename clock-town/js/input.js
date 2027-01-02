@@ -1,0 +1,12 @@
+// 조작: 자판, 화면 손잡이, 게임패드
+const K = { ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' }, J = ['Space', 'KeyK', 'KeyX'];
+export class Input {
+  constructor(root) {
+    this.k = {}; this.j = { x: 0, z: 0 }; this.ap = 0; this.on = 1; this.key = null;
+    addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; if (K[e.code] || J.includes(e.code)) { if (this.play) e.preventDefault(); document.body.classList.remove('touch'); } if (K[e.code]) this.k[e.code] = K[e.code]; if (e.repeat) return; if (J.includes(e.code) && this.on) this.ap++; this.key?.(e); });
+    addEventListener('keyup', e => { delete this.k[e.code]; }); addEventListener('blur', () => { this.k = {}; }); addEventListener('pointerdown', e => { if (e.pointerType == 'touch') document.body.classList.add('touch'); }, true); if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
+    root.innerHTML = '<div class="stick"><i></i></div><button class="jb">뛰기</button>'; const s = root.firstChild, n = s.firstChild; this.jb = root.lastChild; let id = null; const mv = e => { const b = s.getBoundingClientRect(), R = b.width / 2; let x = (e.clientX - b.left - R) / R, z = (e.clientY - b.top - R) / R; const d = Math.hypot(x, z); if (d > 1) { x /= d; z /= d; } n.style.transform = `translate(${x * 40}px,${z * 40}px)`; this.j = d < .16 ? { x: 0, z: 0 } : { x, z }; };
+    s.addEventListener('pointerdown', e => { id = e.pointerId; s.setPointerCapture(id); mv(e); }); s.addEventListener('pointermove', e => { if (e.pointerId == id) mv(e); }); const up = () => { id = null; this.j = { x: 0, z: 0 }; n.style.transform = ''; }; s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up); this.jb.addEventListener('pointerdown', e => { e.preventDefault(); if (this.on) this.ap++; }); root.addEventListener('contextmenu', e => e.preventDefault());
+  }
+  read() { const v = Object.values(this.k), h = q => v.includes(q) ? 1 : 0; let x = h('r') - h('l') + this.j.x, z = h('d') - h('u') + this.j.z; const g = navigator.getGamepads?.()?.find?.(q => q); if (g) { if (Math.hypot(g.axes[0], g.axes[1]) > .25) { x += g.axes[0]; z += g.axes[1]; } const p = g.buttons[0]?.pressed; if (p && !this.gp) this.ap++; this.gp = p; } const d = Math.hypot(x, z); if (d > 1) { x /= d; z /= d; } return this.on ? { x, z, ap: this.ap } : { x: 0, z: 0, ap: this.ap }; }
+}
