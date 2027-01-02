@@ -11,7 +11,7 @@
   "namwon3d": {
    "autoThumb": true,
    "shotAt": 1798891312713,
-   "sha": "f9e316143d832ac34102668b563fb79767ae3b23",
+   "sha": "edf237b2fba80d4caafe22c7e67bcf92dbf03ec5",
    "title": "남원 3D 지도",
    "intro": "남원시 전체를 실제 자료로 옮긴 초등 탐구용 3차원 지도입니다. 하늘에서 산과 들, 시내를 내려다보고, 실제 가게 이름이 걸린 거리와 광한루원, 고속도로 분기점까지 걸어서 살펴볼 수 있습니다.",
    "shotSha": "c10defea076a36e63ccb3a3898a67675ba2dd479"
@@ -33,11 +33,10 @@
   },
   "tangpyeong": {
    "autoThumb": true,
-   "shotAt": 1798426011784,
+   "shotAt": 1798922515609,
    "sha": "37cf0afafc96acb899cc2cfe57e3eaaa20de58e3",
    "title": "탕평: 살아남기",
-   "shotSha": "d7de2f3d8b91a92c4d9cfe0247b628789eb76814",
-   "shot": "need"
+   "shotSha": "37cf0afafc96acb899cc2cfe57e3eaaa20de58e3"
   },
   "korea-atlas": {
    "autoThumb": true,
@@ -50,7 +49,7 @@
   "korean-war-1950": {
    "autoThumb": true,
    "shotAt": 1798918005557,
-   "sha": "2863fdd3e73ccf012c63d0630d5b6b46b0f60118",
+   "sha": "22b2880585400cccb806cfe3110c19d655b7ffc7",
    "title": "한국전쟁 1950",
    "intro": "한반도 전역에서 네 세력이 맞붙는 웹 3D 실시간 전략 게임. 역사 작전, 컴퓨터와 자유 전투, 방 코드로 2대2 함께 하기.",
    "shotSha": "2863fdd3e73ccf012c63d0630d5b6b46b0f60118"
@@ -81,12 +80,11 @@
   },
   "deokgwa-farm": {
    "autoThumb": true,
-   "shotAt": 1798426011784,
+   "shotAt": 1798922515609,
    "sha": "d2ec9b4995e680b2af02d50b1789406ea46adccc",
    "title": "덕과초 텃밭 일기",
    "intro": "학교 텃밭을 가꾸며 마을 사람들과 친해지는 도트 농장 게임입니다. 설치할 것 없이 index.html 하나만 열면 됩니다.",
-   "shotSha": "946e17dfd1f8e0d289aaa9e925d8178b1302deb5",
-   "shot": "need"
+   "shotSha": "d2ec9b4995e680b2af02d50b1789406ea46adccc"
   },
   "party": {
    "autoThumb": true,
