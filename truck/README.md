@@ -24,6 +24,10 @@
 
 화면 키우기는 AMD FidelityFX Super Resolution 1(FSR 1)을 WebGL2로 옮겨 씁니다. 라이선스 글은 [FSR1-LICENSE.txt](FSR1-LICENSE.txt)에 있습니다. 그래픽 카드가 쓴 시간을 보고 그리는 크기를 정하는 방법은 [ummjevel/threejs-open-world-skill](https://github.com/ummjevel/threejs-open-world-skill)(MIT), 멈칫과 느린 5%를 세는 방법은 [fcsouza/agent-skills](https://github.com/fcsouza/agent-skills)(MIT)의 글에서 배워 새로 짰습니다.
 
+그림 품질이 보통이나 곱게일 때는 앞 장면들을 겹쳐 쌓아 또렷하게 만드는 방식(FSR 2가 쓰는 원리를 보고 WebGL2로 새로 짠 것)을 함께 씁니다.
+
+사진 모드(Y 키나 메뉴의 사진 찍기)에서는 그 순간을 세워 두고 카메라, 시각, 날씨, 색, 초점을 바꿔 찍어 파일로 내려받습니다. 사진은 기기에만 저장되고 어디에도 보내지 않습니다. 단축키는 설정에서 바꿀 수 있습니다.
+
 요금소, 가로등, 교각, 터널 입구와 환풍기, 비상전화함, 방음벽, 단속 카메라, 신호등 몸체는 Blender로 직접 만든 모형입니다.
 
 나무 여덟 가지도 Blender로 만들었습니다. 가까운 나무는 모형으로, 먼 나무는 열두 방향에서 찍은 그림으로 그립니다. 이 방식과 풀을 솎는 식은 [3lit](https://github.com/drtdrone/3lit)(MIT 또는 Apache-2.0)을 참고해 WebGL2로 새로 짰습니다. 라이선스 글은 [3LIT-LICENSE.txt](3LIT-LICENSE.txt)에 있습니다. 가까운 교차로를 묶는 규칙은 [osm2streets](https://github.com/a-b-street/osm2streets)(Apache-2.0)의 방식을 참고했습니다.
