@@ -10,11 +10,11 @@
   },
   "namwon3d": {
    "autoThumb": true,
-   "shotAt": 1798380894266,
-   "sha": "31b67f4b0a8c50941c4cdbfc2834e6e398ac5a13",
+   "shotAt": 1798891312713,
+   "sha": "c10defea076a36e63ccb3a3898a67675ba2dd479",
    "title": "남원 3D 지도",
    "intro": "남원시 전체를 실제 자료로 옮긴 초등 탐구용 3차원 지도입니다. 하늘에서 산과 들, 시내를 내려다보고, 실제 가게 이름이 걸린 거리와 광한루원, 고속도로 분기점까지 걸어서 살펴볼 수 있습니다.",
-   "shotSha": "31b67f4b0a8c50941c4cdbfc2834e6e398ac5a13"
+   "shotSha": "c10defea076a36e63ccb3a3898a67675ba2dd479"
   },
   "srpg": {
    "autoThumb": true,
@@ -57,7 +57,7 @@
   "last-one-out": {
    "autoThumb": true,
    "shotAt": 1798690392102,
-   "sha": "0c3870d11db5281b1724c51da9b3ccf4abef7908",
+   "sha": "6303179a3c11d35ce29a156fa7d78735d07b4f36",
    "title": "LAST ONE OUT",
    "intro": "불이 꺼진 마을 캔들웰을 다시 잇는 도트 액션 RPG입니다. 모두 여덟 장이고, 웹 브라우저에서 바로 합니다.",
    "shotSha": "01b59fa9c32ab7d8bf3775911bbfd613c6632315"
@@ -356,20 +356,21 @@
    "shotAt": 1798437482745
   },
   "delivery": {
-   "sha": "0585327e26b6312d9895c3273644958282dbc8f4",
+   "sha": "513dfc250270ae808393c4152f72238f274104be",
    "title": "남원 밤배달",
    "intro": "스쿠터를 타고 진짜 남원 시내 길을 달리며 음식을 배달하는 3D 게임. 가게에서 음식을 받아 식기 전에 손님 집 문 앞까지 가져다줍니다.",
    "autoThumb": true,
    "shotSha": "0585327e26b6312d9895c3273644958282dbc8f4",
-   "shotAt": 1798450956602
+   "shotAt": 1798450956602,
+   "shot": "need"
   },
   "late-clock": {
    "sha": "a37c64ecf1ccff7659bc867a25d848f8045bca40",
    "title": "시계가 좀 늦어서",
    "intro": "시계로 가득한 빈집에서 물건에 남은 기억을 거꾸로 따라가는 도트 이야기 게임. 30~40분, 소리를 켜고 하세요.",
    "autoThumb": true,
-   "shotSha": "d033ec503dafc71e57b2cd3864d84c44111e5363",
-   "shotAt": 1798450956602,
+   "shotSha": "a37c64ecf1ccff7659bc867a25d848f8045bca40",
+   "shotAt": 1798891312713,
    "hub": {
     "desc": "시계로 가득한 빈집에서 물건에 남은 기억을 거꾸로 따라가는 도트 이야기 게임.",
     "subjects": [
@@ -379,8 +380,7 @@
      "어른"
     ],
     "status": "dev"
-   },
-   "shot": "need"
+   }
   },
   "batchim": {
    "sha": "8c156dcddef6825deb027cd355cd4f98af1cd5ab",
@@ -550,6 +550,26 @@
    "autoThumb": true,
    "shotSha": "c3b5f51aa8a4dc254839601c7efa71c26ba896fd",
    "shotAt": 1798594318180
+  },
+  "dalmajung": {
+   "sha": "85ccf59fbd1209b9489d9369180484756237be38",
+   "title": "달마중",
+   "intro": "길손 담이가 열 마당을 돌며 끝을 잃은 옛이야기의 끝을 되찾아 달을 채우는 그림책풍 탐험 RPG. 우리 설화 열 편, 곁이야기 129개, 작은 놀이 열아홉 가지.",
+   "hub": {
+    "desc": "끝을 잃은 옛이야기를 되찾아 달을 채우는 그림책풍 탐험 RPG. 우리 설화 열 마당.",
+    "subjects": [
+     "국어"
+    ],
+    "grades": [
+     4,
+     5,
+     6
+    ],
+    "status": "live"
+   },
+   "autoThumb": true,
+   "shotSha": "85ccf59fbd1209b9489d9369180484756237be38",
+   "shotAt": 1798891312713
   }
  },
  "beat": "2026-12-25"

@@ -135,7 +135,7 @@
       "repo": "namwon3d",
       "url": "https://jodaehyeon4-debug.github.io/namwon3d/",
       "thumb": "thumbs/namwon3d.jpg",
-      "updated": "2026-12-27"
+      "updated": "2027-01-02"
     },
     {
       "id": "namketmon",
@@ -774,7 +774,7 @@
       ],
       "status": "dev",
       "url": "https://jodaehyeon4-debug.github.io/apps/delivery/",
-      "updated": "2026-12-26",
+      "updated": "2027-01-02",
       "thumb": "thumbs/delivery.jpg"
     },
     {
@@ -936,6 +936,23 @@
       "url": "https://jodaehyeon4-debug.github.io/apps/teum-harbin/",
       "updated": "2026-12-30",
       "thumb": "thumbs/teum-harbin.jpg"
+    },
+    {
+      "id": "dalmajung",
+      "title": "달마중",
+      "desc": "끝을 잃은 옛이야기를 되찾아 달을 채우는 그림책풍 탐험 RPG. 우리 설화 열 마당.",
+      "subjects": [
+        "국어"
+      ],
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "status": "live",
+      "url": "https://jodaehyeon4-debug.github.io/apps/dalmajung/",
+      "updated": "2027-01-02",
+      "thumb": "thumbs/dalmajung.jpg"
     }
   ]
 }
