@@ -156,7 +156,7 @@ body.cbs1{--red:#b8631c;--grn:#5b93c9}.cbs1 .g,.cbs1 .good{color:#9ccbff!importa
 .slt{grid-template-columns:1fr 1fr!important;display:grid;gap:8px}
 
 .duel .near{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);min-width:150px;padding:5px 14px;font-size:14px}
-.dcm .tg{opacity:0!important}.dcm .inf,.dcm .sks,.dcm .hint{opacity:0;pointer-events:none}.dcm .duel{top:64px;transform:translateX(-50%) scale(.82);transform-origin:50% 0}
+.dcm .tg{opacity:0!important}.dcm .inf,.dcm .sks,.dcm .hn{opacity:0;pointer-events:none}.dcm .duel{top:64px;transform:translateX(-50%) scale(.82);transform-origin:50% 0}
 
 .hro{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none;overflow:hidden}.hro img{position:absolute;right:max(2vw,calc(50vw - 860px));bottom:-5vh;height:94vh;opacity:0;filter:drop-shadow(0 0 40px #0009)}.hro img.on{opacity:1;animation:hro .7s cubic-bezier(.2,.8,.3,1)}@keyframes hro{from{opacity:0;transform:translateX(40px)}}
 @media (max-width:1100px){.hro{display:none}}
