@@ -18,7 +18,9 @@
 방향키나 WASD 운전, Space 주차 브레이크, E 시동, B 안전벨트, Z X 깜빡이, L 전조등, P 와이퍼, V 시점, M 지도, I 빠르기 보기, 1 2 좌우 보기, Enter 짐 싣기와 내리기. 게임패드와 레이싱 운전대도 연결할 수 있습니다.
 
 ## 재료
-길 © OpenStreetMap 기여자, Overture Maps(ODbL). 건물 국토교통부 V-World(남원 시내), Overture Maps, OpenStreetMap. 가게 이름 소상공인시장진흥공단 상가(상권)정보, OpenStreetMap, Overture Maps Places(Meta, Foursquare, AllThePlaces, Microsoft). 지형 Copernicus GLO-30(© DLR, Airbus, ESA 제공). 땅의 쓰임 ESA WorldCover 2021(CC BY 4.0). 무늬 Poly Haven(CC0). 걷는 사람 Quaternius(CC0). 글꼴 프리텐다드, 검은고딕, 주아, 도현, 구기, 연성(SIL OFL). three.js(MIT). 트럭, 운전석, 도시, 소리는 새로 만들었습니다. 거리의 자동차는 146종이고, 실제로 있는 차(승용차, SUV, 승합차, 경차, 택시, 화물차, 특장차, 버스)의 제원과 생김새를 보고 직접 만든 것이며, 제조사와 관계가 없고 상표 그림은 넣지 않았습니다.
+길 © OpenStreetMap 기여자, Overture Maps(ODbL). 건물 국토교통부 V-World(남원시 전체), Overture Maps, OpenStreetMap. 가게 이름 소상공인시장진흥공단 상가(상권)정보, OpenStreetMap, Overture Maps Places(Meta, Foursquare, AllThePlaces, Microsoft). 지형 Copernicus GLO-30(© DLR, Airbus, ESA 제공). 땅의 쓰임 ESA WorldCover 2021(CC BY 4.0). 무늬 Poly Haven(CC0). 걷는 사람 Quaternius(CC0). 글꼴 프리텐다드, 검은고딕, 주아, 도현, 구기, 연성(SIL OFL). three.js(MIT). 트럭, 운전석, 도시, 소리는 새로 만들었습니다. 거리의 자동차는 146종이고, 실제로 있는 차(승용차, SUV, 승합차, 경차, 택시, 화물차, 특장차, 버스)의 제원과 생김새를 보고 직접 만든 것이며, 제조사와 관계가 없고 상표 그림은 넣지 않았습니다.
+
+남원의 지붕 종류와 빛깔, 나무 자리, 마당과 주차장 바닥은 항공사진을 보고 읽어 낸 값을 옮긴 것입니다. 사진은 게임에 들어 있지 않습니다. 벽 빛깔과 뒷골목 담장은 아직 어림이라 실제와 다릅니다.
 
 화면 키우기는 AMD FidelityFX Super Resolution 1(FSR 1)을 WebGL2로 옮겨 씁니다. 라이선스 글은 [FSR1-LICENSE.txt](FSR1-LICENSE.txt)에 있습니다. 그래픽 카드가 쓴 시간을 보고 그리는 크기를 정하는 방법은 [ummjevel/threejs-open-world-skill](https://github.com/ummjevel/threejs-open-world-skill)(MIT), 멈칫과 느린 5%를 세는 방법은 [fcsouza/agent-skills](https://github.com/fcsouza/agent-skills)(MIT)의 글에서 배워 새로 짰습니다.
 
