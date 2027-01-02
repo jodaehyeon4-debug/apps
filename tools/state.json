@@ -364,7 +364,7 @@
    "shotAt": 1798450956602
   },
   "late-clock": {
-   "sha": "d033ec503dafc71e57b2cd3864d84c44111e5363",
+   "sha": "a37c64ecf1ccff7659bc867a25d848f8045bca40",
    "title": "시계가 좀 늦어서",
    "intro": "시계로 가득한 빈집에서 물건에 남은 기억을 거꾸로 따라가는 도트 이야기 게임. 30~40분, 소리를 켜고 하세요.",
    "autoThumb": true,
@@ -379,7 +379,8 @@
      "어른"
     ],
     "status": "dev"
-   }
+   },
+   "shot": "need"
   },
   "batchim": {
    "sha": "8c156dcddef6825deb027cd355cd4f98af1cd5ab",
